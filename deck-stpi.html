@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OneFarm — STPI IGNITE CoE (Dehradun) Pitch Deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#F5F5F7;
+  --surface:#FFFFFF;
+  --surface-sub:#FBFBFD;
+  --surface-tint:#F2F7F3;
+  --surface-warm:#FAF7F2;
+
+  --ink:#1D1D1F;
+  --ink-2:#515154;
+  --ink-3:#86868B;
+
+  --hairline:rgba(29,29,31,0.08);
+  --hairline-strong:rgba(29,29,31,0.14);
+
+  --green:#247A37;
+  --green-soft:rgba(36,122,55,0.09);
+  --amber:#9A5B13;
+  --amber-soft:rgba(154,91,19,0.08);
+  --red:#C9362B;
+
+  --font:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{background:var(--canvas);color:var(--ink);font-family:var(--font);display:flex;flex-direction:column;overflow:hidden}
+a{color:inherit;text-decoration:none}
+
+/* Frosted Glass Top Bar */
+.topbar{height:56px;background:rgba(255,255,255,0.86);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--hairline);display:flex;align-items:center;justify-content:space-between;padding:0 24px;flex-shrink:0;z-index:100}
+.tb-left{display:flex;align-items:center;gap:14px}
+.tb-brand{font-weight:600;font-size:15px;letter-spacing:-0.02em;color:var(--ink)}
+.tb-badge{font-size:11px;font-weight:500;color:var(--green);background:var(--green-soft);padding:3px 10px;border-radius:100px}
+.tb-nav{display:flex;align-items:center;gap:8px}
+.tb-btn{background:var(--surface);border:1px solid var(--hairline-strong);color:var(--ink);padding:6px 14px;border-radius:100px;
+  font-size:12.5px;font-weight:500;cursor:pointer;font-family:var(--font);transition:all .18s ease;display:inline-flex;align-items:center;gap:6px}
+.tb-btn:hover{background:#F0F0F2;border-color:rgba(29,29,31,0.22)}
+.tb-btn.pri{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
+.tb-btn.pri:hover{background:#333336}
+.slide-counter{font-size:12.5px;font-weight:600;color:var(--ink-2);min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+
+/* Minimal Rubric Jump Strip */
+.rubric-bar{background:rgba(255,255,255,0.72);border-bottom:1px solid var(--hairline);padding:8px 24px;display:flex;gap:6px;overflow-x:auto;flex-shrink:0;scrollbar-width:none}
+.rubric-bar::-webkit-scrollbar{display:none}
+.r-chip{background:transparent;border:1px solid transparent;color:var(--ink-3);padding:4px 11px;border-radius:100px;
+  font-size:11.5px;font-weight:500;cursor:pointer;white-space:nowrap;font-family:var(--font);transition:all .16s ease}
+.r-chip:hover{color:var(--ink);background:rgba(0,0,0,0.035)}
+.r-chip.on{background:var(--ink);color:#FFFFFF;font-weight:500}
+
+/* Studio Canvas Stage */
+.stage{flex:1;display:grid;place-items:center;padding:28px 32px;overflow-y:auto;background:var(--canvas)}
+.slide{width:100%;max-width:1120px;min-height:600px;background:var(--surface);border:1px solid var(--hairline);border-radius:24px;
+  padding:44px 56px 36px;display:none;flex-direction:column;justify-content:space-between;
+  box-shadow:0 24px 64px rgba(0,0,0,0.055),0 2px 6px rgba(0,0,0,0.025);animation:fadeS .22s cubic-bezier(0.22,1,0.36,1)}
+.slide.active{display:flex}
+@keyframes fadeS{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Slide Header */
+.s-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;margin-bottom:28px;border-bottom:1px solid var(--hairline);gap:12px;flex-wrap:wrap}
+.s-tag-wrap{display:flex;align-items:center;gap:10px}
+.s-tag{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--green)}
+.s-rubric-pill{font-size:11px;font-weight:500;color:var(--ink-3);background:var(--canvas);padding:2px 10px;border-radius:100px}
+.s-num{font-size:12px;font-weight:500;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+/* Slide Typography */
+.s-body{flex:1;display:flex;flex-direction:column;justify-content:center}
+.s-title{font-size:clamp(32px,3.8vw,48px);font-weight:600;letter-spacing:-0.03em;line-height:1.08;color:var(--ink);margin-bottom:14px}
+.s-title em{font-style:normal;color:var(--green)}
+.s-lead{font-size:17px;font-weight:400;color:var(--ink-2);line-height:1.58;max-width:780px;margin-bottom:26px;letter-spacing:-0.005em}
+.s-lead strong{color:var(--ink);font-weight:600}
+
+/* Grids & Minimal Cards */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+
+.box{background:var(--surface-sub);border:1px solid var(--hairline);border-radius:16px;padding:20px 22px}
+.box.hi{background:var(--surface-tint);border-color:rgba(36,122,55,0.18)}
+.box.warm{background:var(--surface-warm);border-color:rgba(154,91,19,0.16)}
+.box-tag{font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px;display:block}
+.box.hi .box-tag{color:var(--green)}
+.box.warm .box-tag{color:var(--amber)}
+.box h4{font-size:19px;font-weight:600;letter-spacing:-0.02em;color:var(--ink);margin-bottom:6px;line-height:1.2}
+.box p{font-size:13.5px;color:var(--ink-2);line-height:1.56}
+.box p strong{color:var(--ink);font-weight:600}
+
+/* Clean Key-Value Tables */
+.econ-row{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--hairline);font-size:13.5px;color:var(--ink-2);gap:12px}
+.econ-row span:last-child{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.econ-row:last-child{border-bottom:none;padding-top:11px;font-size:14.5px;font-weight:600;color:var(--green)}
+.econ-row:last-child span:last-child{color:var(--green);font-weight:700}
+
+/* Big Metric Callout */
+.metric-big{font-size:32px;font-weight:600;letter-spacing:-0.03em;color:var(--ink);line-height:1.1;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.box.hi .metric-big{color:var(--green)}
+
+/* Before / After Clean Split */
+.ba-col{background:var(--surface-sub);border:1px solid var(--hairline);border-radius:16px;padding:20px 22px}
+.ba-col.after{background:var(--surface-tint);border-color:rgba(36,122,55,0.2)}
+.ba-col h5{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px}
+.ba-col ul{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:13.5px;color:var(--ink-2)}
+.ba-col.after ul{color:var(--ink)}
+
+/* On-Ground Photo Proof Gallery */
+.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.photo-card{background:var(--surface-sub);border:1px solid var(--hairline);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.photo-img-wrap{position:relative;width:100%;aspect-ratio:16/9.6;overflow:hidden;background:#ECECEE}
+.photo-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.photo-card:hover .photo-img-wrap img{transform:scale(1.03)}
+.photo-cap{padding:10px 14px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:1px solid var(--hairline)}
+.photo-cap strong{font-size:12.5px;font-weight:600;color:var(--ink);letter-spacing:-0.01em}
+.photo-cap span{font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+
+/* Footer */
+.s-foot{border-top:1px solid var(--hairline);padding-top:16px;margin-top:26px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--ink-3);flex-wrap:wrap;gap:10px}
+.s-foot strong{color:var(--ink);font-weight:600}
+
+/* Bottom Progress Dots */
+.dots{display:flex;gap:6px;justify-content:center;padding:11px;background:rgba(255,255,255,0.85);border-top:1px solid var(--hairline)}
+.dot{width:20px;height:4px;border-radius:2px;background:rgba(29,29,31,0.14);cursor:pointer;border:none;transition:all .2s}
+.dot.on{background:var(--ink);width:36px}
+
+/* PIN Gate (Clean Light Frost) */
+#pin-gate{position:fixed;inset:0;background:rgba(245,245,247,0.94);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);z-index:5000;display:none;place-items:center}
+.pin-box{background:#FFFFFF;border:1px solid var(--hairline);border-radius:24px;padding:38px 34px;max-width:400px;width:92%;text-align:center;box-shadow:0 28px 70px rgba(0,0,0,0.08)}
+.pin-in{width:100%;background:var(--canvas);border:1px solid var(--hairline-strong);color:var(--ink);padding:14px;border-radius:14px;font-size:24px;font-weight:600;letter-spacing:.4em;text-align:center;outline:none;margin-bottom:12px;font-family:var(--font)}
+.pin-in:focus{border-color:var(--ink);background:#FFFFFF}
+
+@media(max-width:960px){
+  .slide{padding:28px 24px}
+  .grid-2,.grid-3,.grid-4,.grid-5,.photo-grid{grid-template-columns:1fr}
+}
+@media print{
+  body{height:auto;overflow:visible;background:#FFFFFF}
+  .topbar,.rubric-bar,.dots,#pin-gate{display:none !important}
+  .stage{display:block;padding:0;background:#FFFFFF}
+  .slide{display:flex !important;page-break-after:always;box-shadow:none;border:none;min-height:92vh}
+}
+</style>
+</head>
+<body>
+
+<!-- PIN 4488 GATE -->
+<div id="pin-gate">
+  <div class="pin-box">
+    <div style="font-size:11px;font-weight:600;letter-spacing:.09em;color:var(--green);text-transform:uppercase;margin-bottom:8px">OneFarm · Private Deck</div>
+    <h2 style="font-size:26px;font-weight:600;letter-spacing:-.025em;margin-bottom:8px">Investor Presentation</h2>
+    <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:22px">Enter the 4-digit access code to continue.</p>
+    <input id="deck-pin" class="pin-in" type="password" maxlength="4" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter')unlockDeckGate()">
+    <div id="deck-pin-err" style="font-size:12.5px;color:var(--red);margin-bottom:12px;display:none">Incorrect access code.</div>
+    <button onclick="unlockDeckGate()" class="tb-btn pri" style="width:100%;justify-content:center;padding:12px;font-size:14px">Unlock Deck</button>
+    <a href="index.html" class="tb-btn" style="width:100%;justify-content:center;margin-top:10px;padding:10px">Return to OneFarm</a>
+  </div>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="tb-left">
+    <a href="index.html" class="tb-btn">← Platform</a>
+    <span class="tb-brand">OneFarm</span>
+    <span class="tb-badge">STPI IGNITE CoE · Dehradun</span>
+  </div>
+  <div class="tb-nav">
+    <button class="tb-btn" onclick="prevS()">‹ Prev</button>
+    <span class="slide-counter" id="sc">1 / 13</span>
+    <button class="tb-btn" onclick="nextS()">Next ›</button>
+    <a href="OneFarm-STPI-IGNITE-Dehradun.pptx" download class="tb-btn pri">Download .PPTX</a>
+  </div>
+</div>
+
+<!-- RUBRIC NAVIGATION BAR -->
+<div class="rubric-bar" id="rubric-bar">
+  <button class="r-chip on" onclick="goS(0)">01 Cover</button>
+  <button class="r-chip" onclick="goS(1)">02 Value Prop &amp; Vision</button>
+  <button class="r-chip" onclick="goS(2)">03 Market Analysis</button>
+  <button class="r-chip" onclick="goS(3)">04 Problem &amp; Feasibility</button>
+  <button class="r-chip" onclick="goS(4)">05 Novelty, IPR &amp; Approach</button>
+  <button class="r-chip" onclick="goS(5)">06 Tech Architecture &amp; IP</button>
+  <button class="r-chip" onclick="goS(6)">07 How It Works &amp; Dev Status</button>
+  <button class="r-chip" onclick="goS(7)">08 Field Proof</button>
+  <button class="r-chip" onclick="goS(8)">09 Business Model</button>
+  <button class="r-chip" onclick="goS(9)">10 Product Market Fit</button>
+  <button class="r-chip" onclick="goS(10)">11 Competitive &amp; GTM</button>
+  <button class="r-chip" onclick="goS(11)">12 Team</button>
+  <button class="r-chip" onclick="goS(12)">13 Funding &amp; Utilization</button>
+</div>
+
+<div class="stage">
+
+  <!-- SLIDE 1: COVER -->
+  <div class="slide active">
+    <div class="s-head">
+      <div class="s-tag-wrap"><span class="s-tag">OneFarm</span><span class="s-rubric-pill">Confidential · 2026</span></div>
+      <span class="s-num">01 / 13</span>
+    </div>
+    <div class="s-body" style="align-items:center;text-align:center">
+      <div style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:18px">Pre &amp; Post Harvest Last-Mile Platform</div>
+      <h1 class="s-title" style="font-size:clamp(54px,7vw,84px);letter-spacing:-0.04em;margin-bottom:20px">One<em>Farm</em></h1>
+      <p class="s-lead" style="font-size:22px;color:var(--ink);max-width:640px;margin-bottom:10px;font-weight:400">A WhatsApp-native farmer intelligence and market linkage platform.</p>
+      <p style="font-size:15.5px;color:var(--ink-3)">Solving pre and post harvest last-mile issues. Any crop. Any geography.</p>
+    </div>
+    <div class="s-foot">
+      <span>Piloted: Northeast India · CoE Expansion: Uttarakhand (Dehradun) · Scaling: CG &amp; National</span>
+      <strong>ofc-two.vercel.app</strong>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: VALUE PROPOSITION & STRATEGIC VISION -->
+  <div class="slide">
+    <div class="s-head">
+      <div class="s-tag-wrap"><span class="s-tag">Value Proposition &amp; Strategic Vision</span><span class="s-rubric-pill">Rubric #2</span></div>
+      <span class="s-num">02 / 13</span>
+    </div>
+    <div class="s-body">
+      <h2 class="s-title">Before the smartphone,<br><em>you carried ten devices.</em></h2>
+      <p class="s-lead" style="margin-bottom:22px">Camera, map, music, calendar, phone, alarm, dictionary, calculator, bank, mail — <strong>one device replaced them all.</strong> Smallholder farmers carry ten problems. OneFarm solves them on one platform.</p>
+      <div class="grid-3">
+        <div class="box hi">
+          <span class="box-tag">Zero Friction</span>
+          <h4>WhatsApp-Native</h4>
+          <p>No new app download. No behaviour change. Private 1-on-1 WhatsApp alerts with SMS/voice fallback.</p>
+        </div>
+        <div class="box">
+          <span class="box-tag">Full Last Mile</span>
+          <h4>Pre + Post Harvest</h4>
+          <p>Monday 3-number price signal, pre-harvest floor lock, 48-hr village grading, and direct export dispatch.</p>
+        </div>
+        <div class="box warm">
+          <span class="box-tag">Strategic Vision</span>
+          <h4>4–6 Week Cluster Launch</h4>
+          <p>Piloted in <strong>Northeast India</strong>, expanding to <strong>Uttarakhand (Dehradun CoE)</strong> &amp; <strong>Chhattisgarh</strong>, scaling nationally.</p>
+        </div>
+      </div>
+    </div>
+    <div class="s-foot"><span>Piloted: Northeast India</span><span>CoE Expansion: Uttarakhand (Dehradun)</span><strong>Scaling: CG &amp; National</strong></div>
+  </div>
+
+  <!-- SLIDE 3: MARKET ANALYSIS -->
+  <div class="slide">
+    <div class="s-head">
+      <div class="s-tag-wrap"><span class="s-tag">Market Analysis · TAM / SAM / SOM</span><span class="s-rubric-pill">Rubric #5</span></div>
+      <span class="s-num">03 / 13</span>
+    </div>
+    <div class="s-body">
+      <h2 class="s-title">World-class produce.<br><em>Zero last-mile market access.</em></h2>
+      <div class="grid-3" style="margin-bottom:18px">
+        <div class="box">
+          <span class="box-tag">TAM · India Specialty Agri</span>
+          <div class="metric-big">₹45,000 Cr+</div>
+          <p>High-value spices, GI &amp; organic horticulture B2B and export market growing at 14% CAGR.</p>
+        </div>
+        <div class="box">
+          <span class="box-tag">SAM · NER + Uttarakhand + CG</span>
+          <div class="metric-big">₹6,500 Cr</div>
+          <p>₹3,000 Cr+ in Assam agri exports plus Uttarakhand Himalayan crops (Pahadi Ginger, GI Tejpatta, Rajma, millets) &amp; CG.</p>
+        </div>
+        <div class="box hi">
+          <span class="box-tag">SOM · 3-Year Target</span>
+          <div class="metric-big">₹85 Cr GMV</div>
+          <p>2,500+ farmers across 12+ clusters delivering ₹3.8 Cr net surplus by Year 3.</p>
+        </div>
+      </div>
+      <div class="grid-4">
+        <div class="box"><span class="box-tag">GI · Assam</span><h4>Karbi Anglong Ginger</h4><p>Low-fibre, high-oleoresin export grade</p></div>
+        <div class="box"><span class="box-tag">GI · Tripura</span><h4>Queen Pineapple</h4><p>Honey-sweet golden air-cargo export</p></div>
+        <div class="box"><span class="box-tag">GI · Meghalaya</span><h4>Khasi Mandarin</h4><p>East Khasi Hills sweet hill citrus</p></div>
+        <div class="box"><span class="box-tag">GI · Manipur</span><h4>Chak-Hao Black Rice</h4><p>Anthocyanin-rich heirloom grain</p></div>
+      </div>
+    </div>
+    <div class="s-foot"><span>8 NE states + Uttarakhand Himalayan belt · High-value GI &amp; hill produce</span><strong>Extraordinary raw material, broken market pipe</strong></div>
+  </div>
+
+  <!-- SLIDE 4: PROBLEM 1 + FEASIBILITY -->
+  <div class="slide">
+    <div class="s-head">
+      <div class="s-tag-wrap"><span class="s-tag">Problem Statement (1/2) · Feasibility</span><span class="s-rubric-pill">Rubric #1A</span></div>
+      <span class="s-num">04 / 13</span>
+    </div>
+    <div class="s-body">
+      <div class="grid-2" style="align-items:center">
+        <div>
+          <h2 class="s-title">The farmer<br><em>sells blind.</em></h2>
+          <p class="s-lead" style="margin-bottom:18px">Government price boards sit in district towns — not in Karbi Anglong or East Khasi Hills. With no reference number, the farmer accepts whatever the middleman offers.</p>
+          <div class="box warm">
+            <span class="box-tag">Operational Feasibility</span>
+            <p><strong>85%+ rural household WhatsApp reach</strong> makes weekly village price discovery immediately feasible with zero physical mandi infrastructure.</p>
+          </div>
+        </div>
+        <div class="box hi">
+          <span class="box-tag">Farm Gate vs. Export Reality</span>
+          <div class="econ-row"><span>Ginger — Middleman offers</span><span style="color:var(--red)">₹60 / kg</span></div>
+          <div class="econ-row"><span>Ginger — Export (fresh)</span><span>₹85 / kg</span></div>
+          <div class="econ-row"><span>Ginger — Export (powder)</span><span style="color:var(--green);font-weight:700">₹680 / kg</span></div>
+          <div class="econ-row" style="margin-top:8px"><span>Pineapple — Local mandi</span><span style="color:var(--red)">₹8 / kg</span></div>
+          <div class="econ-row"><span>Pineapple — Direct export</span><span>₹115 / kg</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="s-foot"><strong>The farmer captures only 5–10% of the crop's final value.</strong><span></span></div>
+  </div>
+
+  <!-- SLIDE 5: PROBLEM 2 + NOVELTY, IPR & APPROACH -->
+  <div class="slide">
+    <div class="s-head">
+      <div class="s-tag-wrap"><span class="s-tag">Problem Statement (2/2) · Novelty, IPR &amp; Approach</span><span class="s-rubric-pill">Rubric #1B</span></div>
+      <span class="s-num">05 / 13</span>
+    </div>
+    <div class="s-body">
+      <div class="grid-2" style="align-items:center">
+        <div>
+          <h2 class="s-title">The farmer<br><em>sells alone.</em></h2>
+          <p style="font-size:15px;color:var(--ink-2);line-height:1.6;margin-bottom:16px">No serious buyer wants 1 tonne of ginger. Most NE FPOs operate in silos, leaving smallholders to negotiate alone against aggregators.</p>
+          <div class="box hi" style="margin-bottom:12px">
+            <span class="box-tag">Novelty &amp; Approach</span>
+            <p><strong>WhatsApp + Village Field-Agent Micro-Aggregation:</strong> Direct floor-price locks and 48-hr village grading without waiting for fragile FPOs.</p>
+          </div>
+          <div class="box warm">
+            <span class="box-tag">IPR &amp; Data Moat</span>
+            <p>Proprietary <strong>3-Number Village Price Index</strong>, 8-state hill crop-maturity dataset, and <strong>OneFarm™</strong> brand trademark.</p>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="box"><span class="box-tag">1 Farmer</span><h4>0.5 – 1 Tonne · Middleman Only</h4><p>Zero bargaining power at farm gate.</p></div>
+          <div class="box"><span class="box-tag">5 Farmers</span><h4>3 – 5 Tonnes · Local Aggregator</h4><p>Still below export lot thresholds.</p></div>
+          <div class="box hi"><span class="box-tag">OneFarm Network · 200+ Farmers</span><h4>20 – 50 Tonnes · Direct Export Buyer</h4><p>Consolidated, graded in 48 hours, export-ready.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="s-foot"><strong>Aggregation is an organisation problem. OneFarm solves it at village level.</strong></div>
+  </div>
+
+  <!-- SLIDE 6: TECHNOLOGY ARCHITECTURE & IP STRATEGY -->
+  <div class="slide">
+    <div class="s-head">
+      <div class="s-tag-wrap"><span class="s-tag">Product, Technology Architecture &amp; IP Strategy</span><span class="s-rubric-pill">Rubric #6</span></div>
+      <span class="s-num">06 / 13</span>
+    </div>
+    <div class="s-body">
+      <h2 class="s-title">Not a middleman. Not a WhatsApp group.<br><em>An Agri 4.0 asset-light platform.</em></h2>
+      <p class="s-lead" style="margin-bottom:20px">OneFarm never speculates on crops. WhatsApp Business API is our private 1-on-1 front door — connecting farmers directly to NERAMAC and verified buyers through automated grading &amp; lot-pooling.</p>
+      <div class="grid-3" style="margin-bottom:14px">
+        <div class="box hi">
+          <span class="box-tag">Layer 1 · Farmer Interface</span>
+          <h4>1-on-1 WhatsApp API</h4>
+          <p>• Private thread per farmer &amp; crop<br>• Monday 3-number signal + weather<br>• Interactive 1-tap <strong>"YES — Join Lot"</strong><br>• SMS / IVR fallback for basic phones</p>
+        </div>
+        <div class="box warm">
+          <span class="box-tag">Layer 2 · Intelligence &amp; IP Core</span>
+          <h4>OneFarm Backend Brain</h4>
+          <p>• <strong>AI</strong>: Gemini agronomy &amp; curing engine<br>• <strong>Data Analytics</strong>: 3-Number Price Index &amp; Open-Meteo timing<br>• <strong>Auto Lot-Pooling</strong> DB (20–50t lots)</p>
+        </div>
+        <div class="box">
+          <span class="box-tag">Layer 3 · Field &amp; Direct Buyer Desk</span>
+          <h4>QC, NERAMAC &amp; Export Portal</h4>
+          <p>• <strong>IoT-Ready Grading</strong>: digital moisture &amp; humidity logs (48-hr SLA)<br>• Direct farmer-to-NERAMAC / buyer sale<br>• Live Buyer Portal (<strong>ofc-two.vercel.app</strong>)<br>• APEDA &amp; phytosanitary compliance</p>
+        </div>
+      </div>
+      <div class="grid-4">
+        <div class="box" style="padding:12px 14px"><span class="box-tag">Pre-Harvest</span><p>Harvest timing + weekly 3-number signal</p></div>
+        <div class="box" style="padding:12px 14px"><span class="box-tag">Aggregation</span><p>200+ farmers pooled into 20–50t lots</p></div>
+        <div class="box" style="padding:12px 14px"><span class="box-tag">Post-Harvest</span><p>48-hr grading cuts rot from 30% to 8%</p></div>
+        <div class="box" style="padding:12px 14px"><span class="box-tag">Direct Sale</span><p>Farmer sells directly to NERAMAC or buyers</p></div>
+      </div>
+    </div>
+    <div class="s-foot"><span>Architecture: 1-on-1 WhatsApp Business API + Gemini AI + Direct Linkage Engine</span><strong>ofc-two.vercel.app</strong></div>
+  </div>
+
+  <!-- SLIDE 7: HOW IT WORKS & CURRENT STATUS OF DEVELOPMENT -->
+  <div class="slide">
+    <div class="s-head">
+      <div class="s-tag-wrap"><span class="s-tag">How It Works &amp; Current Status of Development</span><span class="s-rubric-pill">Rubric #8 · TRL 7</span></div>
+      <span class="s-num">07 / 13</span>
+    </div>
+    <div class="s-body">
+      <h2 class="s-title">Five steps from village to direct sale.<br><em>Platform live. Pilot running.</em></h2>
+      <p class="s-lead" style="margin-bottom:22px">Beyond concept stage — our web platform, 8-state calendar, real WhatsApp onboarding, and buyer desk are live at <strong>ofc-two.vercel.app</strong> across our Assam and Chhattisgarh cohorts.</p>
+      <div class="grid-5">
+        <div class="box hi"><span class="box-tag">01 · Live</span><h4>AI + Price Signal</h4><p>Automated 1-on-1 WhatsApp sends analytics-backed 3 price numbers &amp; harvest window.</p></div>
+        <div class="box hi"><span class="box-tag">02 · Active</span><h4>Buyer Rate Lock</h4><p>Farmer taps YES to join a buyer/NERAMAC-backed lot — zero blind selling.</p></div>
+        <div class="box hi"><span class="box-tag">03 · Deployed</span><h4>IoT-Ready Grading</h4><p>Digital moisture log + ventilated crates cut post-harvest rot from 30% to 8%.</p></div>
+        <div class="box hi"><span class="box-tag">04 · Pilot</span><h4>20–50t Pool</h4><p>200 Assam ginger + Kabirdham (CG) farmers aggregated into graded lots.</p></div>
+        <div class="box warm"><span class="box-tag">05 · Direct</span><h4>Direct Settlement</h4><p>Farmer sells directly to NERAMAC or export buyer; OneFarm earns platform fee.</p></div>
+      </div>
+    </div>
+    <div class="s-foot"><span>Technology Readiness: <strong>TRL 7 (Live Platform + Field Pilot Execution)</strong></span><strong>ofc-two.vercel.app</strong></div>
+  </div>
+
+  <!-- SLIDE 8: ON-GROUND PROOF & FIELD TRACTION -->
+  <div class="slide">
+    <div class="s-head">
+      <div class="s-tag-wrap"><span class="s-tag">On-Ground Proof · Field Traction</span><span class="s-rubric-pill">Karbi Anglong, Assam</span></div>
+      <span class="s-num">08 / 13</span>
+    </div>
+    <div class="s-body">
+      <h2 class="s-title" style="font-size:clamp(26px,3.1vw,38px);margin-bottom:8px">Not a concept deck.<br><em>Real farmers, live stalls &amp; FSSAI-packed SKUs.</em></h2>
+      <p class="s-lead" style="font-size:14.5px;margin-bottom:16px">Direct community trust in Karbi Anglong, active local demand, and retail-ready organic packaging built on the ground.</p>
+      <div class="photo-grid">
+        <div class="photo-card">
+          <div class="photo-img-wrap"><img src="assets/traction/karbi-farmers.jpg" alt="OneFarm founder with Karbi Anglong farmers" style="object-position:center 22%"></div>
+          <div class="photo-cap"><strong>Direct Farmer Trust · Karbi Anglong</strong><span>Grassroots cluster onboarding</span></div>
+        </div>
+        <div class="photo-card">
+          <div class="photo-img-wrap"><img src="assets/traction/karbi-stall.jpg" alt="OneFarm bamboo showcase stall in Assam" style="object-position:center 28%"></div>
+          <div class="photo-cap"><strong>Karbi's Own — OneFarm Showcase</strong><span>Live regional market presence</span></div>
+        </div>
+        <div class="photo-card">
+          <div class="photo-img-wrap"><img src="assets/traction/customer-demand.jpg" alt="Customers purchasing OneFarm organic SKUs" style="object-position:center 25%"></div>
+          <div class="photo-cap"><strong>Active Consumer Pull</strong><span>Direct feedback &amp; repeat demand</span></div>
+        </div>
+        <div class="photo-card">
+          <div class="photo-img-wrap"><img src="assets/traction/packaged-skus.jpg" alt="OneFarm FSSAI organic packaged SKUs" style="object-position:center 55%"></div>
+          <div class="photo-cap"><strong>FSSAI-Registered Retail SKUs</strong><span>Flat Red Rice · Cinnamon · Lemongrass</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="s-foot"><span>Zero to One Farmbase · Karbi Anglong, Assam</span><strong>Real Field Execution · Ready to Scale</strong></div>
+  </div>
+
+  <!-- SLIDE 9: BUSINESS MODEL & UNIT ECONOMICS (ASSET-LIGHT PATH B) -->
+  <div class="slide">
+    <div class="s-head">
+      <div class="s-tag-wrap"><span class="s-tag">Business Model &amp; Unit Economics</span><span class="s-rubric-pill">Rubric #4 · Asset-Light</span></div>
+      <span class="s-num">09 / 13</span>
+    </div>
+    <div class="s-body">
+      <h2 class="s-title">100% asset-light platform.<br><em>Zero inventory risk. 74% gross margin.</em></h2>
+      <div class="grid-3" style="margin-bottom:16px">
+        <div class="box hi"><span class="box-tag">Stream 1 · Core (12–15% Fee)</span><h4>Platform &amp; Grading Fee</h4><p>Buyer/NERAMAC pays farmer directly; OneFarm charges a transparent 15% facilitation &amp; 48-hr grading fee.</p></div>
+        <div class="box"><span class="box-tag">Stream 2 · Compliance</span><h4>Export &amp; Processing Ops</h4><p>Per-tonne coordination fee for NERAMAC dehydration, APEDA docs &amp; phytosanitary clearance.</p></div>
+        <div class="box warm"><span class="box-tag">Stream 3 · Year 3+</span><h4>FPO SaaS &amp; Carbon</h4><p>Licensing OneFarm's WhatsApp price-signal + grading stack to FPOs &amp; state boards + carbon credits.</p></div>
+      </div>
+      <div class="grid-2">
+        <div class="box">
+          <span class="box-tag">Karbi Anglong Ginger · Per Tonne Facilitated</span>
+          <div class="econ-row"><span>Direct Farmer Realization (via NERAMAC / Buyer)</span><span>₹63,000–₹70,000 / t</span></div>
+          <div class="econ-row"><span>Export Powder Value (180 kg @ ₹680/kg)</span><span>₹1,22,000 / t</span></div>
+          <div class="econ-row"><span>OneFarm Platform &amp; Grading Fee (15%)</span><span>₹18,300 / t</span></div>
+          <div class="econ-row"><span>Direct Field Grading &amp; Ops Cost</span><span>− ₹4,800 / t</span></div>
+          <div class="econ-row"><span>Net Platform Contribution (74% GM)</span><span>₹13,500 / t</span></div>
+        </div>
+        <div class="box hi">
+          <span class="box-tag">Queen Pineapple · Per Tonne Facilitated</span>
+          <div class="econ-row"><span>Direct Farmer Realization (via NERAMAC / Export)</span><span>₹12,000–₹18,000 / t</span></div>
+          <div class="econ-row"><span>FOB Export Lot Value (@ ₹115/kg)</span><span>₹1,15,000 / t</span></div>
+          <div class="econ-row"><span>OneFarm Grading &amp; Export Facilitation Fee (15%)</span><span>₹17,250 / t</span></div>
+          <div class="econ-row"><span>Direct Field &amp; Cold-Chain Routing Cost</span><span>− ₹4,250 / t</span></div>
+          <div class="econ-row"><span>Net Platform Contribution (75% GM)</span><span>₹13,000 / t</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="s-foot"><strong>Zero crop-buying working capital lockup · Farmer sells directly to NERAMAC or buyers · SaaS-like 74% margin</strong></div>
+  </div>
+
+  <!-- SLIDE 9: PRODUCT MARKET FIT -->
+  <div class="slide">
+    <div class="s-head">
+      <div class="s-tag-wrap"><span class="s-tag">Product Market Fit &amp; Farmer Impact</span><span class="s-rubric-pill">Rubric #3</span></div>
+      <span class="s-num">10 / 13</span>
+    </div>
+    <div class="s-body">
+      <h2 class="s-title">Dual-sided fit.<br><em>Farmers sell direct. Buyers get scale.</em></h2>
+      <div class="grid-4" style="margin-bottom:16px">
+        <div class="box hi"><span class="box-tag">Farmer Uplift</span><div class="metric-big">₹8,000+</div><p>Extra net income per season (direct price + saved rot)</p></div>
+        <div class="box hi"><span class="box-tag">Loss Cut</span><div class="metric-big">30% → 8%</div><p>Post-harvest rot cut via 48-hr village grading</p></div>
+        <div class="box"><span class="box-tag">Supply Pull</span><div class="metric-big">200</div><p>Year 1 Assam + Chhattisgarh pilot cohort</p></div>
+        <div class="box warm"><span class="box-tag">Buyer Pull</span><div class="metric-big">20–50t</div><p>Graded GI lots for NERAMAC, UAE, UK &amp; domestic buyers</p></div>
+      </div>
+      <div class="grid-2">
+        <div class="ba-col">
+          <h5 style="color:var(--red)">Before OneFarm</h5>
+          <ul>
+            <li>— Middleman sets the price at farm gate</li>
+            <li>— No village-level market price reference</li>
+            <li>— Sells 1 tonne alone at distressed mandi rate</li>
+            <li>— 30% crop lost to rot and poor harvest timing</li>
+          </ul>
+        </div>
+        <div class="ba-col after">
+          <h5 style="color:var(--green)">After OneFarm</h5>
+          <ul>
+            <li>✓ Direct access to NERAMAC &amp; verified buyers (zero middleman)</li>
+            <li>✓ Weekly WhatsApp signal — 3 numbers — any phone</li>
+            <li>✓ Part of 20–50t graded export lot</li>
+            <li>✓ Graded within 48 hrs (8% rot) + transparent direct payout</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="s-foot"><span>Audited farmer income uplift</span><strong>Direct Farmer-to-NERAMAC &amp; Export Buyer Settlement</strong></div>
+  </div>
+
+  <!-- SLIDE 10: COMPETITIVE & GTM STRATEGY -->
+  <div class="slide">
+    <div class="s-head">
+      <div class="s-tag-wrap"><span class="s-tag">Market, Competitive &amp; Go-To-Market Strategy</span><span class="s-rubric-pill">Rubric #7</span></div>
+      <span class="s-num">11 / 13</span>
+    </div>
+    <div class="s-body">
+      <h2 class="s-title">Why OneFarm wins where<br><em>national apps &amp; middlemen fail.</em></h2>
+      <div class="box warm" style="margin-bottom:16px">
+        <span class="box-tag">Competitive Edge</span>
+        <p><strong>vs. DeHaat / Ninjacart:</strong> Built for plains commodities and smartphone apps; absent in hill GI clusters. &nbsp;·&nbsp; <strong>vs. e-NAM / NERAMAC alone:</strong> District-level or FPO-dependent. &nbsp;·&nbsp; <strong>OneFarm Edge:</strong> Zero-app WhatsApp + 48-hr village grading + floor price deployable in 4–6 weeks.</p>
+      </div>
+      <div class="grid-3">
+        <div class="box hi">
+          <span class="box-tag">Year 1 · NER + Chhattisgarh</span>
+          <h4>200 Farmers · ₹52L GM</h4>
+          <p>• Karbi Anglong &amp; Golaghat ginger (Assam)<br>• Kabirdham kodo-kutki &amp; chilli (CG)<br>• 2 harvest cycles + audited uplift proof</p>
+        </div>
+        <div class="box">
+          <span class="box-tag">Year 2 · NE + Uttarakhand + CG</span>
+          <h4>800+ Farmers · ₹1.1 Cr Net</h4>
+          <p>• <strong>Dehradun CoE base:</strong> Pahadi ginger, GI Tejpatta, Rajma &amp; millets<br>• All 8 NE states + Uttarakhand + 3 CG districts<br>• Ready to operate registered office in Uttarakhand</p>
+        </div>
+        <div class="box">
+          <span class="box-tag">Year 3 · National Platform</span>
+          <h4>2,500+ Farmers · ₹3.8 Cr Net</h4>
+          <p>• 12+ states, 8+ specialty crops<br>• FPO &amp; State Board SaaS licensing<br>• eNAM price layer + Carbon credits</p>
+        </div>
+      </div>
+    </div>
+    <div class="s-foot"><span>4–6 week cluster launch playbook</span><strong>NER pilot running · Uttarakhand CoE next · India follows</strong></div>
+  </div>
+
+  <!-- SLIDE 11: STRENGTH OF THE TEAM -->
+  <div class="slide">
+    <div class="s-head">
+      <div class="s-tag-wrap"><span class="s-tag">Strength of the Team</span><span class="s-rubric-pill">Rubric #9</span></div>
+      <span class="s-num">12 / 13</span>
+    </div>
+    <div class="s-body">
+      <h2 class="s-title">National brand strategy meets<br><em>Northeast ground execution.</em></h2>
+      <div class="grid-2" style="margin-bottom:16px">
+        <div class="box hi">
+          <span class="box-tag">Founder &amp; CEO · Brand, Demand &amp; Export</span>
+          <h4>Meenu Kashyap</h4>
+          <p style="margin-top:8px">• 15+ years brand strategy &amp; creative direction across Cheil Worldwide, JWT/WPP, DDB Mudra, Adfactors PR.<br>• Clients: Samsung, Honda Cars India, Pepsi India, Amway India, Gujarat Tourism.<br>• Runs YMK Digital; co-founded OneFarm Northeast, Hastagatha, Converse Convert.</p>
+        </div>
+        <div class="box hi">
+          <span class="box-tag">Co-Founder &amp; COO · Supply Chain &amp; Field Ops</span>
+          <h4>Sudhanshu Mahapatra</h4>
+          <p style="margin-top:8px">• Operations and supply chain specialist for Northeast India agricultural markets.<br>• Deep network across Assam's agriculture ecosystem — FPOs, NERAMAC, state agri bodies.<br>• Direct village-level execution capability across aggregation and 48-hr grading.</p>
+        </div>
+      </div>
+      <div class="box">
+        <span class="box-tag">Institutional &amp; Ground Alignment</span>
+        <p>Active working linkages across <strong>NERAMAC</strong> processing units, <strong>APEDA</strong> export compliance channels, Karbi Anglong &amp; Golaghat village aggregators, and Kabirdham (Chhattisgarh) cluster partners.</p>
+      </div>
+    </div>
+    <div class="s-foot"><span>Complementary Founder-Market Fit</span><strong>Demand &amp; Brand + Last-Mile Ground Supply Chain</strong></div>
+  </div>
+
+  <!-- SLIDE 12: EXTERNAL FUNDING STATUS & FUND UTILIZATION PLAN (PATH B ASSET-LIGHT) -->
+  <div class="slide">
+    <div class="s-head">
+      <div class="s-tag-wrap"><span class="s-tag">STPI IGNITE CoE · Seed Grant Utilization Plan</span><span class="s-rubric-pill">Rs.15L Tranche Plan</span></div>
+      <span class="s-num">13 / 13</span>
+    </div>
+    <div class="s-body">
+      <h2 class="s-title">₹15 Lakh STPI IGNITE grant.<br><em>3 milestone tranches. Zero inventory risk.</em></h2>
+      <div class="box warm" style="margin-bottom:16px">
+        <span class="box-tag">Status of External Funding</span>
+        <p><strong>100% Founder-Funded to TRL 7 (₹0 External Debt):</strong> Built the live platform (<strong>ofc-two.vercel.app</strong>), real WhatsApp onboarding, 8-state crop engine, and Assam field traction. Seeking the <strong>₹15 Lakh STPI IGNITE CoE seed grant</strong> to expand the same playbook into <strong>Uttarakhand Himalayan clusters</strong> from Dehradun.</p>
+      </div>
+      <div class="grid-3" style="margin-bottom:16px">
+        <div class="box hi">
+          <span class="box-tag">Tranche 1 · ₹2.5 Lakh (17%)</span>
+          <h4>Onboarding &amp; Baseline</h4>
+          <p>Initial grant-in-aid for Dehradun cluster baseline, Uttarakhand farmer onboarding &amp; automated WhatsApp Cloud API activation.</p>
+        </div>
+        <div class="box hi">
+          <span class="box-tag">Tranche 2 · ₹7.5 Lakh (50%)</span>
+          <h4>Prototype &amp; Agri 4.0 Stack</h4>
+          <p>IoT-ready digital moisture/humidity grading kits, ventilated crates, AI advisory &amp; automated lot-pooling analytics.</p>
+        </div>
+        <div class="box warm">
+          <span class="box-tag">Tranche 3 · ₹5.0 Lakh (33%)</span>
+          <h4>Market Validation &amp; Scale</h4>
+          <p>Direct buyer/NERAMAC linkage for graded hill-agri lots, pilot uplift audit &amp; Uttarakhand cluster replication.</p>
+        </div>
+      </div>
+      <p style="text-align:center;font-size:18px;font-weight:500;letter-spacing:-0.015em;color:var(--ink)">“Proven in Northeast India. <span style="color:var(--green)">Built to scale across Uttarakhand's Himalayan clusters.</span>”</p>
+    </div>
+    <div class="s-foot"><strong>Live Platform: ofc-two.vercel.app</strong><strong>OneFarm-STPI-IGNITE-Dehradun.pptx</strong></div>
+  </div>
+
+</div>
+
+<div class="dots" id="dots"></div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const dotsWrap = document.getElementById('dots');
+const chips = document.querySelectorAll('.r-chip');
+let cur = 0;
+
+slides.forEach((_, i) => {
+  const b = document.createElement('button');
+  b.className = 'dot' + (i === 0 ? ' on' : '');
+  b.onclick = () => goS(i);
+  dotsWrap.appendChild(b);
+});
+
+function goS(n){
+  slides[cur].classList.remove('active');
+  dotsWrap.children[cur].classList.remove('on');
+  chips[cur].classList.remove('on');
+  cur = (n + slides.length) % slides.length;
+  slides[cur].classList.add('active');
+  dotsWrap.children[cur].classList.add('on');
+  chips[cur].classList.add('on');
+  chips[cur].scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'});
+  document.getElementById('sc').textContent = (cur + 1) + ' / ' + slides.length;
+}
+function nextS(){ goS(cur + 1); }
+function prevS(){ goS(cur - 1); }
+
+document.addEventListener('keydown', (e) => {
+  if (document.getElementById('pin-gate').style.display === 'grid') return;
+  if (e.key === 'ArrowRight' || e.key === ' ') nextS();
+  if (e.key === 'ArrowLeft') prevS();
+});
+
+function checkDeckAuth(){
+  const ok = localStorage.getItem('of_deck_auth') === '4488' || sessionStorage.getItem('of_deck_unlocked') === '1' || window.location.hash === '#4488';
+  if (ok) {
+    localStorage.setItem('of_deck_auth', '4488');
+    document.getElementById('pin-gate').style.display = 'none';
+  } else {
+    document.getElementById('pin-gate').style.display = 'grid';
+    setTimeout(() => document.getElementById('deck-pin').focus(), 80);
+  }
+}
+function unlockDeckGate(){
+  const v = document.getElementById('deck-pin').value.trim();
+  if (v === '4488') {
+    localStorage.setItem('of_deck_auth', '4488');
+    sessionStorage.setItem('of_deck_unlocked', '1');
+    document.getElementById('pin-gate').style.display = 'none';
+  } else {
+    document.getElementById('deck-pin-err').style.display = 'block';
+    document.getElementById('deck-pin').value = '';
+  }
+}
+checkDeckAuth();
+</script>
+</body>
+</html>
