@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OneFarm — 48-Hr Field Grading App</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#F8FAFC;
+  --surface:#FFFFFF;
+  --ink:#1E1B4B;
+  --ink2:#475569;
+  --muted:#94A3B8;
+  --line:#E2E8F0;
+  --teal:#0F766E;
+  --teal-soft:#F0FDFA;
+  --teal-border:#99F6E4;
+  --indigo-soft:#EEF2FF;
+  --red:#DC2626;
+  --red-soft:#FEF2F2;
+  --font:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--canvas);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-bottom:48px}
+a{color:inherit;text-decoration:none}
+
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:700;font-size:15px;letter-spacing:-0.02em;display:flex;align-items:center;gap:8px}
+.brand em{font-style:normal;color:var(--teal)}
+.pill{font-size:11px;font-weight:600;padding:3px 10px;border-radius:100px;background:var(--indigo-soft);color:var(--ink)}
+.pill.live{background:var(--teal-soft);color:var(--teal)}
+.nav-links{display:flex;gap:8px;align-items:center}
+.link-btn{font-size:12px;font-weight:500;color:var(--ink2);padding:6px 12px;border-radius:100px;border:1px solid var(--line);background:#FFFFFF}
+.link-btn:hover{background:var(--indigo-soft);color:var(--ink)}
+
+.wrap{max-width:620px;margin:0 auto;padding:24px 16px}
+.head{margin-bottom:20px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:6px;display:block}
+h1{font-size:28px;font-weight:700;letter-spacing:-0.03em;line-height:1.1;margin-bottom:6px}
+.sub{font-size:14px;color:var(--ink2);line-height:1.5}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 4px 20px rgba(30,27,75,0.03)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:13px}
+.field label{font-size:11.5px;font-weight:600;color:var(--ink2)}
+.field input,.field select,.field textarea{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:#FFFFFF;color:var(--ink);font-size:14px;font-family:var(--font);outline:none;transition:border-color .15s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,0.08)}
+.field textarea{resize:vertical;min-height:68px}
+
+.btn{width:100%;padding:13px 16px;border-radius:12px;border:none;background:var(--ink);color:#FFFFFF;font-size:14.5px;font-weight:600;font-family:var(--font);cursor:pointer;transition:background .15s}
+.btn:hover{background:#312E81}
+.btn-teal{background:var(--teal)}
+.btn-teal:hover{background:#0D635C}
+.btn:disabled{opacity:0.6;cursor:not-allowed}
+
+.banner{padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.45;margin-top:14px;display:none}
+.banner.ok{display:block;background:var(--teal-soft);border:1px solid var(--teal-border);color:var(--teal)}
+.banner.err{display:block;background:var(--red-soft);border:1px solid #FECACA;color:var(--red)}
+
+.photo-preview{width:100%;max-height:180px;object-fit:cover;border-radius:12px;border:1px solid var(--line);margin-top:6px;display:none}
+
+.log-item{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.log-item:last-child{border-bottom:none;padding-bottom:0}
+.log-title{font-size:14px;font-weight:600;color:var(--ink)}
+.log-meta{font-size:12px;color:var(--ink2);margin-top:3px;line-height:1.4}
+.grade-badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:100px;white-space:nowrap;background:var(--teal-soft);color:var(--teal)}
+.grade-badge.b{background:var(--indigo-soft);color:var(--ink)}
+.grade-badge.c{background:var(--red-soft);color:var(--red)}
+
+/* PIN Gate */
+#pin-gate{position:fixed;inset:0;background:rgba(248,250,252,0.96);backdrop-filter:blur(18px);z-index:1000;display:none;place-items:center;padding:20px}
+.pin-box{background:#FFFFFF;border:1px solid var(--line);border-radius:22px;padding:34px 28px;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(30,27,75,0.08)}
+.pin-in{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);font-size:24px;font-weight:600;letter-spacing:.4em;text-align:center;margin:16px 0 12px;color:var(--ink);font-family:var(--font);outline:none}
+.pin-in:focus{border-color:var(--teal)}
+
+@media(max-width:480px){
+  .grid-2{grid-template-columns:1fr}
+  .card{padding:18px}
+}
+</style>
+</head>
+<body>
+
+<div id="pin-gate">
+  <div class="pin-box">
+    <span class="eyebrow">OneFarm Field Ops</span>
+    <h2 style="font-size:22px;font-weight:700;letter-spacing:-0.02em;margin-bottom:6px">48-Hr Grading Access</h2>
+    <p style="font-size:13px;color:var(--ink2)">Enter your 4-digit ops PIN to log village QC inspections.</p>
+    <input id="pin-in" class="pin-in" type="password" maxlength="4" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter')unlockOps()">
+    <div id="pin-err" style="font-size:12px;color:var(--red);margin-bottom:10px;display:none">Incorrect PIN.</div>
+    <button class="btn btn-teal" onclick="unlockOps()">Unlock Grading Form</button>
+    <a href="index.html" class="link-btn" style="display:block;margin-top:10px;text-align:center">Return to OneFarm</a>
+  </div>
+</div>
+
+<header class="topbar">
+  <a href="index.html" class="brand">One<em>Farm</em> <span class="pill" id="mode-pill">Checking DB...</span></a>
+  <div class="nav-links">
+    <a href="admin.html" class="link-btn">Ops Desk</a>
+    <a href="index.html" class="link-btn">Home</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <span class="eyebrow">Village Field Agent · 48-Hr SLA</span>
+    <h1>Log Grading Inspection</h1>
+    <p class="sub">Record weight, digital moisture reading, crate count, and grade so pooled export lots stay buyer-verified.</p>
+  </div>
+
+  <form class="card" id="grade-form" onsubmit="submitGrade(event)">
+    <div class="grid-2">
+      <div class="field">
+        <label for="agent-name">Field Agent Name</label>
+        <input id="agent-name" required placeholder="e.g. B. Rongpi" value="B. Rongpi">
+      </div>
+      <div class="field">
+        <label for="lot-code">Lot Code</label>
+        <input id="lot-code" required placeholder="LOT-AS-2026-W52" value="LOT-AS-2026-W52">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="farmer-code">Farmer ID</label>
+        <input id="farmer-code" list="farmer-datalist" required placeholder="OF-AS-205">
+        <datalist id="farmer-datalist"></datalist>
+      </div>
+      <div class="field">
+        <label for="crop">Crop</label>
+        <select id="crop" required>
+          <option value="Karbi Anglong Ginger">Karbi Anglong Ginger (Assam)</option>
+          <option value="Queen Pineapple">Queen Pineapple (Tripura)</option>
+          <option value="Khasi Mandarin">Khasi Mandarin (Meghalaya)</option>
+          <option value="Chak-Hao Black Rice">Chak-Hao Black Rice (Manipur)</option>
+          <option value="Pahadi Ginger">Pahadi Ginger (Uttarakhand)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="weight-kg">Net Weight (kg)</label>
+        <input id="weight-kg" type="number" step="0.1" min="1" required placeholder="e.g. 1200">
+      </div>
+      <div class="field">
+        <label for="moisture-pct">Digital Moisture Meter (%)</label>
+        <input id="moisture-pct" type="number" step="0.1" min="0" max="100" required placeholder="e.g. 78.5">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="grade">QC Grade</label>
+        <select id="grade" required>
+          <option value="A-Export">A-Export (Premium / NERAMAC)</option>
+          <option value="B-Domestic">B-Domestic (Wholesale)</option>
+          <option value="C-Reject">C-Reject (Sorted Out)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="crate-count">Ventilated Crates</label>
+        <input id="crate-count" type="number" min="0" step="1" required placeholder="e.g. 48" value="0">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="photo-url">Photo URL (optional)</label>
+      <input id="photo-url" type="url" placeholder="https://... (optional lot photo link)">
+    </div>
+
+    <div class="field">
+      <label for="photo-file">Attach Lot Photo (local preview)</label>
+      <input id="photo-file" type="file" accept="image/*" capture="environment" onchange="previewPhoto(event)">
+      <img id="photo-preview" class="photo-preview" alt="Lot inspection preview">
+    </div>
+
+    <div class="field">
+      <label for="notes">Inspection Notes</label>
+      <textarea id="notes" placeholder="Soil brushing, curing status, bruising or rot check..."></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-teal" id="submit-btn">Save 48-Hr Grading Log →</button>
+    <div id="status-banner" class="banner"></div>
+  </form>
+
+  <section class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h2 style="font-size:16px;font-weight:700;letter-spacing:-0.01em">Recent 48-Hr Grading Logs</h2>
+      <span id="log-count" class="pill">0 logs</span>
+    </div>
+    <div id="logs-list" style="font-size:13px;color:var(--muted)">Loading logs...</div>
+  </section>
+</main>
+
+<script>
+const LOCAL_LOGS_KEY = 'of_grading_logs_v1';
+const LOCAL_FARMERS_KEY = 'of_reg_v2';
+let serverLogs = [];
+
+function checkAuth() {
+  const ok = localStorage.getItem('of_ops_auth') === '4488' || localStorage.getItem('of_deck_auth') === '4488' || window.location.hash === '#4488';
+  if (ok) {
+    localStorage.setItem('of_ops_auth', '4488');
+    document.getElementById('pin-gate').style.display = 'none';
+    loadContext();
+  } else {
+    document.getElementById('pin-gate').style.display = 'grid';
+    setTimeout(() => document.getElementById('pin-in').focus(), 60);
+  }
+}
+
+function unlockOps() {
+  const v = document.getElementById('pin-in').value.trim();
+  if (v === '4488') {
+    localStorage.setItem('of_ops_auth', '4488');
+    document.getElementById('pin-gate').style.display = 'none';
+    loadContext();
+  } else {
+    document.getElementById('pin-err').style.display = 'block';
+    document.getElementById('pin-in').value = '';
+  }
+}
+
+function getLocalJson(key) {
+  try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { return []; }
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, (m) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;' }[m]));
+}
+
+function previewPhoto(evt) {
+  const file = evt.target.files && evt.target.files[0];
+  const img = document.getElementById('photo-preview');
+  if (!file) { img.style.display = 'none'; return; }
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    img.src = e.target.result;
+    img.style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+}
+
+async function loadContext() {
+  const pill = document.getElementById('mode-pill');
+  const dl = document.getElementById('farmer-datalist');
+  const farmersMap = new Map();
+
+  // Always seed from browser localStorage too
+  for (const lf of getLocalJson(LOCAL_FARMERS_KEY)) {
+    const code = lf.id || lf.farmer_code;
+    if (code) farmersMap.set(code, `${lf.name || 'Farmer'} (${lf.crop || ''})`);
+  }
+
+  try {
+    const res = await fetch('/api/lots');
+    const data = await res.json();
+    if (data && data.ok) {
+      if (data.dbConnected) {
+        pill.textContent = 'Supabase Live';
+        pill.classList.add('live');
+      } else {
+        pill.textContent = 'Demo Mode';
+      }
+      for (const f of (data.farmers || [])) {
+        if (f.farmer_code) farmersMap.set(f.farmer_code, `${f.name || 'Farmer'} (${f.crop || ''})`);
+      }
+      serverLogs = data.gradingLogs || [];
+    } else {
+      pill.textContent = 'Offline Local';
+    }
+  } catch (e) {
+    pill.textContent = 'Offline Local';
+    serverLogs = [];
+  }
+
+  dl.innerHTML = '';
+  for (const [code, label] of farmersMap.entries()) {
+    const opt = document.createElement('option');
+    opt.value = code;
+    opt.textContent = label;
+    dl.appendChild(opt);
+  }
+
+  renderLogs();
+}
+
+function renderLogs() {
+  const localLogs = getLocalJson(LOCAL_LOGS_KEY);
+  const seen = new Set();
+  const merged = [];
+  for (const item of [...localLogs, ...serverLogs]) {
+    const key = item.id || `${item.farmer_code}-${item.graded_at}-${item.weight_kg}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    merged.push(item);
+  }
+
+  document.getElementById('log-count').textContent = `${merged.length} log${merged.length === 1 ? '' : 's'}`;
+  const listEl = document.getElementById('logs-list');
+  if (merged.length === 0) {
+    listEl.innerHTML = '<div style="padding:10px 0;color:var(--muted)">No grading logs recorded yet.</div>';
+    return;
+  }
+
+  listEl.innerHTML = merged.slice(0, 20).map((g) => {
+    const gr = String(g.grade || '');
+    const cls = /^B/i.test(gr) ? 'b' : (/^C/i.test(gr) ? 'c' : '');
+    const when = g.graded_at ? new Date(g.graded_at).toLocaleString('en-IN') : 'Just now';
+    return `
+      <div class="log-item">
+        <div>
+          <div class="log-title">${escapeHtml(g.farmer_code)} · ${escapeHtml(g.crop)}</div>
+          <div class="log-meta">
+            <strong>${escapeHtml(g.weight_kg)} kg</strong> · Moisture <strong>${escapeHtml(g.moisture_pct)}%</strong> · ${escapeHtml(g.crate_count || 0)} crates<br>
+            Lot ${escapeHtml(g.lot_code)} · Agent: ${escapeHtml(g.agent_name)} · ${escapeHtml(when)}
+            ${g.notes ? `<br>Note: ${escapeHtml(g.notes)}` : ''}
+          </div>
+        </div>
+        <span class="grade-badge ${cls}">${escapeHtml(gr)}</span>
+      </div>`;
+  }).join('');
+}
+
+async function submitGrade(evt) {
+  evt.preventDefault();
+  const btn = document.getElementById('submit-btn');
+  const banner = document.getElementById('status-banner');
+  btn.disabled = true;
+  btn.textContent = 'Saving...';
+  banner.className = 'banner';
+  banner.textContent = '';
+
+  const payload = {
+    agent_name: document.getElementById('agent-name').value.trim(),
+    lot_code: document.getElementById('lot-code').value.trim(),
+    farmer_code: document.getElementById('farmer-code').value.trim().toUpperCase(),
+    crop: document.getElementById('crop').value,
+    weight_kg: Number(document.getElementById('weight-kg').value),
+    moisture_pct: Number(document.getElementById('moisture-pct').value),
+    grade: document.getElementById('grade').value,
+    crate_count: Number(document.getElementById('crate-count').value || 0),
+    photo_url: document.getElementById('photo-url').value.trim(),
+    notes: document.getElementById('notes').value.trim()
+  };
+
+  let savedLog = { id: `local-${Date.now()}`, ...payload, graded_at: new Date().toISOString() };
+  let modeMsg = 'Saved locally (offline/demo mirror).';
+
+  try {
+    const res = await fetch('/api/grading', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (res.ok && data.ok) {
+      savedLog = data.log || savedLog;
+      if (data.mode === 'live') {
+        modeMsg = data.commitmentUpdated
+          ? 'Saved to Supabase DB and marked farmer lot commitment as GRADED.'
+          : 'Saved to Supabase DB successfully.';
+      } else {
+        modeMsg = 'Saved in Demo Mode (connect Supabase env vars in Vercel for cloud persistence).';
+      }
+    } else {
+      throw new Error(data.error || 'Server rejected grading log');
+    }
+  } catch (err) {
+    modeMsg = `Saved locally on device (API unavailable: ${err.message}).`;
+  }
+
+  // Always keep a local device mirror
+  const localLogs = getLocalJson(LOCAL_LOGS_KEY);
+  localLogs.unshift(savedLog);
+  localStorage.setItem(LOCAL_LOGS_KEY, JSON.stringify(localLogs.slice(0, 50)));
+
+  banner.className = 'banner ok';
+  banner.textContent = modeMsg;
+
+  document.getElementById('weight-kg').value = '';
+  document.getElementById('moisture-pct').value = '';
+  document.getElementById('crate-count').value = '0';
+  document.getElementById('notes').value = '';
+  document.getElementById('photo-url').value = '';
+  document.getElementById('photo-file').value = '';
+  document.getElementById('photo-preview').style.display = 'none';
+
+  btn.disabled = false;
+  btn.textContent = 'Save 48-Hr Grading Log →';
+  renderLogs();
+}
+
+checkAuth();
+</script>
+</body>
+</html>

@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OneFarm — Ops &amp; Direct Buyer Lot Desk</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#F8FAFC;
+  --surface:#FFFFFF;
+  --ink:#1E1B4B;
+  --ink2:#475569;
+  --muted:#94A3B8;
+  --line:#E2E8F0;
+  --teal:#0F766E;
+  --teal-soft:#F0FDFA;
+  --teal-border:#99F6E4;
+  --indigo-soft:#EEF2FF;
+  --red:#DC2626;
+  --red-soft:#FEF2F2;
+  --amber:#B45309;
+  --amber-soft:#FFFBEB;
+  --font:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--canvas);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-bottom:60px}
+a{color:inherit;text-decoration:none}
+
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tb-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:16px;letter-spacing:-0.02em}
+.brand em{font-style:normal;color:var(--teal)}
+.status-pill{font-size:11px;font-weight:600;padding:3px 10px;border-radius:100px;background:var(--amber-soft);color:var(--amber);border:1px solid #FDE68A}
+.status-pill.live{background:var(--teal-soft);color:var(--teal);border-color:var(--teal-border)}
+.tb-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.link-btn{font-size:12px;font-weight:500;color:var(--ink2);padding:6px 12px;border-radius:100px;border:1px solid var(--line);background:#FFFFFF;cursor:pointer;font-family:var(--font)}
+.link-btn:hover{background:var(--indigo-soft);color:var(--ink)}
+
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:6px;display:block}
+h1{font-size:32px;font-weight:700;letter-spacing:-0.03em;line-height:1.1;margin-bottom:6px}
+.sub{font-size:14.5px;color:var(--ink2);margin-bottom:22px}
+
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.kpi-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:6px}
+.kpi-val{font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+.kpi.accent .kpi-val{color:var(--teal)}
+
+.tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px;flex-wrap:wrap}
+.tab{padding:8px 16px;border-radius:100px;border:1px solid var(--line);background:#FFFFFF;color:var(--ink2);font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font);transition:all .15s}
+.tab.on{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
+.pane{display:none}
+.pane.on{display:block}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}
+.price-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.p-card{border:1px solid var(--line);border-radius:16px;padding:18px;background:#FFFFFF}
+.p-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;gap:8px}
+.p-title{font-size:16px;font-weight:700;color:var(--ink)}
+.p-state{font-size:11px;font-weight:600;color:var(--teal);background:var(--teal-soft);padding:2px 9px;border-radius:100px}
+
+.inputs-4{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:10px}
+.field label{display:block;font-size:11px;font-weight:600;color:var(--ink2);margin-bottom:4px}
+.field input,.field textarea,.field select{width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);font-size:13.5px;color:var(--ink);font-family:var(--font);outline:none;background:#FFFFFF}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--teal)}
+
+.btn{padding:9px 15px;border-radius:10px;border:1px solid var(--line);background:#FFFFFF;color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font);transition:all .15s;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:var(--indigo-soft)}
+.btn-pri{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
+.btn-pri:hover{background:#312E81}
+.btn-teal{background:var(--teal);color:#FFFFFF;border-color:var(--teal)}
+.btn-teal:hover{background:#0D635C}
+
+.lot-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.lot-card{border:1px solid var(--line);border-radius:16px;padding:18px;background:#FFFFFF}
+.prog-track{height:10px;background:var(--indigo-soft);border-radius:100px;overflow:hidden;margin:10px 0 8px}
+.prog-fill{height:100%;background:var(--teal);border-radius:100px;transition:width .35s ease}
+.lot-stats{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2);flex-wrap:wrap;gap:6px}
+
+.search-row{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.search-row input{flex:1;min-width:220px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);font-size:13.5px;font-family:var(--font);outline:none}
+.search-row input:focus{border-color:var(--teal)}
+
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:10px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);border-bottom:1px solid var(--line);font-weight:600}
+td{padding:11px 12px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top}
+td strong{color:var(--ink)}
+tr:last-child td{border-bottom:none}
+.table-wrap{overflow-x:auto}
+
+.toast{padding:11px 14px;border-radius:12px;font-size:13px;margin-top:12px;display:none}
+.toast.ok{display:block;background:var(--teal-soft);border:1px solid var(--teal-border);color:var(--teal)}
+.toast.err{display:block;background:var(--red-soft);border:1px solid #FECACA;color:var(--red)}
+.preview-box{background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px;white-space:pre-wrap;color:var(--ink2);margin-top:10px;max-height:240px;overflow-y:auto;font-family:ui-monospace,Consolas,monospace}
+
+/* PIN Gate */
+#pin-gate{position:fixed;inset:0;background:rgba(248,250,252,0.96);backdrop-filter:blur(18px);z-index:1000;display:none;place-items:center;padding:20px}
+.pin-box{background:#FFFFFF;border:1px solid var(--line);border-radius:22px;padding:34px 28px;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(30,27,75,0.08)}
+.pin-in{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);font-size:24px;font-weight:600;letter-spacing:.4em;text-align:center;margin:16px 0 12px;color:var(--ink);font-family:var(--font);outline:none}
+.pin-in:focus{border-color:var(--teal)}
+
+@media(max-width:860px){
+  .kpi-row{grid-template-columns:repeat(2,1fr)}
+  .price-grid,.lot-grid{grid-template-columns:1fr}
+}
+@media print{
+  .topbar,.tabs,.no-print,#pin-gate{display:none !important}
+  body{background:#FFFFFF;padding:0}
+  .wrap{max-width:100%;padding:0}
+  .pane{display:none !important}
+  #pane-lots{display:block !important}
+  .card,.lot-card{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div id="pin-gate">
+  <div class="pin-box">
+    <span class="eyebrow">OneFarm Ops Desk</span>
+    <h2 style="font-size:22px;font-weight:700;letter-spacing:-0.02em;margin-bottom:6px">Admin &amp; Buyer Lot Desk</h2>
+    <p style="font-size:13px;color:var(--ink2)">Enter your 4-digit ops PIN to manage prices, broadcasts, and export lots.</p>
+    <input id="pin-in" class="pin-in" type="password" maxlength="4" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter')unlockAdmin()">
+    <div id="pin-err" style="font-size:12px;color:var(--red);margin-bottom:10px;display:none">Incorrect PIN.</div>
+    <button class="btn btn-pri" style="width:100%;justify-content:center;padding:12px" onclick="unlockAdmin()">Unlock Ops Desk</button>
+    <a href="index.html" class="link-btn" style="display:block;margin-top:10px;text-align:center">Return to OneFarm</a>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="tb-left">
+    <a href="index.html" class="brand">One<em>Farm</em> Ops Desk</a>
+    <span id="db-badge" class="status-pill">Supabase: Checking...</span>
+    <span id="wa-badge" class="status-pill">WhatsApp API: Checking...</span>
+  </div>
+  <div class="tb-right">
+    <button class="link-btn" onclick="loadDesk()">Refresh</button>
+    <a href="agent.html" class="link-btn">Field Grading App</a>
+    <a href="deck-stpi.html" class="link-btn">STPI Deck</a>
+    <a href="index.html" class="link-btn">Home</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <span class="eyebrow">Lean v1 Control Center · Asset-Light Aggregation</span>
+  <h1>Direct Buyer &amp; Price Desk</h1>
+  <p class="sub">Manage Monday 3-number price signals, broadcast 1-on-1 WhatsApp alerts, and export verified 20–50t lot certificates for NERAMAC and export buyers.</p>
+
+  <section class="kpi-row">
+    <div class="kpi"><div class="kpi-label">Registered Farmers</div><div class="kpi-val" id="kpi-farmers">0</div></div>
+    <div class="kpi accent"><div class="kpi-label">Committed Tonnage</div><div class="kpi-val" id="kpi-committed">0 t</div></div>
+    <div class="kpi accent"><div class="kpi-label">48-Hr Graded Tonnage</div><div class="kpi-val" id="kpi-graded">0 t</div></div>
+    <div class="kpi"><div class="kpi-label">Grading Inspections</div><div class="kpi-val" id="kpi-logs">0</div></div>
+  </section>
+
+  <nav class="tabs no-print">
+    <button class="tab on" onclick="showTab('prices', this)">1. Monday Price Index &amp; Broadcast</button>
+    <button class="tab" onclick="showTab('lots', this)">2. Pooled Export Lots (20–50t)</button>
+    <button class="tab" onclick="showTab('registry', this)">3. Farmers &amp; Grading Logs</button>
+  </nav>
+
+  <!-- TAB 1: MONDAY PRICE INDEX -->
+  <section class="pane on" id="pane-prices">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+        <div>
+          <h2 style="font-size:18px;font-weight:700">Weekly 3-Number Price Index</h2>
+          <p style="font-size:13px;color:var(--ink2)">Edit rates once per week, save to Supabase, and send 1-on-1 WhatsApp Monday signals.</p>
+        </div>
+        <button class="btn btn-teal" onclick="broadcastAll()">Broadcast Monday Signal →</button>
+      </div>
+      <div id="broadcast-status" class="toast"></div>
+      <div id="broadcast-preview"></div>
+      <div class="price-grid" id="price-grid" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: POOLED EXPORT LOTS -->
+  <section class="pane" id="pane-lots">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+        <div>
+          <h2 style="font-size:18px;font-weight:700">Pooled Export Lots (20t Threshold)</h2>
+          <p style="font-size:13px;color:var(--ink2)">Committed farmer tonnage vs. 48-hr field-graded tonnage, ready for NERAMAC or direct buyer dispatch.</p>
+        </div>
+        <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" onclick="exportLotCsv()">Export Lot Certificate (CSV)</button>
+          <button class="btn btn-pri" onclick="window.print()">Print Buyer Lot Sheet</button>
+        </div>
+      </div>
+      <div class="lot-grid" id="lot-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: FARMERS & GRADING LOGS -->
+  <section class="pane" id="pane-registry">
+    <div class="card">
+      <div class="search-row">
+        <input id="reg-search" placeholder="Search farmers or grading logs by ID, name, crop, or state..." oninput="renderRegistry()">
+        <button class="btn" onclick="exportFarmersCsv()">Export Farmers CSV</button>
+      </div>
+
+      <h3 style="font-size:15px;font-weight:700;margin-bottom:10px">Onboarded Farmers Registry</h3>
+      <div class="table-wrap" style="margin-bottom:24px">
+        <table>
+          <thead>
+            <tr><th>Farmer ID</th><th>Name</th><th>Cluster</th><th>Crop</th><th>Expected</th><th>Phone</th><th>Status</th></tr>
+          </thead>
+          <tbody id="farmers-tbody"></tbody>
+        </table>
+      </div>
+
+      <h3 style="font-size:15px;font-weight:700;margin-bottom:10px">48-Hr Village Grading Logs</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Lot</th><th>Farmer ID</th><th>Crop</th><th>Weight</th><th>Moisture</th><th>Grade</th><th>Crates</th><th>Agent</th></tr>
+          </thead>
+          <tbody id="grading-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const ADMIN_PIN_KEY = 'of_ops_auth';
+let stateData = {
+  dbConnected: false,
+  whatsappConnected: false,
+  prices: [],
+  farmers: [],
+  commitments: [],
+  gradingLogs: [],
+  lotSummary: []
+};
+
+function getLocalJson(key) {
+  try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { return []; }
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, (m) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;' }[m]));
+}
+
+function getPin() {
+  return localStorage.getItem(ADMIN_PIN_KEY) || localStorage.getItem('of_deck_auth') || '4488';
+}
+
+function checkAuth() {
+  const ok = localStorage.getItem(ADMIN_PIN_KEY) === '4488' || localStorage.getItem('of_deck_auth') === '4488' || window.location.hash === '#4488';
+  if (ok) {
+    localStorage.setItem(ADMIN_PIN_KEY, '4488');
+    document.getElementById('pin-gate').style.display = 'none';
+    loadDesk();
+  } else {
+    document.getElementById('pin-gate').style.display = 'grid';
+    setTimeout(() => document.getElementById('pin-in').focus(), 60);
+  }
+}
+
+function unlockAdmin() {
+  const v = document.getElementById('pin-in').value.trim();
+  if (v === '4488') {
+    localStorage.setItem(ADMIN_PIN_KEY, '4488');
+    document.getElementById('pin-gate').style.display = 'none';
+    loadDesk();
+  } else {
+    document.getElementById('pin-err').style.display = 'block';
+    document.getElementById('pin-in').value = '';
+  }
+}
+
+function showTab(name, btn) {
+  document.querySelectorAll('.tab').forEach((t) => t.classList.remove('on'));
+  document.querySelectorAll('.pane').forEach((p) => p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('pane-' + name).classList.add('on');
+}
+
+function mergeFarmers(serverFarmers) {
+  const map = new Map();
+  for (const f of serverFarmers || []) {
+    map.set(f.farmer_code, f);
+  }
+  for (const lf of getLocalJson('of_reg_v2')) {
+    const code = lf.id || lf.farmer_code;
+    if (code && !map.has(code)) {
+      map.set(code, {
+        farmer_code: code,
+        name: lf.name || 'Farmer',
+        state: lf.state || 'Assam',
+        district: lf.dist || lf.district || '',
+        crop: lf.crop || 'Karbi Anglong Ginger',
+        expected_tonnes: Number(lf.vol || lf.expected_tonnes || 0),
+        phone: lf.phone || '',
+        status: 'LOCAL'
+      });
+    }
+  }
+  return Array.from(map.values());
+}
+
+function mergeLogs(serverLogs) {
+  const seen = new Set();
+  const out = [];
+  for (const g of [...getLocalJson('of_grading_logs_v1'), ...(serverLogs || [])]) {
+    const k = g.id || `${g.farmer_code}-${g.weight_kg}-${g.graded_at}`;
+    if (seen.has(k)) continue;
+    seen.add(k);
+    out.push(g);
+  }
+  return out;
+}
+
+async function loadDesk() {
+  const dbBadge = document.getElementById('db-badge');
+  const waBadge = document.getElementById('wa-badge');
+  try {
+    const res = await fetch('/api/lots');
+    const data = await res.json();
+    if (data && data.ok) {
+      stateData = {
+        ...data,
+        farmers: mergeFarmers(data.farmers),
+        gradingLogs: mergeLogs(data.gradingLogs)
+      };
+      if (data.dbConnected) {
+        dbBadge.textContent = 'Supabase DB: Live';
+        dbBadge.classList.add('live');
+      } else {
+        dbBadge.textContent = 'Supabase DB: Demo Fallback';
+        dbBadge.classList.remove('live');
+      }
+      if (data.whatsappConnected) {
+        waBadge.textContent = 'WhatsApp API: Live';
+        waBadge.classList.add('live');
+      } else {
+        waBadge.textContent = 'WhatsApp API: Fallback';
+        waBadge.classList.remove('live');
+      }
+    }
+  } catch (e) {
+    dbBadge.textContent = 'Supabase DB: Offline';
+    waBadge.textContent = 'WhatsApp API: Fallback';
+    stateData.farmers = mergeFarmers([]);
+    stateData.gradingLogs = mergeLogs([]);
+  }
+
+  renderKpis();
+  renderPrices();
+  renderLots();
+  renderRegistry();
+}
+
+function renderKpis() {
+  const totalCommitted = (stateData.lotSummary || []).reduce((s, l) => s + Number(l.committedTonnes || 0), 0);
+  const totalGraded = (stateData.gradingLogs || []).reduce((s, g) => s + Number(g.weight_kg || 0) / 1000, 0);
+  document.getElementById('kpi-farmers').textContent = stateData.farmers.length;
+  document.getElementById('kpi-committed').textContent = `${totalCommitted.toFixed(1)} t`;
+  document.getElementById('kpi-graded').textContent = `${totalGraded.toFixed(2)} t`;
+  document.getElementById('kpi-logs').textContent = stateData.gradingLogs.length;
+}
+
+function renderPrices() {
+  const grid = document.getElementById('price-grid');
+  grid.innerHTML = (stateData.prices || []).map((p, idx) => `
+    <div class="p-card">
+      <div class="p-head">
+        <div class="p-title">${escapeHtml(p.crop)}</div>
+        <span class="p-state">${escapeHtml(p.state)}</span>
+      </div>
+      <div class="inputs-4">
+        <div class="field"><label>Mandi (Rs/kg)</label><input id="pm-${idx}" type="number" step="0.5" value="${escapeHtml(p.mandi_rate)}"></div>
+        <div class="field"><label>Export Fresh (Rs/kg)</label><input id="pe-${idx}" type="number" step="0.5" value="${escapeHtml(p.export_rate)}"></div>
+        <div class="field"><label>Export Powder (Rs/kg)</label><input id="pp-${idx}" type="number" step="0.5" placeholder="Optional" value="${p.export_powder_rate ?? ''}"></div>
+        <div class="field"><label>Direct Target (Rs/kg)</label><input id="pt-${idx}" type="number" step="0.5" value="${escapeHtml(p.direct_target_rate)}"></div>
+      </div>
+      <div class="field" style="margin-bottom:10px">
+        <label>Weekly Advisory Note</label>
+        <input id="pa-${idx}" value="${escapeHtml(p.advisory_note || '')}" placeholder="Short curing or harvest timing note">
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-pri" onclick="savePrice(${idx})">Save Price Index</button>
+        <button class="btn" onclick="broadcastCrop(${idx})">Broadcast Crop Signal</button>
+      </div>
+      <div id="p-toast-${idx}" class="toast"></div>
+    </div>
+  `).join('');
+}
+
+async function savePrice(idx) {
+  const p = stateData.prices[idx];
+  const toast = document.getElementById(`p-toast-${idx}`);
+  toast.className = 'toast';
+  const payload = {
+    crop: p.crop,
+    state: p.state,
+    week_label: p.week_label || '2026-W52',
+    mandi_rate: Number(document.getElementById(`pm-${idx}`).value),
+    export_rate: Number(document.getElementById(`pe-${idx}`).value),
+    export_powder_rate: document.getElementById(`pp-${idx}`).value === '' ? null : Number(document.getElementById(`pp-${idx}`).value),
+    direct_target_rate: Number(document.getElementById(`pt-${idx}`).value),
+    advisory_note: document.getElementById(`pa-${idx}`).value.trim()
+  };
+
+  try {
+    const res = await fetch('/api/prices', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-admin-pin': getPin() },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error || 'Failed to save price');
+    stateData.prices[idx] = { ...p, ...payload };
+    toast.className = 'toast ok';
+    toast.textContent = data.mode === 'live'
+      ? `Saved ${p.crop} to Supabase weekly_prices.`
+      : `Preview updated for ${p.crop} (Demo Mode — add Supabase env vars for cloud persistence).`;
+  } catch (err) {
+    toast.className = 'toast err';
+    toast.textContent = err.message;
+  }
+}
+
+async function broadcastCrop(idx) {
+  const p = stateData.prices[idx];
+  await runBroadcast(p.crop, 'ALL');
+}
+
+async function broadcastAll() {
+  const first = stateData.prices[0];
+  await runBroadcast(first ? first.crop : 'Karbi Anglong Ginger', 'ALL');
+}
+
+async function runBroadcast(crop, state) {
+  const statusEl = document.getElementById('broadcast-status');
+  const prevEl = document.getElementById('broadcast-preview');
+  statusEl.className = 'toast';
+  statusEl.style.display = 'block';
+  statusEl.textContent = `Preparing 1-on-1 Monday signal for ${crop}...`;
+  prevEl.innerHTML = '';
+
+  const matchingFarmers = stateData.farmers.filter((f) => !crop || f.crop === crop);
+  try {
+    const res = await fetch('/api/whatsapp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-admin-pin': getPin() },
+      body: JSON.stringify({
+        action: 'broadcast_monday',
+        crop,
+        state,
+        farmers: matchingFarmers
+      })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error || 'Broadcast failed');
+
+    statusEl.className = 'toast ok';
+    statusEl.textContent = data.mode === 'meta_cloud_api_live'
+      ? `Sent ${data.sent} / ${data.total} live 1-on-1 WhatsApp messages for ${crop}.`
+      : `Preview generated for ${data.total} farmer(s) in ${crop} (Meta Cloud API env vars not set yet).`;
+
+    if (data.previews && data.previews.length > 0) {
+      prevEl.innerHTML = `<div class="preview-box">${escapeHtml(data.previews[0].message)}</div>`;
+    }
+  } catch (err) {
+    statusEl.className = 'toast err';
+    statusEl.textContent = err.message;
+  }
+}
+
+function renderLots() {
+  const grid = document.getElementById('lot-grid');
+  grid.innerHTML = (stateData.lotSummary || []).map((l) => `
+    <div class="lot-card">
+      <div class="p-head">
+        <div class="p-title">${escapeHtml(l.crop)}</div>
+        <span class="p-state">${escapeHtml(l.state)}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:13px">
+        <span><strong>${escapeHtml(l.committedTonnes)} t</strong> committed / ${escapeHtml(l.targetLotTonnes)} t goal</span>
+        <span style="color:var(--teal);font-weight:700">${escapeHtml(l.progressPct)}%</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" style="width:${Number(l.progressPct || 0)}%"></div></div>
+      <div class="lot-stats">
+        <span>Graded: <strong>${escapeHtml(l.gradedTonnes)} t</strong></span>
+        <span>Farmers: <strong>${escapeHtml(l.farmerCount)}</strong></span>
+        <span>Avg Moisture: <strong>${l.avgMoisturePct !== null ? l.avgMoisturePct + '%' : 'N/A'}</strong></span>
+        <span>Crates: <strong>${escapeHtml(l.crateCount)}</strong></span>
+      </div>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)">
+        Mandi Rs.${escapeHtml(l.mandiRate)} · Export Rs.${escapeHtml(l.exportRate)} · Direct Target <strong style="color:var(--teal)">Rs.${escapeHtml(l.directTargetRate)}/kg</strong>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderRegistry() {
+  const q = (document.getElementById('reg-search').value || '').toLowerCase().trim();
+  const fRows = stateData.farmers.filter((f) => !q || JSON.stringify(f).toLowerCase().includes(q));
+  document.getElementById('farmers-tbody').innerHTML = fRows.length === 0
+    ? '<tr><td colspan="7" style="color:var(--muted)">No matching farmers.</td></tr>'
+    : fRows.map((f) => `
+      <tr>
+        <td><strong>${escapeHtml(f.farmer_code)}</strong></td>
+        <td>${escapeHtml(f.name)}</td>
+        <td>${escapeHtml(f.district ? f.district + ', ' : '')}${escapeHtml(f.state)}</td>
+        <td>${escapeHtml(f.crop)}</td>
+        <td>${escapeHtml(f.expected_tonnes)} t</td>
+        <td>${escapeHtml(f.phone || 'N/A')}</td>
+        <td><span class="p-state">${escapeHtml(f.status || 'ACTIVE')}</span></td>
+      </tr>`).join('');
+
+  const gRows = stateData.gradingLogs.filter((g) => !q || JSON.stringify(g).toLowerCase().includes(q));
+  document.getElementById('grading-tbody').innerHTML = gRows.length === 0
+    ? '<tr><td colspan="8" style="color:var(--muted)">No grading logs yet.</td></tr>'
+    : gRows.map((g) => `
+      <tr>
+        <td>${escapeHtml(g.lot_code)}</td>
+        <td><strong>${escapeHtml(g.farmer_code)}</strong></td>
+        <td>${escapeHtml(g.crop)}</td>
+        <td><strong>${escapeHtml(g.weight_kg)} kg</strong></td>
+        <td>${escapeHtml(g.moisture_pct)}%</td>
+        <td><span class="p-state">${escapeHtml(g.grade)}</span></td>
+        <td>${escapeHtml(g.crate_count || 0)}</td>
+        <td>${escapeHtml(g.agent_name)}</td>
+      </tr>`).join('');
+}
+
+function downloadCsv(filename, rows) {
+  const csv = rows.map((r) => r.map((cell) => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function exportLotCsv() {
+  const rows = [
+    ['Crop', 'State', 'Target Tonnes', 'Committed Tonnes', 'Graded Tonnes', 'Farmers', 'Avg Moisture %', 'Crates', 'Mandi Rs/kg', 'Export Rs/kg', 'Direct Target Rs/kg'],
+    ...(stateData.lotSummary || []).map((l) => [l.crop, l.state, l.targetLotTonnes, l.committedTonnes, l.gradedTonnes, l.farmerCount, l.avgMoisturePct ?? '', l.crateCount, l.mandiRate, l.exportRate, l.directTargetRate])
+  ];
+  downloadCsv('onefarm-lot-certificate.csv', rows);
+}
+
+function exportFarmersCsv() {
+  const rows = [
+    ['Farmer ID', 'Name', 'District', 'State', 'Crop', 'Expected Tonnes', 'Phone', 'Status'],
+    ...stateData.farmers.map((f) => [f.farmer_code, f.name, f.district || '', f.state, f.crop, f.expected_tonnes, f.phone || '', f.status || 'ACTIVE'])
+  ];
+  downloadCsv('onefarm-farmers-registry.csv', rows);
+}
+
+checkAuth();
+</script>
+</body>
+</html>

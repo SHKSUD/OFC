@@ -1,9 +1,27 @@
 // Vercel Serverless Function: Meta WhatsApp Business Webhook
 // Endpoint: GET & POST /api/webhook
-// Required Vercel Env Vars:
+// Env Vars:
 //   WHATSAPP_VERIFY_TOKEN     - Set to "onefarm_verify_4488" in Meta Developer Console & Vercel
 //   WHATSAPP_TOKEN            - Meta Cloud API Permanent Access Token
 //   WHATSAPP_PHONE_NUMBER_ID  - Meta WhatsApp Business Phone Number ID
+
+import { DEFAULT_PRICES, isDbConfigured, dbSelect, dbInsert } from './_supabase.js';
+
+function currentLotCode(state = 'AS') {
+  const codeMap = { Assam: 'AS', Tripura: 'TR', Meghalaya: 'ML', Manipur: 'MN', Uttarakhand: 'UK', Chhattisgarh: 'CG' };
+  const st = codeMap[state] || 'NE';
+  return `LOT-${st}-2026-W52`;
+}
+
+async function getActivePrices() {
+  if (isDbConfigured()) {
+    const res = await dbSelect('weekly_prices', 'is_active=eq.true&order=crop.asc');
+    if (!res.error && Array.isArray(res.data) && res.data.length > 0) {
+      return res.data;
+    }
+  }
+  return DEFAULT_PRICES;
+}
 
 export default async function handler(req, res) {
   // 1. Meta Webhook Verification (GET)
@@ -28,19 +46,63 @@ export default async function handler(req, res) {
 
       if (!msg) return res.status(200).json({ ok: true, ignored: true });
 
-      const from = msg.from;
+      const from = String(msg.from || '').replace(/[^\d]/g, '');
       const text = (msg.text?.body || msg.interactive?.button_reply?.title || '').trim();
       const buttonId = msg.interactive?.button_reply?.id || '';
 
       let replyText = '';
+      let commitmentSaved = false;
+
       if (/^yes|lock/i.test(text) || buttonId.startsWith('LOCK_')) {
-        replyText = [
+        let farmer = null;
+        let lotTotalTonnes = null;
+        let cropName = 'Karbi Anglong Ginger';
+        let lotCode = 'LOT-AS-2026-W52';
+
+        if (isDbConfigured() && from) {
+          const fRes = await dbSelect('farmers', `phone=eq.${encodeURIComponent(from)}&limit=1`);
+          if (!fRes.error && Array.isArray(fRes.data) && fRes.data.length > 0) {
+            farmer = fRes.data[0];
+            cropName = farmer.crop;
+            lotCode = currentLotCode(farmer.state);
+          }
+
+          const prices = await getActivePrices();
+          const matchedPrice = prices.find((p) => p.crop.toLowerCase() === cropName.toLowerCase()) || prices[0];
+          const committedTonnes = farmer ? Number(farmer.expected_tonnes || 1.0) : 1.0;
+
+          const insRes = await dbInsert('lot_commitments', {
+            lot_code: lotCode,
+            farmer_code: farmer ? farmer.farmer_code : (buttonId.replace('LOCK_', '') || `WA-${from.slice(-4)}`),
+            farmer_phone: from,
+            crop: cropName,
+            state: farmer ? farmer.state : 'Assam',
+            committed_tonnes: committedTonnes,
+            target_rate: Number(matchedPrice?.direct_target_rate || 68),
+            channel: 'NERAMAC',
+            status: 'COMMITTED'
+          });
+          commitmentSaved = !insRes.error;
+
+          const poolRes = await dbSelect('lot_commitments', `crop=eq.${encodeURIComponent(cropName)}&status=in.(COMMITTED,GRADED)`);
+          if (!poolRes.error && Array.isArray(poolRes.data)) {
+            lotTotalTonnes = poolRes.data.reduce((sum, row) => sum + Number(row.committed_tonnes || 0), 0).toFixed(1);
+          }
+        }
+
+        const lines = [
           `[OneFarm Lot Confirmation]`,
-          `Confirmed! Your harvest is now pooled into this week's 20-50t graded NERAMAC / Export lot.`,
+          `Confirmed! Your ${cropName} harvest is pooled into ${lotCode}.`
+        ];
+        if (lotTotalTonnes !== null) {
+          lines.push(`Current Pooled Lot: ${lotTotalTonnes}t / 20t export threshold.`);
+        }
+        lines.push(
           `• 48-Hr Village Grading Agent assigned`,
           `• Ventilated mesh crates scheduled`,
           `• Direct farmer-to-buyer settlement (zero middleman)`
-        ].join('\n');
+        );
+        replyText = lines.join('\n');
       } else if (/storage|rot|cure/i.test(text) || buttonId.startsWith('ROT_')) {
         replyText = [
           `[OneFarm Zero-Rot Advisory (30% -> 8%)]`,
@@ -49,12 +111,14 @@ export default async function handler(req, res) {
           `3. Never pack in plastic sacks - use OneFarm breathable mesh crates.`
         ].join('\n');
       } else if (/price|rate|mandi/i.test(text)) {
-        replyText = [
-          `[OneFarm Live Price Signal]`,
-          `Karbi Anglong Ginger: Mandi Rs.60/kg | Export Powder Rs.680/kg | Direct Lot Target Rs.63-70/kg.`,
-          `Queen Pineapple: Mandi Rs.8/kg | Direct FOB Export Rs.115/kg.`,
-          `Reply YES to join this week's graded lot.`
-        ].join('\n');
+        const prices = await getActivePrices();
+        const lines = [`[OneFarm Live 3-Number Price Signal]`];
+        for (const p of prices.slice(0, 4)) {
+          const powder = p.export_powder_rate ? ` | Powder Rs.${p.export_powder_rate}` : '';
+          lines.push(`${p.crop}: Mandi Rs.${p.mandi_rate} | Export Rs.${p.export_rate}${powder} | Target Rs.${p.direct_target_rate}/kg`);
+        }
+        lines.push(`Reply YES to join this week's 20-50t graded lot.`);
+        replyText = lines.join('\n');
       } else {
         replyText = [
           `Namaskar from OneFarm!`,
@@ -68,7 +132,7 @@ export default async function handler(req, res) {
         await fetch(`https://graph.facebook.com/v21.0/${phoneId}/messages`, {
           method: 'POST',
           headers: {
-            'Authorization': `Bearer ${apiToken}`,
+            Authorization: `Bearer ${apiToken}`,
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
@@ -80,7 +144,7 @@ export default async function handler(req, res) {
         });
       }
 
-      return res.status(200).json({ ok: true, repliedTo: from });
+      return res.status(200).json({ ok: true, repliedTo: from, commitmentSaved, preview: replyText });
     } catch (e) {
       return res.status(200).json({ ok: false, error: e.message });
     }
