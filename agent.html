@@ -529,6 +529,40 @@ async function submitGrade(evt) {
 }
 
 checkAuth();
+
+/* Desktop & Mobile PWA Refresh Notification */
+function showPwaUpdateBanner() {
+  if (document.getElementById('pwa-update-toast')) return;
+  const t = document.createElement('div');
+  t.id = 'pwa-update-toast';
+  t.setAttribute('role', 'status');
+  t.style.cssText = 'position:fixed;right:16px;bottom:20px;z-index:260;background:#1E1B4B;color:#FFFFFF;padding:11px 14px;border-radius:14px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:0 14px 36px rgba(30,27,75,0.26);border:1px solid rgba(255,255,255,0.12);max-width:calc(100vw - 32px)';
+  t.innerHTML = '<span>✨ A newer version of OneFarm is ready</span><button onclick="location.reload()" style="border:none;background:#14B8A6;color:#FFFFFF;font-weight:700;padding:6px 12px;border-radius:100px;cursor:pointer;font-size:12px;white-space:nowrap">Refresh Now</button><button onclick="this.parentElement.remove()" aria-label="Dismiss" style="border:none;background:transparent;color:rgba(255,255,255,0.7);font-size:16px;line-height:1;cursor:pointer;padding:2px 4px">×</button>';
+  document.body.appendChild(t);
+}
+if ('serviceWorker' in navigator) {
+  let hadController = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController) { hadController = true; return; }
+    showPwaUpdateBanner();
+  });
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').then((reg) => {
+      if (reg.waiting && navigator.serviceWorker.controller) showPwaUpdateBanner();
+      reg.addEventListener('updatefound', () => {
+        const nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener('statechange', () => {
+          if (nw.state === 'installed' && navigator.serviceWorker.controller) showPwaUpdateBanner();
+        });
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') reg.update().catch(() => {});
+      });
+      setInterval(() => reg.update().catch(() => {}), 5 * 60 * 1000);
+    }).catch(() => {});
+  });
+}
 </script>
 </body>
 </html>

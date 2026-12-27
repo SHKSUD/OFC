@@ -1,5 +1,5 @@
 // OneFarm Desktop & Mobile PWA Service Worker — Offline Shell + Network-First Freshness
-const CACHE_NAME = 'onefarm-pwa-v5';
+const CACHE_NAME = 'onefarm-pwa-v6';
 const CORE_ASSETS = [
   '/',
   '/index.html',
