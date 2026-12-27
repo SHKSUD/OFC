@@ -72,7 +72,11 @@ h1{font-size:28px;font-weight:700;letter-spacing:-0.03em;line-height:1.1;margin-
 .receipt-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;margin-bottom:14px;opacity:0.95}
 .wa-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px;border-radius:10px;background:#FFFFFF;color:var(--ink);font-weight:700;font-size:13px}
 
-.photo-preview{width:100%;max-height:180px;object-fit:cover;border-radius:12px;border:1px solid var(--line);margin-top:6px;display:none}
+.photo-preview{width:100%;max-height:180px;object-fit:cover;border-radius:12px;border:1px solid var(--line);margin-top:8px;display:none}
+.file-pick{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;padding:10px 14px;border-radius:12px;border:1.5px dashed var(--teal-border);background:var(--teal-soft);color:var(--teal);font-size:13.5px;font-weight:600;cursor:pointer;transition:all .15s}
+.file-pick:hover{background:#CCFBF1;border-color:var(--teal)}
+.file-pick input{display:none}
+.file-hint{font-size:11px;color:var(--muted);margin-top:3px}
 
 .log-item{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .log-item:last-child{border-bottom:none;padding-bottom:0}
@@ -117,6 +121,7 @@ h1{font-size:28px;font-weight:700;letter-spacing:-0.03em;line-height:1.1;margin-
     <a href="index.html" class="link-btn">🌾 Farmer App</a>
     <a href="agent.html" class="link-btn active">📱 Field Agent</a>
     <a href="ops.html" class="link-btn">🧭 Ops &amp; Buyers</a>
+    <a href="landing.html" class="link-btn">▶ Film</a>
   </div>
 </header>
 
@@ -198,8 +203,12 @@ h1{font-size:28px;font-weight:700;letter-spacing:-0.03em;line-height:1.1;margin-
         <input id="farmer-phone" placeholder="e.g. 919625597715">
       </div>
       <div class="field">
-        <label for="photo-file">Lot Photo (local preview)</label>
-        <input id="photo-file" type="file" accept="image/*" capture="environment" onchange="previewPhoto(event)">
+        <label for="photo-file">Lot Photo</label>
+        <label class="file-pick" for="photo-file">
+          <span>📷</span> <span id="photo-lbl">Take / Attach Lot Photo</span>
+          <input id="photo-file" type="file" accept="image/*" capture="environment" onchange="previewPhoto(event)">
+        </label>
+        <span class="file-hint">On-device preview only (cloud upload in Phase 2)</span>
       </div>
     </div>
     <img id="photo-preview" class="photo-preview" alt="Lot inspection preview">
@@ -349,7 +358,9 @@ function checkGradeOverride() {
 function previewPhoto(evt) {
   const file = evt.target.files && evt.target.files[0];
   const img = document.getElementById('photo-preview');
-  if (!file) { img.style.display = 'none'; return; }
+  const lbl = document.getElementById('photo-lbl');
+  if (!file) { img.style.display = 'none'; if (lbl) lbl.textContent = 'Take / Attach Lot Photo'; return; }
+  if (lbl) lbl.textContent = file.name.length > 24 ? file.name.slice(0, 21) + '...' : file.name;
   const reader = new FileReader();
   reader.onload = (e) => { img.src = e.target.result; img.style.display = 'block'; };
   reader.readAsDataURL(file);
@@ -508,6 +519,8 @@ async function submitGrade(evt) {
   document.getElementById('notes').value = '';
   document.getElementById('photo-file').value = '';
   document.getElementById('photo-preview').style.display = 'none';
+  const lbl = document.getElementById('photo-lbl');
+  if (lbl) lbl.textContent = 'Take / Attach Lot Photo';
 
   btn.disabled = false;
   btn.textContent = 'Save 48-Hr Grading & Generate Receipt →';

@@ -175,7 +175,10 @@ tr:last-child td{border-bottom:none}
 .pin-in{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);font-size:22px;font-weight:700;letter-spacing:.4em;text-align:center;margin:14px 0 10px;outline:none;color:var(--ink)}
 .pin-in:focus{border-color:var(--teal)}
 
-.photo-preview{width:100%;max-height:170px;object-fit:cover;border-radius:10px;border:1px solid var(--line);margin-top:6px;display:none}
+.photo-preview{width:100%;max-height:170px;object-fit:cover;border-radius:10px;border:1px solid var(--line);margin-top:8px;display:none}
+.file-pick{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:42px;padding:9px 13px;border-radius:10px;border:1.5px dashed var(--teal-border);background:var(--teal-soft);color:var(--teal);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+.file-pick:hover{background:#CCFBF1;border-color:var(--teal)}
+.file-pick input{display:none}
 
 /* Mobile Bottom Nav */
 .mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;height:62px;background:rgba(255,255,255,0.96);backdrop-filter:blur(16px);border-top:1px solid var(--line);z-index:60;align-items:center;justify-content:space-around;padding:0 4px}
@@ -491,8 +494,11 @@ tr:last-child td{border-bottom:none}
                 <div class="field"><label>Ventilated Crates</label><input id="g-crates" type="number" min="0" step="1" value="0" required></div>
               </div>
               <div class="field">
-                <label>Lot Photo (local preview)</label>
-                <input id="g-photo-file" type="file" accept="image/*" capture="environment" onchange="previewGradePhoto(event)">
+                <label>Lot Photo (on-device preview)</label>
+                <label class="file-pick" for="g-photo-file">
+                  <span>📷</span> <span id="g-photo-lbl">Take / Attach Lot Photo</span>
+                  <input id="g-photo-file" type="file" accept="image/*" capture="environment" onchange="previewGradePhoto(event)">
+                </label>
                 <img id="g-photo-prev" class="photo-preview" alt="Lot preview">
               </div>
               <div class="field"><label>Inspection Notes</label><textarea id="g-notes" placeholder="Dry soil brushing, shade curing, zero-rot check..."></textarea></div>
@@ -1409,6 +1415,16 @@ function exportLotCsv() {
 
 let deferredPwaPrompt = null;
 if ('serviceWorker' in navigator) {
+  let hadController = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController) { hadController = true; return; }
+    if (document.getElementById('pwa-update-toast')) return;
+    const t = document.createElement('div');
+    t.id = 'pwa-update-toast';
+    t.style.cssText = 'position:fixed;right:18px;bottom:76px;z-index:250;background:#1E1B4B;color:#FFFFFF;padding:10px 14px;border-radius:100px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:0 12px 32px rgba(30,27,75,0.22)';
+    t.innerHTML = '<span>New OneFarm update ready</span><button onclick="location.reload()" style="border:none;background:#14B8A6;color:#FFFFFF;font-weight:700;padding:5px 11px;border-radius:100px;cursor:pointer;font-size:12px">Reload</button>';
+    document.body.appendChild(t);
+  });
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   });

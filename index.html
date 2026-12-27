@@ -395,6 +395,18 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 
         <div class="days-strip" id="weather-days"></div>
       </section>
+
+      <!-- CARD 6: 3-STEP ZERO-ROT CHECKLIST (Balanced into Left Column on Desktop) -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title" id="ui-chk-title">48-Hr Zero-Rot Preparation Checklist</div>
+            <div class="card-sub" id="chk-spec-sub">Target QC Spec: 76–82% cured rhizome moisture</div>
+          </div>
+          <span class="badge" id="ui-chk-badge">3 Steps</span>
+        </div>
+        <div id="checklist-items"></div>
+      </section>
     </div>
 
     <!-- RIGHT COLUMN: 1-TAP JOIN 20T LOT, MY JOURNEY & QC RECEIPT, AI CROP DOCTOR -->
@@ -484,18 +496,6 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 
         <div class="ai-ans" id="ai-ans-box">Select a question above to get tailored guidance for your crop and village weather.</div>
       </section>
-
-      <!-- CARD 6: 3-STEP ZERO-ROT CHECKLIST -->
-      <section class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title" id="ui-chk-title">48-Hr Zero-Rot Preparation Checklist</div>
-            <div class="card-sub" id="chk-spec-sub">Target QC Spec: 76–82% cured rhizome moisture</div>
-          </div>
-          <span class="badge" id="ui-chk-badge">3 Steps</span>
-        </div>
-        <div id="checklist-items"></div>
-      </section>
     </div>
   </div>
 </main>
@@ -572,7 +572,7 @@ const I18N = {
     j1: 'Price Signal', j2: '20t Lot Lock', j3: '48-Hr Grading', j4: 'QC Receipt', j5: 'Direct Payout',
     qc1: '🌧️ Safe to harvest this week?', qc2: '🧺 How to cut rot from 30% to 8%?', qc3: '📟 What moisture % passes Grade-A?', qc4: '🤝 How does direct NERAMAC pay work?',
     aiPlaceholder: 'Ask about curing, crates, moisture, or rates...', aiAskBtn: 'Ask →',
-    chkBadge: '3 Steps', stepWord: 'Step',
+    chkBadge: '3 Steps', stepWord: 'Step', qcTargetLbl: 'IoT QC Target', perCrateLbl: 'kg / crate',
     waTitle: '📲 OneFarm 1-on-1 WhatsApp:', waFoot: 'No groups, no spam — get Monday 3-number alerts & book 48-hr pickup on +91 8368289737.',
     rcptHead: '✓ Verified 48-Hr Village QC Receipt', rcptWeight: 'Verified Net Weight', rcptMoist: 'Digital Moisture & Grade', rcptAgent: 'Inspected By', rcptPay: 'Direct Buyer Settlement',
     cropLabels: {
@@ -623,7 +623,24 @@ const I18N = {
     j1: 'भाव सिग्नल', j2: '20t लॉट लॉक', j3: '48-घंटे ग्रेडिंग', j4: 'QC रसीद', j5: 'सीधा भुगतान',
     qc1: '🌧️ क्या इस हफ्ते कटाई सुरक्षित है?', qc2: '🧺 सड़न 30% से 8% कैसे घटाएं?', qc3: '📟 ग्रेड-A के लिए नमी % क्या हो?', qc4: '🤝 NERAMAC सीधा भुगतान कैसे होता है?',
     aiPlaceholder: 'सुखाने, क्रेट, नमी % या भाव के बारे में पूछें...', aiAskBtn: 'पूछें →',
-    chkBadge: '3 कदम', stepWord: 'कदम',
+    chkBadge: '3 कदम', stepWord: 'कदम', qcTargetLbl: 'IoT QC लक्ष्य', perCrateLbl: 'किलो / क्रेट',
+    chkByCat: {
+      rhizome: [
+        'खुदाई से 14–21 दिन पहले सिंचाई बंद करें ताकि अदरक का छिलका मजबूत हो सके।',
+        'सूखी मिट्टी हाथ से हल्के ब्रश से साफ करें — गांव में अदरक को पानी से न धोएं।',
+        '48 घंटे हवादार बांस की छांव में सुखाएं और केवल हवादार जाली क्रेट में पैक करें।'
+      ],
+      fruit: [
+        'सुबह 9 बजे से पहले सही पकाव (हल्का पीला रंग) पर डंठल सहित सावधानी से तोड़ें।',
+        'फल को खींचें या चोट न लगाएं; सुबह की ओस सूखने के बाद ही छंटाई करें।',
+        '48 घंटे के भीतर हवादार क्रेट में एक परत में रखें — ट्रक में खुला ढेर न लगाएं।'
+      ],
+      dry: [
+        'साफ तिरपाल या ऊंचे बांस के रैक पर धूप/छांव में सुरक्षित नमी % तक सुखाएं।',
+        'टूटे, खराब दाने और कंकड़ अलग करें ताकि ग्रेड-A निर्यात गुणवत्ता बनी रहे।',
+        '48-घंटे ग्राम QC पर डिजिटल मीटर से नमी जांचकर सील फूड-ग्रेड बैग में पैक करें।'
+      ]
+    },
     waTitle: '📲 OneFarm 1-on-1 व्हाट्सएप:', waFoot: 'कोई ग्रुप या स्पैम नहीं — सोमवार भाव और 48-घंटे पिकअप के लिए +91 8368289737।',
     rcptHead: '✓ सत्यापित 48-घंटे ग्राम QC रसीद', rcptWeight: 'सत्यापित शुद्ध वज़न', rcptMoist: 'डिजिटल नमी व ग्रेड', rcptAgent: 'जाँचकर्ता एजेंट', rcptPay: 'सीधा खरीदार भुगतान',
     cropLabels: {
@@ -674,7 +691,24 @@ const I18N = {
     j1: 'মূল্য সংকেত', j2: '২০ টন লট', j3: '৪৮-ঘণ্টা গ্ৰেডিং', j4: 'QC ৰচিদ', j5: 'পোনপটীয়া ধন',
     qc1: '🌧️ এই সপ্তাহত শস্য চপোৱা নিৰাপদ নে?', qc2: '🧺 পচন ৩০% ৰ পৰা ৮% লৈ কেনেকৈ কমাব?', qc3: '📟 গ্ৰেড-A ৰ বাবে আৰ্দ্ৰতা % কিমান?', qc4: '🤝 NERAMAC-এ কেনেকৈ ধন দিয়ে?',
     aiPlaceholder: 'শুকুওৱা, ক্ৰেট, আৰ্দ্ৰতা বা দৰ সোধক...', aiAskBtn: 'সোধক →',
-    chkBadge: '৩টা খাপ', stepWord: 'খাপ',
+    chkBadge: '৩টা খাপ', stepWord: 'খাপ', qcTargetLbl: 'IoT QC লক্ষ্য', perCrateLbl: 'কেজি / ক্ৰেট',
+    chkByCat: {
+      rhizome: [
+        'শস্য তোলাৰ ১৪–২১ দিন আগতেই পানী দিয়া বন্ধ কৰক যাতে ছাল টান হয়।',
+        'শুকান মাটি হাতেৰে লাহেকৈ চাফা কৰক — গাওঁত কেতিয়াও পানীৰে নুধুব।',
+        '৪৮ ঘণ্টা বতাহ চলাচল কৰা ছাঁত শুকুৱাই কেৱল জালি ক্ৰেটত পেক কৰক।'
+      ],
+      fruit: [
+        'ৰাতিপুৱা ৯ বজাৰ আগতে সঠিক পকন অৱস্থাত ঠাৰি সহ সাৱধানে চিঙক।',
+        'ফল নুঘঁহিব বা আঘাত নিদিব; ৰাতিপুৱাৰ নিয়ৰ শুকোৱাৰ পাছতহে বাছনি কৰক।',
+        '৪৮ ঘণ্টাৰ ভিতৰত বতাহ চলাচল কৰা ক্ৰেটত সজাই ৰাখক — মুকলিকৈ দম নকৰিব।'
+      ],
+      dry: [
+        'পৰিষ্কাৰ তিৰ্পাল বা ওখ চাঙত নিৰ্দিষ্ট আৰ্দ্ৰতা % লৈকে ভালদৰে শুকুৱাওক।',
+        'ভঙা, বেয়া দানা আৰু শিলগুটি বাছি আঁতৰাওক যাতে গ্ৰেড-A মান বজাই থাকে।',
+        '৪৮-ঘণ্টীয়া QC-ত ডিজিটেল মিটাৰেৰে আৰ্দ্ৰতা জুখি ফুড-গ্ৰেড বেগত ছীল কৰক।'
+      ]
+    },
     waTitle: '📲 OneFarm ১-অন-১ হোৱাটছএপ:', waFoot: 'কোনো গ্ৰুপ নাই — সোমবাৰৰ দৰ আৰু ৪৮-ঘণ্টীয়া পিকআপৰ বাবে +91 8368289737।',
     rcptHead: '✓ ৪৮-ঘণ্টীয়া গাওঁ QC ৰচিদ', rcptWeight: 'প্ৰমাণিত ওজন', rcptMoist: 'আৰ্দ্ৰতা আৰু গ্ৰেড', rcptAgent: 'পৰীক্ষক', rcptPay: 'পোনপটীয়া মূল্য',
     cropLabels: {
@@ -725,7 +759,24 @@ const I18N = {
     j1: 'দর সংকেত', j2: '২০ টন লট', j3: '৪৮-ঘণ্টা গ্রেডিং', j4: 'QC রসিদ', j5: 'সরাসরি টাকা',
     qc1: '🌧️ এই সপ্তাহে ফসল তোলা নিরাপদ?', qc2: '🧺 পচন ৩০% থেকে ৮% কীভাবে কমাব?', qc3: '📟 গ্রেড-A আর্দ্রতা % কত?', qc4: '🤝 NERAMAC সরাসরি পেমেন্ট কীভাবে?',
     aiPlaceholder: 'শুকানো, ক্রেট, আর্দ্রতা বা দর জিজ্ঞাসা করুন...', aiAskBtn: 'জিজ্ঞাসা →',
-    chkBadge: '৩টি ধাপ', stepWord: 'ধাপ',
+    chkBadge: '৩টি ধাপ', stepWord: 'ধাপ', qcTargetLbl: 'IoT QC লক্ষ্য', perCrateLbl: 'কেজি / ক্রেট',
+    chkByCat: {
+      rhizome: [
+        'ফসল তোলার ১৪–২১ দিন আগে সেচ বন্ধ করুন যাতে আদার খোসা শক্ত হয়।',
+        'শুকনো মাটি হাত দিয়ে আলতো করে ঝেড়ে ফেলুন — গ্রামে কখনো পানি দিয়ে ধোবেন না।',
+        '৪৮ ঘণ্টা বাতাস চলাচলযোগ্য ছায়ায় শুকিয়ে কেবল জালি ক্রেটে প্যাক করুন।'
+      ],
+      fruit: [
+        'সকাল ৯টার আগে সঠিক পাকা অবস্থায় বোঁটাসহ সাবধানে ফল তুলুন।',
+        'ফলে আঘাত লাগতে দেবেন না; সকালের শিশির শুকানোর পরই গ্রেডিং করুন।',
+        '৪৮ ঘণ্টার মধ্যে বাতাস চলাচলযোগ্য ক্রেটে সাজিয়ে রাখুন — খোলা স্তূপ করবেন না।'
+      ],
+      dry: [
+        'পরিষ্কার ত্রিপল বা উঁচু মাচায় নিরাপদ আর্দ্রতা % পর্যন্ত ভালোভাবে শুকান।',
+        'ভাঙা, নষ্ট দানা ও পাথর আলাদা করুন যাতে গ্রেড-A রপ্তানি মান বজায় থাকে।',
+        '৪৮-ঘণ্টার গ্রাম QC-তে ডিজিটাল মিটারে আর্দ্রতা মেপে ফুড-গ্রেড ব্যাগে সিল করুন।'
+      ]
+    },
     waTitle: '📲 OneFarm ১-অন-১ হোয়াটসঅ্যাপ:', waFoot: 'কোনো গ্রুপ বা স্প্যাম নয় — সোমবার দর ও ৪৮-ঘণ্টা পিকআপের জন্য +91 8368289737।',
     rcptHead: '✓ যাচাইকৃত ৪৮-ঘণ্টা গ্রাম QC রসিদ', rcptWeight: 'যাচাইকৃত ওজন', rcptMoist: 'আর্দ্রতা ও গ্রেড', rcptAgent: 'পরিদর্শক', rcptPay: 'সরাসরি ক্রেতা মূল্য',
     cropLabels: {
@@ -1028,9 +1079,11 @@ function renderCropEverything() {
   document.getElementById('pool-bar').style.width = `${pct}%`;
   document.getElementById('pool-meta').textContent = `${fCnt} ${t.farmersIn} ${info.cluster} · ${gradedT} t ${t.gradedA}`;
 
-  // Checklist
-  document.getElementById('chk-spec-sub').textContent = `IoT QC Target: ${info.moistSpec} (~${info.kgCrate} kg / crate)`;
-  document.getElementById('checklist-items').innerHTML = info.steps.map((st, idx) => `
+  // Checklist (localized for EN/HI/AS/BN)
+  const cat = /Ginger/i.test(activeCrop) ? 'rhizome' : (/Pineapple|Mandarin/i.test(activeCrop) ? 'fruit' : 'dry');
+  const localizedSteps = (t.chkByCat && t.chkByCat[cat]) ? t.chkByCat[cat] : info.steps;
+  document.getElementById('chk-spec-sub').textContent = `${t.qcTargetLbl}: ${info.moistSpec} (~${info.kgCrate} ${t.perCrateLbl})`;
+  document.getElementById('checklist-items').innerHTML = localizedSteps.map((st, idx) => `
     <label class="chk-item">
       <input type="checkbox" ${idx === 0 ? 'checked' : ''}>
       <span><strong>${escapeHtml(t.stepWord)} ${idx + 1}:</strong> ${escapeHtml(st)}</span>
@@ -1491,6 +1544,16 @@ function launchDeck(url) { closeDeckModal(); window.open(url, '_blank'); }
 /* Desktop PWA Install & Offline Service Worker */
 let deferredPwaPrompt = null;
 if ('serviceWorker' in navigator) {
+  let hadController = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController) { hadController = true; return; }
+    if (document.getElementById('pwa-update-toast')) return;
+    const t = document.createElement('div');
+    t.id = 'pwa-update-toast';
+    t.style.cssText = 'position:fixed;right:18px;bottom:84px;z-index:250;background:#1E1B4B;color:#FFFFFF;padding:10px 14px;border-radius:100px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:0 12px 32px rgba(30,27,75,0.22)';
+    t.innerHTML = '<span>New OneFarm update ready</span><button onclick="location.reload()" style="border:none;background:#14B8A6;color:#FFFFFF;font-weight:700;padding:5px 11px;border-radius:100px;cursor:pointer;font-size:12px">Reload</button>';
+    document.body.appendChild(t);
+  });
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   });
