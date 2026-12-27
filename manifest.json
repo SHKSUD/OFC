@@ -1,16 +1,48 @@
 {
-  "name": "OneFarm — Agri 4.0 Web App",
+  "id": "/?source=pwa",
+  "name": "OneFarm — Farmer Intelligence & Agri 4.0",
   "short_name": "OneFarm",
-  "description": "WhatsApp-native farmer intelligence, 48-hr village grading, and direct export lot aggregation.",
-  "start_url": "/",
+  "description": "WhatsApp-native farmer intelligence, live harvest weather, 48-hr village grading, and direct NERAMAC & export lot pooling.",
+  "start_url": "/index.html?source=pwa",
+  "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
   "background_color": "#F8FAFC",
   "theme_color": "#1E1B4B",
+  "categories": ["business", "productivity", "utilities"],
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%231E1B4B'/%3E%3Cpath d='M32 82c10-24 28-40 62-44-6 30-26 48-56 50' fill='none' stroke='%2314B8A6' stroke-width='10' stroke-linecap='round'/%3E%3Ccircle cx='88' cy='40' r='8' fill='%23F0FDFA'/%3E%3C/svg%3E",
-      "sizes": "128x128",
-      "type": "image/svg+xml"
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Farmer App",
+      "short_name": "Farmer",
+      "url": "/index.html",
+      "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "48-Hr Field Grading",
+      "short_name": "Grading",
+      "url": "/agent.html",
+      "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Ops & Buyer Desk",
+      "short_name": "Ops Desk",
+      "url": "/ops.html",
+      "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }]
     }
   ]
 }

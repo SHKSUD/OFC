@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#1E1B4B">
 <title>OneFarm — Ops & Direct Buyer Workspace</title>
 <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -276,6 +278,7 @@ tr:last-child td{border-bottom:none}
         <span class="status-pill hide-sm" id="db-pill"><span class="dot"></span>DB: Checking</span>
         <span class="status-pill hide-sm" id="wa-pill"><span class="dot"></span>WA: Checking</span>
         <button class="btn" onclick="loadWorkspace()">Refresh</button>
+        <button class="btn" id="pwa-install-btn" onclick="installDesktopApp()" style="display:none;background:var(--teal-soft);color:var(--teal);border-color:var(--teal-border)">⬇ Install App</button>
         <button class="btn btn-teal" onclick="openOnboardDrawer()">+ Onboard Farmer</button>
       </div>
     </header>
@@ -356,7 +359,8 @@ tr:last-child td{border-bottom:none}
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button class="btn" onclick="exportFarmersCsv()">Export CSV</button>
-              <button class="btn btn-teal" onclick="openOnboardDrawer()">+ Onboard Farmer</button>
+              <button class="btn" id="pwa-install-btn" onclick="installDesktopApp()" style="display:none;background:var(--teal-soft);color:var(--teal);border-color:var(--teal-border)">⬇ Install App</button>
+        <button class="btn btn-teal" onclick="openOnboardDrawer()">+ Onboard Farmer</button>
             </div>
           </div>
           <div class="search-bar">
@@ -1385,6 +1389,32 @@ function exportLotCsv() {
     ...workspace.lotSummary.map((l) => [l.crop, l.state, l.targetLotTonnes, l.committedTonnes, l.gradedTonnes, l.farmerCount, l.avgMoisturePct ?? '', l.crateCount, l.mandiRate, l.exportRate, l.directTargetRate])
   ];
   downloadCsv('onefarm-lot-certificate.csv', rows);
+}
+
+let deferredPwaPrompt = null;
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPwaPrompt = e;
+  const btn = document.getElementById('pwa-install-btn');
+  if (btn) btn.style.display = 'inline-flex';
+});
+window.addEventListener('appinstalled', () => {
+  deferredPwaPrompt = null;
+  const btn = document.getElementById('pwa-install-btn');
+  if (btn) btn.style.display = 'none';
+});
+async function installDesktopApp() {
+  if (!deferredPwaPrompt) return;
+  deferredPwaPrompt.prompt();
+  await deferredPwaPrompt.userChoice;
+  deferredPwaPrompt = null;
+  const btn = document.getElementById('pwa-install-btn');
+  if (btn) btn.style.display = 'none';
 }
 
 loadWorkspace();

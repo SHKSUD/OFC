@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#1E1B4B">
 <title>OneFarm — Farmer Intelligence &amp; Direct Market App</title>
 <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -216,6 +218,7 @@ input[type=range]{width:100%;accent-color:var(--teal);cursor:pointer;height:6px}
         <a href="agent.html" class="r-pill">📱 <span id="nav-agent">48-Hr Grading</span></a>
         <a href="ops.html" class="r-pill">🧭 <span id="nav-ops">Ops &amp; Buyers</span></a>
         <a href="landing.html" class="r-pill">▶ <span id="nav-film">Film</span></a>
+        <button class="r-pill" id="pwa-install-btn" onclick="installDesktopApp()" style="display:none;background:var(--teal-soft);color:var(--teal);border-color:var(--teal-border)">⬇ Install App</button>
         <button class="r-pill" onclick="openDeckModal()">🔒 <span id="nav-deck">Deck</span></button>
       </nav>
     </div>
@@ -1343,6 +1346,33 @@ function verifyDeckPin() {
   }
 }
 function launchDeck(url) { closeDeckModal(); window.open(url, '_blank'); }
+
+/* Desktop PWA Install & Offline Service Worker */
+let deferredPwaPrompt = null;
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPwaPrompt = e;
+  const btn = document.getElementById('pwa-install-btn');
+  if (btn) btn.style.display = 'inline-flex';
+});
+window.addEventListener('appinstalled', () => {
+  deferredPwaPrompt = null;
+  const btn = document.getElementById('pwa-install-btn');
+  if (btn) btn.style.display = 'none';
+});
+async function installDesktopApp() {
+  if (!deferredPwaPrompt) return;
+  deferredPwaPrompt.prompt();
+  await deferredPwaPrompt.userChoice;
+  deferredPwaPrompt = null;
+  const btn = document.getElementById('pwa-install-btn');
+  if (btn) btn.style.display = 'none';
+}
 
 initApp();
 </script>
