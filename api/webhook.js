@@ -1,16 +1,21 @@
-// Vercel Serverless Function: Meta WhatsApp Business Webhook
+// Vercel Serverless Function: Meta WhatsApp Business Webhook (Farmer-Centric Multilingual + Weather + Agronomy)
 // Endpoint: GET & POST /api/webhook
-// Env Vars:
-//   WHATSAPP_VERIFY_TOKEN     - Set to "onefarm_verify_4488" in Meta Developer Console & Vercel
-//   WHATSAPP_TOKEN            - Meta Cloud API Permanent Access Token
-//   WHATSAPP_PHONE_NUMBER_ID  - Meta WhatsApp Business Phone Number ID
+// Commands supported: YES / LOCK | PRICE | STORAGE / ROT | WEATHER | Any open agronomy question
 
-import { DEFAULT_PRICES, isDbConfigured, dbSelect, dbInsert } from './_supabase.js';
+import { DEFAULT_PRICES, getCropProfile, isDbConfigured, dbSelect, dbInsert } from './_supabase.js';
+import { fetchVillageWeather, buildDeterministicAdvisory } from './advisory.js';
 
-function currentLotCode(state = 'AS') {
+function currentLotCode(state = 'Assam') {
   const codeMap = { Assam: 'AS', Tripura: 'TR', Meghalaya: 'ML', Manipur: 'MN', Uttarakhand: 'UK', Chhattisgarh: 'CG' };
   const st = codeMap[state] || 'NE';
   return `LOT-${st}-2026-W52`;
+}
+
+function detectLangCode(farmerLang = '', msgText = '') {
+  if (/[\u0980-\u09FF]/.test(msgText) || /assamese/i.test(farmerLang)) return 'as';
+  if (/[\u0900-\u097F]/.test(msgText) || /hindi/i.test(farmerLang)) return 'hi';
+  if (/bengali/i.test(farmerLang)) return 'bn';
+  return 'en';
 }
 
 async function getActivePrices() {
@@ -50,33 +55,35 @@ export default async function handler(req, res) {
       const text = (msg.text?.body || msg.interactive?.button_reply?.title || '').trim();
       const buttonId = msg.interactive?.button_reply?.id || '';
 
+      let farmer = null;
+      if (isDbConfigured() && from) {
+        const fRes = await dbSelect('farmers', `phone=eq.${encodeURIComponent(from)}&limit=1`);
+        if (!fRes.error && Array.isArray(fRes.data) && fRes.data.length > 0) {
+          farmer = fRes.data[0];
+        }
+      }
+
+      const cropName = farmer?.crop || 'Karbi Anglong Ginger';
+      const prof = getCropProfile(cropName);
+      const lang = detectLangCode(farmer?.language, text);
+      const prices = await getActivePrices();
+      const matchedPrice = prices.find((p) => p.crop.toLowerCase() === cropName.toLowerCase()) || prices[0];
+
       let replyText = '';
       let commitmentSaved = false;
 
-      if (/^yes|lock/i.test(text) || buttonId.startsWith('LOCK_')) {
-        let farmer = null;
+      if (/^(yes|lock|হয়|हाँ)/i.test(text) || buttonId.startsWith('LOCK_')) {
         let lotTotalTonnes = null;
-        let cropName = 'Karbi Anglong Ginger';
-        let lotCode = 'LOT-AS-2026-W52';
+        const lotCode = currentLotCode(farmer?.state || prof.state);
+        const committedTonnes = farmer ? Number(farmer.expected_tonnes || 1.2) : 1.2;
 
         if (isDbConfigured() && from) {
-          const fRes = await dbSelect('farmers', `phone=eq.${encodeURIComponent(from)}&limit=1`);
-          if (!fRes.error && Array.isArray(fRes.data) && fRes.data.length > 0) {
-            farmer = fRes.data[0];
-            cropName = farmer.crop;
-            lotCode = currentLotCode(farmer.state);
-          }
-
-          const prices = await getActivePrices();
-          const matchedPrice = prices.find((p) => p.crop.toLowerCase() === cropName.toLowerCase()) || prices[0];
-          const committedTonnes = farmer ? Number(farmer.expected_tonnes || 1.0) : 1.0;
-
           const insRes = await dbInsert('lot_commitments', {
             lot_code: lotCode,
             farmer_code: farmer ? farmer.farmer_code : (buttonId.replace('LOCK_', '') || `WA-${from.slice(-4)}`),
             farmer_phone: from,
             crop: cropName,
-            state: farmer ? farmer.state : 'Assam',
+            state: farmer ? farmer.state : prof.state,
             committed_tonnes: committedTonnes,
             target_rate: Number(matchedPrice?.direct_target_rate || 68),
             channel: 'NERAMAC',
@@ -91,38 +98,57 @@ export default async function handler(req, res) {
         }
 
         const lines = [
-          `[OneFarm Lot Confirmation]`,
-          `Confirmed! Your ${cropName} harvest is pooled into ${lotCode}.`
+          `[OneFarm Lot Confirmation · ${lotCode}]`,
+          `Confirmed! Your ${committedTonnes}t ${cropName} harvest is pooled.`
         ];
         if (lotTotalTonnes !== null) {
           lines.push(`Current Pooled Lot: ${lotTotalTonnes}t / 20t export threshold.`);
         }
         lines.push(
-          `• 48-Hr Village Grading Agent assigned`,
-          `• Ventilated mesh crates scheduled`,
-          `• Direct farmer-to-buyer settlement (zero middleman)`
+          `• 48-Hr Village Grading Agent assigned (~${Math.ceil((committedTonnes * 1000) / prof.moisture.kgPerCrate)} breathable crates)`,
+          `• Target QC: ${prof.moisture.label}`,
+          `• Direct farmer-to-NERAMAC/buyer settlement (@ ~Rs.${matchedPrice.direct_target_rate}/kg)`
         );
         replyText = lines.join('\n');
-      } else if (/storage|rot|cure/i.test(text) || buttonId.startsWith('ROT_')) {
+      } else if (/^(weather|rain|मौसम|বতৰ)/i.test(text)) {
+        const w = await fetchVillageWeather(cropName, lang);
         replyText = [
-          `[OneFarm Zero-Rot Advisory (30% -> 8%)]`,
-          `1. Stop irrigation 14-21 days before lifting ginger.`,
-          `2. Cure rhizomes in ventilated shade for 48 hours.`,
-          `3. Never pack in plastic sacks - use OneFarm breathable mesh crates.`
+          `[OneFarm Harvest Weather · ${w.cluster}]`,
+          `${w.headline}`,
+          `${w.actionTip}`
         ].join('\n');
-      } else if (/price|rate|mandi/i.test(text)) {
-        const prices = await getActivePrices();
-        const lines = [`[OneFarm Live 3-Number Price Signal]`];
-        for (const p of prices.slice(0, 4)) {
+      } else if (/^(storage|rot|cure)/i.test(text) || buttonId.startsWith('ROT_')) {
+        replyText = [
+          `[OneFarm Zero-Rot Protocol · ${cropName}]`,
+          `1. ${prof.steps[0]}`,
+          `2. ${prof.steps[1]}`,
+          `3. ${prof.steps[2]}`
+        ].join('\n');
+      } else if (/^(price|rate|mandi)/i.test(text)) {
+        const lines = [`[OneFarm Monday 3-Number Price Signal]`];
+        for (const p of prices.slice(0, 6)) {
           const powder = p.export_powder_rate ? ` | Powder Rs.${p.export_powder_rate}` : '';
-          lines.push(`${p.crop}: Mandi Rs.${p.mandi_rate} | Export Rs.${p.export_rate}${powder} | Target Rs.${p.direct_target_rate}/kg`);
+          lines.push(`• ${p.crop}: Mandi Rs.${p.mandi_rate} | Export Rs.${p.export_rate}${powder} | Direct Rs.${p.direct_target_rate}/kg`);
         }
-        lines.push(`Reply YES to join this week's 20-50t graded lot.`);
+        lines.push(``, `Reply YES to join this week's 20t graded lot or WEATHER for 72-hr harvest forecast.`);
         replyText = lines.join('\n');
+      } else if (text.length > 6) {
+        const w = await fetchVillageWeather(cropName, lang);
+        replyText = buildDeterministicAdvisory({
+          crop: cropName,
+          price: matchedPrice,
+          profile: prof,
+          question: text,
+          lang,
+          weather: w
+        });
       } else {
         replyText = [
-          `Namaskar from OneFarm!`,
-          `Reply PRICE for Monday's 3-number market signal, YES to join a 20-50t graded lot, or STORAGE for rot-prevention steps.`
+          `Namaskar from OneFarm (${cropName})!`,
+          `• Reply PRICE for Monday's 3-number market signal`,
+          `• Reply WEATHER for live 72-hr village harvest window`,
+          `• Reply STORAGE for 48-hr zero-rot curing steps`,
+          `• Reply YES to join this week's 20-50t graded export lot`
         ].join('\n');
       }
 

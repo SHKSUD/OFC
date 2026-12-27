@@ -28,6 +28,7 @@ Go to **Vercel Dashboard → Your Project (`ofc`) → Settings → Environment V
 | `WHATSAPP_TOKEN` | Meta Developers → WhatsApp → API Setup (Permanent Token) | Real 1-on-1 sends |
 | `WHATSAPP_PHONE_NUMBER_ID` | Meta Developers → WhatsApp → API Setup | Real 1-on-1 sends |
 | `WHATSAPP_VERIFY_TOKEN` | Set to `onefarm_verify_4488` (optional default) | Meta webhook GET |
+| `GEMINI_API_KEY` | Google AI Studio (optional; built-in agronomy engine fallback included) | Live Gemini AI Crop & Zero-Rot Doctor |
 | `ADMIN_PIN` | Optional override (defaults to `4488`) | Admin/Prices/Broadcast |
 | `ONEFARM_ADMIN_PHONE` | Optional (defaults to `918368289737`) | Buyer inquiry handoff |
 
@@ -48,14 +49,17 @@ In **Meta for Developers → Your App → WhatsApp → Configuration → Webhook
 
 | URL | Purpose |
 | :--- | :--- |
-| `/index.html` | Public landing, explainer video & WhatsApp farmer onboarding |
-| `/agent.html` | Mobile 48-Hr Village Grading Form (PIN `4488`) |
-| `/admin.html` | Ops & Direct Buyer Lot Desk — Price Index, Broadcast, 20–50t Tracker, CSV/PDF Lot Sheet (PIN `4488`) |
-| `/deck-stpi.html` | STPI IGNITE CoE (Dehradun) Pitch Deck (PIN `4488`) |
+| `/index.html` | **Farmer-First App** (EN / हिंदी / অসমীয়া / বাংলা + Voice Read-Aloud, 3-Number Price & Earnings Calculator, Live Open-Meteo Harvest Weather, 1-Tap 20t Lot Join, AI Crop Doctor) |
+| `/agent.html` | Mobile 48-Hr Village Grading Form with live IoT-ready moisture QC rules & 1-tap farmer WhatsApp receipt (PIN `4488`) |
+| `/ops.html` | Full Ops & Direct Buyer Workspace — 9-Crop Price Index, WhatsApp Broadcast, 20–50t Tracker, CSV/PDF Lot Sheet (PIN `4488`) |
+| `/deck-stpi.html` | STPI IGNITE CoE (Dehradun) 15-Slide Pitch Deck (PIN `4488`) |
+| `/deck.html` | General v7 Investor 13-Slide Pitch Deck (PIN `4488`) |
+| `GET / POST /api/advisory` | Live 5-day Open-Meteo village harvest weather (`GET`) + Gemini AI / multilingual agronomy Q&A (`POST`) |
+| `POST /api/commit` | Self-serve 1-tap farmer 20–50t lot commitment + Digital Lot Pass |
 | `GET / POST /api/prices` | Live 3-Number Weekly Price Index (`POST` requires `x-admin-pin`) |
-| `GET / POST /api/grading` | 48-Hr Grading Logs (auto-marks matching `lot_commitments` as `GRADED`) |
-| `GET /api/lots` | Aggregated DB status, farmers, commitments, grading logs & lot summaries |
+| `GET / POST /api/grading` | 48-Hr Grading Logs + crop moisture QC evaluation + farmer WhatsApp receipt |
+| `GET /api/lots` | Aggregated DB status, 9 crop profiles, farmers, commitments, grading logs & lot summaries |
 | `POST /api/whatsapp` | `onboard` (upserts farmer), `monday_signal`, `buyer_inquiry`, `broadcast_monday` |
-| `GET / POST /api/webhook` | Meta verification + live `YES`/`LOCK`, `PRICE`, and `STORAGE` auto-replies |
+| `GET / POST /api/webhook` | Meta verification + live `YES`/`LOCK`, `PRICE`, `WEATHER`, and `STORAGE` auto-replies |
 
 > **Security Note:** Never commit `.env` files or paste `SUPABASE_SERVICE_ROLE_KEY` / `WHATSAPP_TOKEN` in chat or client-side JavaScript.

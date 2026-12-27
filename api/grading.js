@@ -1,7 +1,7 @@
-// Vercel Serverless Function: 48-Hr Village Grading Logs
+// Vercel Serverless Function: 48-Hr Village Grading Logs + IoT-Ready Moisture QC & Digital Farmer Receipt
 // Endpoint: GET & POST /api/grading
 
-import { isDbConfigured, dbSelect, dbInsert, dbUpdate } from './_supabase.js';
+import { DEFAULT_PRICES, getCropProfile, evaluateMoisture, isDbConfigured, dbSelect, dbInsert, dbUpdate } from './_supabase.js';
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -31,14 +31,17 @@ export default async function handler(req, res) {
 
   if (req.method === 'POST') {
     const body = req.body || {};
-    const lotCode = String(body.lot_code || 'LOT-AS-2026-W52').trim();
-    const farmerCode = String(body.farmer_code || '').trim().toUpperCase();
-    const agentName = String(body.agent_name || 'Field Agent').trim();
     const crop = String(body.crop || '').trim();
+    const prof = getCropProfile(crop);
+    const lotCode = String(body.lot_code || `LOT-${prof.stateCode}-2026-W52`).trim();
+    const farmerCode = String(body.farmer_code || '').trim().toUpperCase();
+    const farmerPhone = String(body.farmer_phone || '').replace(/[^\d]/g, '');
+    const agentName = String(body.agent_name || 'Field Agent').trim();
     const weightKg = Number(body.weight_kg);
     const moisturePct = Number(body.moisture_pct);
     const grade = String(body.grade || '').trim();
-    const crateCount = Number(body.crate_count || 0);
+    const autoCrates = Math.max(1, Math.ceil(weightKg / (prof.moisture.kgPerCrate || 25)));
+    const crateCount = Number(body.crate_count) > 0 ? Math.round(Number(body.crate_count)) : autoCrates;
     const photoUrl = String(body.photo_url || '').trim() || null;
     const notes = String(body.notes || '').trim() || null;
 
@@ -49,6 +52,33 @@ export default async function handler(req, res) {
       });
     }
 
+    const moistureEval = evaluateMoisture(crop, moisturePct);
+    let priceRow = DEFAULT_PRICES.find((p) => p.crop.toLowerCase() === crop.toLowerCase()) || DEFAULT_PRICES[0];
+    if (isDbConfigured()) {
+      const pRes = await dbSelect('weekly_prices', `crop=eq.${encodeURIComponent(crop)}&is_active=eq.true&limit=1`);
+      if (!pRes.error && Array.isArray(pRes.data) && pRes.data.length > 0) priceRow = pRes.data[0];
+    }
+
+    const rateMultiplier = /^A/i.test(grade) ? 1.0 : (/^B/i.test(grade) ? 0.85 : 0);
+    const unitRate = Math.round(Number(priceRow.direct_target_rate || 68) * rateMultiplier);
+    const estimatedPayoutInr = Math.round(weightKg * unitRate);
+
+    const receiptText = [
+      `[OneFarm Verified 48-Hr QC Receipt]`,
+      `Farmer ID: ${farmerCode} | Lot: ${lotCode}`,
+      `Crop: ${crop}`,
+      `Net Graded Weight: ${weightKg} kg (${crateCount} ventilated crates)`,
+      `Digital Moisture: ${moisturePct}% (${moistureEval.status})`,
+      `QC Grade: ${grade}`,
+      `Est. Direct Buyer / NERAMAC Settlement: Rs.${estimatedPayoutInr.toLocaleString('en-IN')} (@ Rs.${unitRate}/kg)`,
+      `Inspected by: ${agentName}`
+    ].join('\n');
+
+    const targetWa = farmerPhone
+      ? (farmerPhone.length === 10 ? '91' + farmerPhone : farmerPhone)
+      : String(process.env.ONEFARM_ADMIN_PHONE || '918368289737').replace(/[^\d]/g, '');
+    const whatsappReceiptUrl = `https://wa.me/${targetWa}?text=${encodeURIComponent(receiptText)}`;
+
     const logEntry = {
       lot_code: lotCode,
       farmer_code: farmerCode,
@@ -57,7 +87,7 @@ export default async function handler(req, res) {
       weight_kg: weightKg,
       moisture_pct: moisturePct,
       grade,
-      crate_count: Number.isNaN(crateCount) ? 0 : Math.max(0, Math.round(crateCount)),
+      crate_count: crateCount,
       photo_url: photoUrl,
       notes
     };
@@ -68,6 +98,11 @@ export default async function handler(req, res) {
         mode: 'demo',
         dbConnected: false,
         commitmentUpdated: false,
+        moistureEvaluation: moistureEval,
+        estimatedPayoutInr,
+        unitRateInr: unitRate,
+        receiptText,
+        whatsappReceiptUrl,
         log: { id: `demo-grade-${Date.now()}`, ...logEntry, graded_at: new Date().toISOString() }
       });
     }
@@ -77,7 +112,6 @@ export default async function handler(req, res) {
       return res.status(500).json({ ok: false, error: `Failed to save grading log: ${insertRes.error}` });
     }
 
-    // Mark matching active lot commitments as GRADED
     const updRes = await dbUpdate(
       'lot_commitments',
       `farmer_code=eq.${encodeURIComponent(farmerCode)}&status=eq.COMMITTED`,
@@ -89,6 +123,11 @@ export default async function handler(req, res) {
       mode: 'live',
       dbConnected: true,
       commitmentUpdated: !updRes.error && Array.isArray(updRes.data) && updRes.data.length > 0,
+      moistureEvaluation: moistureEval,
+      estimatedPayoutInr,
+      unitRateInr: unitRate,
+      receiptText,
+      whatsappReceiptUrl,
       log: Array.isArray(insertRes.data) ? insertRes.data[0] : insertRes.data
     });
   }

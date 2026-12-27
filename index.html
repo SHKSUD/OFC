@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#1E1B4B">
-<title>OneFarm — Agri 4.0 Workspace</title>
+<title>OneFarm — Farmer Intelligence &amp; Direct Market App</title>
 <link rel="manifest" href="manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -17,6 +17,7 @@
   --line:#E2E8F0;
   --line-soft:#F1F5F9;
   --teal:#0F766E;
+  --teal-mid:#14B8A6;
   --teal-soft:#F0FDFA;
   --teal-border:#99F6E4;
   --indigo-soft:#EEF2FF;
@@ -26,1350 +27,1324 @@
   --amber-border:#FDE68A;
   --red:#DC2626;
   --red-soft:#FEF2F2;
-  --sidebar-w:244px;
-  --topbar-h:58px;
+  --red-border:#FECACA;
   --font:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',system-ui,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-body{background:var(--canvas);color:var(--ink);font-family:var(--font);overflow:hidden}
+html,body{min-height:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{background:var(--canvas);color:var(--ink);font-family:var(--font);padding-bottom:76px}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font-family:var(--font)}
 
-/* App Shell Layout */
-.app{display:flex;height:100vh;width:100vw;overflow:hidden}
-
-/* Fixed Left Sidebar */
-.sidebar{width:var(--sidebar-w);background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;flex-shrink:0;z-index:40}
-.sb-brand{height:var(--topbar-h);padding:0 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
-.brand{font-weight:700;font-size:17px;letter-spacing:-0.03em;color:var(--ink);display:flex;align-items:center;gap:2px}
+/* Frosted Top Header */
+.topbar{position:sticky;top:0;z-index:80;background:rgba(255,255,255,0.92);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
+.tb-inner{max-width:1160px;margin:0 auto;padding:11px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand-wrap{display:flex;align-items:center;gap:10px}
+.brand{font-weight:700;font-size:19px;letter-spacing:-0.03em;color:var(--ink)}
 .brand em{font-style:normal;color:var(--teal)}
-.brand-pill{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--teal);background:var(--teal-soft);border:1px solid var(--teal-border);padding:2px 8px;border-radius:100px}
+.brand-tag{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:100px;background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal-border)}
 
-.sb-nav{flex:1;padding:14px 10px;overflow-y:auto;display:flex;flex-direction:column;gap:3px}
-.sb-section{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 10px 4px}
-.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;font-size:13.5px;font-weight:500;color:var(--ink2);background:transparent;border:none;cursor:pointer;text-align:left;width:100%;transition:all .14s ease}
-.nav-item:hover{background:var(--canvas);color:var(--ink)}
-.nav-item.on{background:var(--indigo-soft);color:var(--ink);font-weight:600}
-.nav-item .ico{width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--muted)}
-.nav-item.on .ico{color:var(--teal)}
-.nav-badge{margin-left:auto;font-size:10.5px;font-weight:600;color:var(--ink2);background:var(--canvas);padding:1px 7px;border-radius:100px;border:1px solid var(--line);font-variant-numeric:tabular-nums}
-.nav-item.on .nav-badge{background:#FFFFFF;color:var(--teal);border-color:var(--teal-border)}
+.tb-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lang-group{display:inline-flex;background:var(--line-soft);padding:3px;border-radius:100px;border:1px solid var(--line)}
+.lang-btn{border:none;background:transparent;color:var(--ink2);font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:100px;cursor:pointer;transition:all .15s}
+.lang-btn.on{background:#FFFFFF;color:var(--ink);box-shadow:0 1px 4px rgba(30,27,75,0.08)}
 
-.sb-foot{padding:12px 10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
-.sb-link{display:flex;align-items:center;gap:9px;padding:8px 12px;border-radius:10px;font-size:12.5px;font-weight:500;color:var(--ink2);cursor:pointer;border:none;background:transparent;text-align:left;width:100%;transition:all .14s ease}
-.sb-link:hover{background:var(--canvas);color:var(--ink)}
+.role-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.r-pill{font-size:12px;font-weight:600;padding:6px 12px;border-radius:100px;border:1px solid var(--line);background:#FFFFFF;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.r-pill:hover{background:var(--indigo-soft);color:var(--ink);border-color:var(--indigo-border)}
+.r-pill.on{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
 
-/* Main Workspace */
-.main{flex:1;display:flex;flex-direction:column;min-width:0;height:100vh;overflow:hidden}
-.topbar{height:var(--topbar-h);background:rgba(255,255,255,0.9);backdrop-filter:saturate(160%) blur(16px);border-bottom:1px solid var(--line);padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;z-index:30}
-.tb-left{display:flex;align-items:center;gap:12px;min-width:0}
-.tb-title{font-size:16px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);white-space:nowrap}
-.region-sel{padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:#FFFFFF;color:var(--ink);font-size:12.5px;font-weight:500;outline:none;cursor:pointer}
-.region-sel:focus{border-color:var(--teal)}
+/* Container */
+.wrap{max-width:1160px;margin:0 auto;padding:22px 18px 28px}
 
-.tb-right{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
-.status-pill{font-size:11px;font-weight:600;padding:4px 10px;border-radius:100px;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-border);white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
-.status-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--amber)}
-.status-pill.live{background:var(--teal-soft);color:var(--teal);border-color:var(--teal-border)}
-.status-pill.live .dot{background:var(--teal)}
+/* Hero Strip */
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px 26px;margin-bottom:18px;box-shadow:0 8px 30px rgba(30,27,75,0.035)}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:6px;display:block}
+.hero h1{font-size:clamp(24px,3.2vw,34px);font-weight:700;letter-spacing:-0.03em;line-height:1.12;color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero-sub{font-size:14.5px;color:var(--ink2);margin-top:6px;max-width:650px;line-height:1.5}
 
-.btn{padding:7px 13px;border-radius:9px;border:1px solid var(--line);background:#FFFFFF;color:var(--ink);font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:all .14s ease}
+.voice-btn{padding:11px 18px;border-radius:100px;border:1px solid var(--teal-border);background:var(--teal-soft);color:var(--teal);font-size:13.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .15s;white-space:nowrap}
+.voice-btn:hover{background:var(--teal);color:#FFFFFF;border-color:var(--teal)}
+.voice-btn.speaking{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
+
+.selector-bar{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;padding-top:16px;border-top:1px solid var(--line-soft)}
+.sel-box label{display:block;font-size:11.5px;font-weight:600;color:var(--ink2);margin-bottom:5px}
+.big-select{width:100%;padding:12px 14px;border-radius:13px;border:1.5px solid var(--line);background:#FFFFFF;color:var(--ink);font-size:15px;font-weight:600;outline:none;cursor:pointer}
+.big-select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,0.09)}
+
+.lookup-row{display:flex;gap:8px}
+.lookup-in{flex:1;padding:12px 14px;border-radius:13px;border:1.5px solid var(--line);font-size:14px;color:var(--ink);outline:none}
+.lookup-in:focus{border-color:var(--teal)}
+.btn{padding:11px 16px;border-radius:12px;border:1px solid var(--line);background:#FFFFFF;color:var(--ink);font-size:13.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:all .15s;white-space:nowrap}
 .btn:hover{background:var(--indigo-soft);border-color:var(--indigo-border)}
-.btn-pri{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
-.btn-pri:hover{background:#312E81;border-color:#312E81}
 .btn-teal{background:var(--teal);color:#FFFFFF;border-color:var(--teal)}
 .btn-teal:hover{background:#0D635C;border-color:#0D635C}
-.btn:disabled{opacity:0.55;cursor:not-allowed}
+.btn-pri{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
+.btn-pri:hover{background:#312E81;border-color:#312E81}
+.btn:disabled{opacity:0.6;cursor:not-allowed}
 
-/* Scrollable Workspace Canvas */
-.content{flex:1;overflow-y:auto;padding:22px 24px 80px}
-.view{display:none;max-width:1180px;margin:0 auto;animation:fadeV .16s ease}
-.view.on{display:block}
-@keyframes fadeV{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.demo-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;align-items:center}
+.demo-chip{font-size:11px;font-weight:600;padding:3px 9px;border-radius:100px;background:var(--line-soft);color:var(--ink2);border:1px solid var(--line);cursor:pointer}
+.demo-chip:hover{background:var(--indigo-soft);color:var(--ink)}
 
-/* Cards & Grids */
-.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
-.kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-.kpi-lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:6px}
-.kpi-val{font-size:28px;font-weight:700;letter-spacing:-0.03em;color:var(--ink);font-variant-numeric:tabular-nums}
-.kpi-sub{font-size:12px;color:var(--ink2);margin-top:4px}
-.kpi.accent{background:var(--teal-soft);border-color:var(--teal-border)}
-.kpi.accent .kpi-val{color:var(--teal)}
+/* Main 2-Column Farmer Grid */
+.main-grid{display:grid;grid-template-columns:1.08fr 0.92fr;gap:18px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px 24px;margin-bottom:18px;box-shadow:0 4px 18px rgba(30,27,75,0.025)}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.card-title{font-size:17.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink)}
+.card-sub{font-size:13px;color:var(--ink2);margin-top:3px;line-height:1.45}
 
-.grid-2{display:grid;grid-template-columns:1.15fr 0.85fr;gap:16px}
-.grid-eq{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
-.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.card-title{font-size:15.5px;font-weight:700;letter-spacing:-0.015em;color:var(--ink)}
-.card-sub{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:100px;background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal-border);white-space:nowrap}
+.badge.indigo{background:var(--indigo-soft);color:var(--ink);border-color:var(--indigo-border)}
+.badge.amber{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-border)}
+.badge.red{background:var(--red-soft);color:var(--red);border-color:var(--red-border)}
 
-.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
-.qa-btn{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;text-align:left;transition:all .14s ease}
-.qa-btn:hover{border-color:var(--teal);background:var(--teal-soft)}
-.qa-btn strong{font-size:13px;color:var(--ink);display:block}
-.qa-btn span{font-size:11.5px;color:var(--ink2)}
-.qa-arrow{font-size:15px;color:var(--teal);font-weight:700}
+/* 1. 3-Number Price Bars */
+.p-row{margin-bottom:14px}
+.p-row:last-of-type{margin-bottom:0}
+.p-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;gap:8px}
+.p-lbl{font-size:13px;font-weight:600;color:var(--ink2)}
+.p-val{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.p-track{height:12px;background:var(--line-soft);border-radius:100px;overflow:hidden}
+.p-fill{height:100%;border-radius:100px;transition:width .35s ease}
+.p-highlight{background:var(--teal-soft);border:1.5px solid var(--teal-border);border-radius:14px;padding:12px 14px;margin:12px 0}
+.trust-note{margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:12px;color:var(--ink2);display:flex;align-items:center;gap:8px;line-height:1.45}
 
-/* Progress Bars */
-.lot-row{padding:12px 0;border-bottom:1px solid var(--line-soft)}
-.lot-row:last-child{border-bottom:none;padding-bottom:0}
-.prog-track{height:8px;background:var(--indigo-soft);border-radius:100px;overflow:hidden;margin:7px 0 5px}
-.prog-fill{height:100%;background:var(--teal);border-radius:100px;transition:width .3s ease}
+/* 2. Earnings & Rot-Savings Calculator */
+.slider-wrap{background:var(--canvas);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.slider-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ton-big{font-size:22px;font-weight:700;color:var(--teal);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--teal);cursor:pointer;height:6px}
+.compare-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.cmp-box{border-radius:14px;padding:14px;border:1px solid var(--line)}
+.cmp-box.bad{background:var(--red-soft);border-color:var(--red-border)}
+.cmp-box.good{background:var(--teal-soft);border-color:var(--teal-border)}
+.cmp-tag{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;display:block}
+.cmp-amt{font-size:21px;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.cmp-meta{font-size:11.5px;color:var(--ink2);margin-top:4px;line-height:1.4}
+.gain-banner{background:linear-gradient(135deg,#1E1B4B 0%,#0F766E 100%);color:#FFFFFF;border-radius:15px;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.gain-big{font-size:23px;font-weight:700;letter-spacing:-0.02em}
 
-/* Chips & Pills */
-.tag{font-size:11px;font-weight:600;padding:2px 9px;border-radius:100px;background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal-border);white-space:nowrap}
-.tag.indigo{background:var(--indigo-soft);color:var(--ink);border-color:var(--indigo-border)}
-.tag.warn{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-border)}
-.tag.red{background:var(--red-soft);color:var(--red);border-color:#FECACA}
+/* 3. Live Open-Meteo Weather */
+.weather-verdict{border-radius:15px;padding:15px 16px;margin-bottom:14px;border:1px solid var(--teal-border);background:var(--teal-soft)}
+.weather-verdict.warn{background:var(--amber-soft);border-color:var(--amber-border)}
+.weather-verdict.risk{background:var(--red-soft);border-color:var(--red-border)}
+.wv-head{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.wv-tip{font-size:13px;color:var(--ink2);line-height:1.5}
+.days-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.day-card{background:var(--canvas);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center}
+.day-lbl{font-size:11px;font-weight:600;color:var(--ink2);margin-bottom:4px}
+.day-temp{font-size:14.5px;font-weight:700;color:var(--ink)}
+.day-rain{font-size:11px;font-weight:600;color:var(--teal);margin-top:3px}
 
-/* Forms */
-.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+/* 4. 1-Tap Lot Commitment & 5-Step Journey */
+.pool-box{background:var(--canvas);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.prog-track{height:10px;background:var(--indigo-soft);border-radius:100px;overflow:hidden;margin:8px 0 6px}
+.prog-fill{height:100%;background:var(--teal);border-radius:100px;transition:width .35s ease}
+
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:11px}
 .field label{font-size:11.5px;font-weight:600;color:var(--ink2)}
-.field input,.field select,.field textarea{width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:#FFFFFF;color:var(--ink);font-size:13.5px;outline:none;transition:border-color .14s}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,0.08)}
-.field textarea{resize:vertical;min-height:66px}
-.f-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field input,.field select{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line);font-size:14px;color:var(--ink);background:#FFFFFF;outline:none}
+.field input:focus,.field select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,0.08)}
 
-/* Tables */
-.search-bar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
-.search-bar input{flex:1;min-width:200px;padding:9px 13px;border-radius:10px;border:1px solid var(--line);font-size:13.5px;outline:none;background:#FFFFFF}
-.search-bar input:focus{border-color:var(--teal)}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;padding:9px 12px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:11px 12px;border-bottom:1px solid var(--line-soft);color:var(--ink2);vertical-align:middle}
-td strong{color:var(--ink)}
-tr:last-child td{border-bottom:none}
+.journey{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line-soft)}
+.j-step{text-align:center;padding:8px 4px;border-radius:11px;background:var(--canvas);border:1px solid var(--line);font-size:11px;color:var(--muted);font-weight:600}
+.j-step .j-num{width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink2);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;margin-bottom:4px}
+.j-step.done{background:var(--teal-soft);border-color:var(--teal-border);color:var(--teal)}
+.j-step.done .j-num{background:var(--teal);color:#FFFFFF}
+.j-step.curr{background:var(--indigo-soft);border-color:var(--indigo-border);color:var(--ink)}
+.j-step.curr .j-num{background:var(--ink);color:#FFFFFF}
 
-/* Toast & Preview */
-.toast{padding:10px 13px;border-radius:10px;font-size:12.5px;margin-top:10px;display:none;line-height:1.45}
-.toast.ok{display:block;background:var(--teal-soft);border:1px solid var(--teal-border);color:var(--teal)}
-.toast.err{display:block;background:var(--red-soft);border:1px solid #FECACA;color:var(--red)}
-.wa-preview{background:#F0FDFA;border:1px solid var(--teal-border);border-radius:14px;padding:15px;font-size:12.5px;line-height:1.55;color:var(--ink);white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace}
+.pass-card{background:linear-gradient(135deg,#1E1B4B 0%,#0F766E 100%);color:#FFFFFF;border-radius:16px;padding:18px;margin-top:14px}
+.pass-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;margin-top:10px;opacity:0.95}
 
-/* Activity Feed */
-.act-item{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid var(--line-soft)}
-.act-item:last-child{border-bottom:none;padding-bottom:0}
-.act-main{font-size:13px;color:var(--ink);font-weight:500}
-.act-meta{font-size:11.5px;color:var(--muted);margin-top:2px}
+/* 5. AI Crop Doctor & Zero-Rot Checklist */
+.chip-list{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.q-chip{font-size:12px;font-weight:600;padding:7px 12px;border-radius:100px;background:var(--indigo-soft);color:var(--ink);border:1px solid var(--indigo-border);cursor:pointer;text-align:left;transition:all .15s}
+.q-chip:hover{background:var(--teal-soft);color:var(--teal);border-color:var(--teal-border)}
+.ai-ans{background:var(--canvas);border:1px solid var(--line);border-radius:14px;padding:15px;font-size:13.5px;line-height:1.6;color:var(--ink);white-space:pre-line;margin-top:12px}
 
-/* Slide-Over Drawer (Onboard Farmer) */
-.drawer-bg{position:fixed;inset:0;background:rgba(30,27,75,0.28);backdrop-filter:blur(4px);z-index:200;display:none;justify-content:flex-end}
-.drawer-bg.open{display:flex}
-.drawer{width:100%;max-width:440px;height:100%;background:var(--surface);border-left:1px solid var(--line);display:flex;flex-direction:column;box-shadow:-16px 0 48px rgba(30,27,75,0.12);animation:slideIn .2s cubic-bezier(0.22,1,0.36,1)}
-@keyframes slideIn{from{transform:translateX(24px);opacity:0.6}to{transform:none;opacity:1}}
-.drawer-head{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.drawer-body{flex:1;overflow-y:auto;padding:20px 22px}
-.pass-card{background:linear-gradient(135deg,#1E1B4B 0%,#0F766E 100%);color:#FFFFFF;border-radius:16px;padding:18px 20px;margin-top:14px}
-.pass-id{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:0.8}
-.pass-name{font-size:20px;font-weight:700;margin:4px 0 10px}
-.pass-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;opacity:0.94}
+.chk-item{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px;color:var(--ink);line-height:1.45;cursor:pointer}
+.chk-item:last-child{border-bottom:none;padding-bottom:0}
+.chk-item input{margin-top:3px;width:17px;height:17px;accent-color:var(--teal);flex-shrink:0}
 
-/* Modal (PIN & Pitch Deck Chooser) */
-.modal-bg{position:fixed;inset:0;background:rgba(30,27,75,0.32);backdrop-filter:blur(8px);z-index:300;display:none;place-items:center;padding:20px}
+/* Sticky Bottom WhatsApp Bar */
+.wa-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,0.95);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px 18px;z-index:70}
+.wa-bar-inner{max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+
+/* Pitch Deck PIN Modal */
+.modal-bg{position:fixed;inset:0;background:rgba(30,27,75,0.34);backdrop-filter:blur(8px);z-index:300;display:none;place-items:center;padding:20px}
 .modal-bg.open{display:grid}
-.modal{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px 26px;max-width:400px;width:100%;box-shadow:0 24px 64px rgba(30,27,75,0.16)}
+.modal{background:#FFFFFF;border:1px solid var(--line);border-radius:20px;padding:26px 24px;max-width:400px;width:100%;box-shadow:0 24px 64px rgba(30,27,75,0.18)}
 .pin-in{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);font-size:22px;font-weight:700;letter-spacing:.4em;text-align:center;margin:14px 0 10px;outline:none;color:var(--ink)}
-.pin-in:focus{border-color:var(--teal)}
 
-.photo-preview{width:100%;max-height:170px;object-fit:cover;border-radius:10px;border:1px solid var(--line);margin-top:6px;display:none}
-
-/* Mobile Bottom Nav */
-.mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;height:62px;background:rgba(255,255,255,0.96);backdrop-filter:blur(16px);border-top:1px solid var(--line);z-index:60;align-items:center;justify-content:space-around;padding:0 4px}
-.m-btn{flex:1;height:100%;border:none;background:transparent;color:var(--muted);font-size:10px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
-.m-btn.on{color:var(--teal)}
-
-@media(max-width:980px){
-  .kpi-grid{grid-template-columns:repeat(2,1fr)}
-  .grid-2,.grid-eq{grid-template-columns:1fr}
-  .quick-grid{grid-template-columns:1fr}
-  .status-pill.hide-sm{display:none}
+@media(max-width:920px){
+  .main-grid,.selector-bar{grid-template-columns:1fr}
 }
-@media(max-width:820px){
-  .sidebar{display:none}
-  .mobile-nav{display:flex}
-  .content{padding:16px 14px 86px}
-  .topbar{padding:0 14px}
-  .f-row{grid-template-columns:1fr}
-}
-
-/* Print Buyer Lot Certificate cleanly */
-@media print{
-  body{overflow:visible;height:auto;background:#FFFFFF}
-  .app{display:block;height:auto;width:auto}
-  .sidebar,.topbar,.mobile-nav,.drawer-bg,.modal-bg,.no-print{display:none !important}
-  .main,.content{height:auto;overflow:visible;padding:0}
-  .view{display:none !important}
-  #view-lots{display:block !important;max-width:100%}
-  .card{box-shadow:none;break-inside:avoid}
+@media(max-width:560px){
+  .compare-2,.f-grid{grid-template-columns:1fr}
+  .days-strip{grid-template-columns:repeat(3,1fr)}
+  .journey{grid-template-columns:1fr 1fr}
+  .hero,.card{padding:18px}
+  .wa-bar-inner span.hide-xs{display:none}
 }
 </style>
 </head>
 <body>
 
-<div class="app">
-  <!-- LEFT SIDEBAR -->
-  <aside class="sidebar">
-    <div class="sb-brand">
-      <a href="landing.html" class="brand">One<em>Farm</em></a>
-      <span class="brand-pill">Web App</span>
+<!-- TOP HEADER -->
+<header class="topbar">
+  <div class="tb-inner">
+    <div class="brand-wrap">
+      <a href="index.html" class="brand">One<em>Farm</em></a>
+      <span class="brand-tag" id="ui-brand-tag">Farmer App</span>
     </div>
-    <nav class="sb-nav">
-      <div class="sb-section">Workspace</div>
-      <button class="nav-item on" data-view="overview" onclick="switchView('overview')">
-        <span class="ico"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></span>
-        <span>Overview</span>
-      </button>
-      <button class="nav-item" data-view="farmers" onclick="switchView('farmers')">
-        <span class="ico"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-        <span>Farmers</span>
-        <span class="nav-badge" id="nav-farmers-cnt">0</span>
-      </button>
-      <button class="nav-item" data-view="prices" onclick="switchView('prices')">
-        <span class="ico"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
-        <span>Price Signal</span>
-      </button>
-      <button class="nav-item" data-view="lots" onclick="switchView('lots')">
-        <span class="ico"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
-        <span>Export Lots</span>
-        <span class="nav-badge" id="nav-lots-cnt">5</span>
-      </button>
-      <button class="nav-item" data-view="grading" onclick="switchView('grading')">
-        <span class="ico"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
-        <span>48-Hr Grading</span>
-        <span class="nav-badge" id="nav-grade-cnt">0</span>
-      </button>
-      <button class="nav-item" data-view="buyers" onclick="switchView('buyers')">
-        <span class="ico"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M16 11V7a4 4 0 0 0-8 0v4"/><rect x="3" y="11" width="18" height="10" rx="2"/></svg></span>
-        <span>Buyer Desk</span>
-      </button>
 
-      <div class="sb-section" style="margin-top:10px">Standalone Views</div>
-      <a class="sb-link" href="agent.html">📱 Field Agent App</a>
-      <a class="sb-link" href="admin.html">🧭 Legacy Ops Desk</a>
-    </nav>
+    <div class="tb-controls">
+      <div class="lang-group" role="group" aria-label="Language Switcher">
+        <button class="lang-btn on" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" data-lang="hi" onclick="setLang('hi')">हिंदी</button>
+        <button class="lang-btn" data-lang="as" onclick="setLang('as')">অসমীয়া</button>
+        <button class="lang-btn" data-lang="bn" onclick="setLang('bn')">বাংলা</button>
+      </div>
 
-    <div class="sb-foot">
-      <button class="sb-link" onclick="openDeckModal()">🔒 Pitch Deck (PIN 4488)</button>
-      <a class="sb-link" href="landing.html">▶ Overview &amp; 1080p Film</a>
+      <nav class="role-links">
+        <a href="index.html" class="r-pill on">🌾 <span id="nav-farmer">Farmer</span></a>
+        <a href="agent.html" class="r-pill">📱 <span id="nav-agent">48-Hr Grading</span></a>
+        <a href="ops.html" class="r-pill">🧭 <span id="nav-ops">Ops &amp; Buyers</span></a>
+        <a href="landing.html" class="r-pill">▶ <span id="nav-film">Film</span></a>
+        <button class="r-pill" onclick="openDeckModal()">🔒 <span id="nav-deck">Deck</span></button>
+      </nav>
     </div>
-  </aside>
+  </div>
+</header>
 
-  <!-- MAIN WORKSPACE -->
-  <div class="main">
-    <header class="topbar">
-      <div class="tb-left">
-        <span class="tb-title" id="tb-title">Overview</span>
-        <select id="region-filter" class="region-sel" onchange="onRegionChange()">
-          <option value="ALL">All Regions</option>
-          <option value="Assam">Assam</option>
-          <option value="Tripura">Tripura</option>
-          <option value="Meghalaya">Meghalaya</option>
-          <option value="Manipur">Manipur</option>
-          <option value="Uttarakhand">Uttarakhand</option>
-          <option value="Chhattisgarh">Chhattisgarh</option>
+<main class="wrap">
+  <!-- HERO: CROP & FARMER PASS SELECTOR + VOICE READ-ALOUD -->
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <span class="eyebrow" id="ui-eyebrow">WhatsApp-Native Agri 4.0 · Zero Middleman</span>
+        <h1 id="ui-hero-title">Know the real price. <em>Cut rot. Sell direct.</em></h1>
+        <p class="hero-sub" id="ui-hero-sub">Weekly 3-number market signal, live village harvest weather, 48-hour grading, and direct NERAMAC &amp; export buyer linkage.</p>
+      </div>
+      <button class="voice-btn" id="voice-btn" onclick="toggleVoiceSummary()">
+        <span>🔊</span> <span id="ui-listen-btn">Listen in Voice</span>
+      </button>
+    </div>
+
+    <div class="selector-bar">
+      <div class="sel-box">
+        <label for="crop-sel" id="ui-crop-lbl">1. Choose Your Crop &amp; Hill Cluster</label>
+        <select id="crop-sel" class="big-select" onchange="onCropChange()">
+          <option value="Karbi Anglong Ginger">Karbi Anglong Ginger · Assam (GI)</option>
+          <option value="Queen Pineapple">Queen Pineapple · Tripura (GI)</option>
+          <option value="Khasi Mandarin">Khasi Mandarin · Meghalaya (GI)</option>
+          <option value="Chak-Hao Black Rice">Chak-Hao Black Rice · Manipur (GI)</option>
+          <option value="Pahadi Ginger">Pahadi Ginger · Uttarakhand (Almora/Nainital)</option>
+          <option value="Uttarakhand GI Tejpatta">Uttarakhand GI Tejpatta · Uttarakhand (GI)</option>
+          <option value="Munsiyari Rajma">Munsiyari Rajma · Uttarakhand (GI)</option>
+          <option value="Mandua & Jhangora Millets">Mandua &amp; Jhangora Millets · Uttarakhand</option>
+          <option value="Kodo-Kutki & Chilli">Kodo-Kutki &amp; Chilli · Chhattisgarh (Kabirdham)</option>
         </select>
       </div>
-      <div class="tb-right">
-        <span class="status-pill hide-sm" id="db-pill"><span class="dot"></span>DB: Checking</span>
-        <span class="status-pill hide-sm" id="wa-pill"><span class="dot"></span>WA: Checking</span>
-        <button class="btn" onclick="loadWorkspace()">Refresh</button>
-        <button class="btn btn-teal" onclick="openOnboardDrawer()">+ Onboard Farmer</button>
+
+      <div class="sel-box">
+        <label for="lookup-in" id="ui-lookup-lbl">2. Have a Farmer ID or Registered Mobile?</label>
+        <div class="lookup-row">
+          <input id="lookup-in" class="lookup-in" placeholder="e.g. OF-AS-205 or 9625597715" onkeydown="if(event.key==='Enter')lookupFarmer()">
+          <button class="btn btn-pri" onclick="lookupFarmer()" id="ui-lookup-btn">Check My Lot</button>
+        </div>
+        <div class="demo-chips">
+          <span style="font-size:11px;color:var(--muted)">Try graded pass:</span>
+          <button class="demo-chip" onclick="quickLoadFarmer('OF-AS-205')">OF-AS-205 (Assam Ginger)</button>
+          <button class="demo-chip" onclick="quickLoadFarmer('OF-UK-301')">OF-UK-301 (Uttarakhand)</button>
+        </div>
       </div>
-    </header>
+    </div>
+  </section>
 
-    <div class="content">
-      <!-- 1. OVERVIEW -->
-      <section class="view on" id="view-overview">
-        <div class="kpi-grid">
-          <div class="kpi">
-            <div class="kpi-lbl">Active Farmers</div>
-            <div class="kpi-val" id="ov-farmers">0</div>
-            <div class="kpi-sub">Registered across selected belt</div>
-          </div>
-          <div class="kpi accent">
-            <div class="kpi-lbl">Committed Tonnage</div>
-            <div class="kpi-val" id="ov-committed">0 t</div>
-            <div class="kpi-sub">Pooled toward 20t export lots</div>
-          </div>
-          <div class="kpi accent">
-            <div class="kpi-lbl">48-Hr Graded</div>
-            <div class="kpi-val" id="ov-graded">0 t</div>
-            <div class="kpi-sub">Verified weight &amp; moisture QC</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-lbl">Avg Moisture %</div>
-            <div class="kpi-val" id="ov-moisture">--</div>
-            <div class="kpi-sub">Digital meter inspections</div>
-          </div>
-        </div>
-
-        <div class="quick-grid">
-          <button class="qa-btn" onclick="openOnboardDrawer()">
-            <div><strong>+ Onboard Farmer</strong><span>Issue ID &amp; WhatsApp pass</span></div>
-            <span class="qa-arrow">→</span>
-          </button>
-          <button class="qa-btn" onclick="switchView('grading')">
-            <div><strong>+ Log 48-Hr Grading</strong><span>Weight, moisture &amp; crates</span></div>
-            <span class="qa-arrow">→</span>
-          </button>
-          <button class="qa-btn" onclick="switchView('prices')">
-            <div><strong>Broadcast Monday Signal</strong><span>1-on-1 3-number price alert</span></div>
-            <span class="qa-arrow">→</span>
-          </button>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-head">
-              <div>
-                <div class="card-title">20t Export Lot Readiness</div>
-                <div class="card-sub">Live farmer commitments vs. graded tonnage</div>
-              </div>
-              <button class="btn" onclick="switchView('lots')">View All Lots</button>
-            </div>
-            <div id="ov-lots-list"></div>
-          </div>
-
-          <div class="card">
-            <div class="card-head">
-              <div>
-                <div class="card-title">Recent Activity</div>
-                <div class="card-sub">Latest grading logs &amp; lot commitments</div>
-              </div>
-              <span class="tag indigo" id="ov-mode-tag">Demo Data</span>
-            </div>
-            <div id="ov-activity"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. FARMERS -->
-      <section class="view" id="view-farmers">
-        <div class="card">
-          <div class="card-head">
-            <div>
-              <div class="card-title">Farmers Registry</div>
-              <div class="card-sub">Merged live Supabase registry + browser-local onboarding fallback.</div>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn" onclick="exportFarmersCsv()">Export CSV</button>
-              <button class="btn btn-teal" onclick="openOnboardDrawer()">+ Onboard Farmer</button>
-            </div>
-          </div>
-          <div class="search-bar">
-            <input id="farmer-search" placeholder="Search by Farmer ID, name, district, crop, or phone..." oninput="renderFarmers()">
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Farmer ID</th><th>Name</th><th>Cluster</th><th>Crop</th><th>Expected</th><th>Phone</th><th>Status</th><th>Action</th></tr>
-              </thead>
-              <tbody id="farmers-tbody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. PRICE SIGNAL -->
-      <section class="view" id="view-prices">
-        <div class="grid-2">
+  <div class="main-grid">
+    <!-- LEFT COLUMN: PRICE REALITY, EARNINGS CALCULATOR, LIVE WEATHER -->
+    <div>
+      <!-- CARD 1: MONDAY 3-NUMBER PRICE SIGNAL -->
+      <section class="card">
+        <div class="card-head">
           <div>
-            <div class="card">
-              <div class="card-head">
-                <div>
-                  <div class="card-title">Monday 3-Number Price Index</div>
-                  <div class="card-sub">Save weekly rates (PIN protected) and trigger private 1-on-1 WhatsApp signals.</div>
-                </div>
-                <button class="btn btn-teal" onclick="promptBroadcast('ALL')">Broadcast Active Crop →</button>
-              </div>
-              <div id="broadcast-toast" class="toast"></div>
-              <div id="price-cards"></div>
-            </div>
+            <div class="card-title" id="ui-price-title">Monday 3-Number Price Signal</div>
+            <div class="card-sub" id="ui-price-sub">Never sell blind at the farm gate. Compare all 3 market numbers first.</div>
           </div>
+          <span class="badge" id="price-cluster-badge">Assam · GI</span>
+        </div>
+
+        <div class="p-row">
+          <div class="p-top">
+            <span class="p-lbl" id="ui-p1-lbl">1. Local Middleman / Mandi Offer</span>
+            <span class="p-val" style="color:var(--red)" id="p-mandi">₹60 / kg</span>
+          </div>
+          <div class="p-track"><div class="p-fill" id="bar-mandi" style="width:28%;background:var(--red)"></div></div>
+        </div>
+
+        <div class="p-highlight">
+          <div class="p-top" style="margin-bottom:6px">
+            <span class="p-lbl" style="color:var(--teal);font-weight:700" id="ui-p2-lbl">2. OneFarm Direct NERAMAC / Buyer Target</span>
+            <span class="p-val" style="color:var(--teal);font-size:22px" id="p-target">₹68 / kg</span>
+          </div>
+          <div class="p-track" style="background:#CCFBF1"><div class="p-fill" id="bar-target" style="width:52%;background:var(--teal)"></div></div>
+          <div style="font-size:12px;color:var(--teal);margin-top:7px;font-weight:600" id="p-adv-note">
+            Direct payout to farmer · Graded at village within 48 hrs
+          </div>
+        </div>
+
+        <div class="p-row">
+          <div class="p-top">
+            <span class="p-lbl" id="ui-p3-lbl">3. Export Market Benchmark (Fresh / Processed)</span>
+            <span class="p-val" style="color:var(--ink)" id="p-export">₹85 / kg</span>
+          </div>
+          <div class="p-track"><div class="p-fill" id="bar-export" style="width:88%;background:var(--ink)"></div></div>
+          <div style="font-size:11.5px;color:var(--ink2);margin-top:4px" id="p-powder-line"></div>
+        </div>
+
+        <div class="trust-note">
+          <span>🛡️</span>
+          <span id="ui-trust-line"><strong>Zero Middleman Guarantee:</strong> OneFarm never buys crops onto its balance sheet. You sell directly to NERAMAC or verified buyers inside a 20–50t graded lot.</span>
+        </div>
+      </section>
+
+      <!-- CARD 2: MY SEASON EARNINGS & ROT-SAVINGS CALCULATOR -->
+      <section class="card">
+        <div class="card-head">
           <div>
-            <div class="card" style="position:sticky;top:10px">
-              <div class="card-head">
-                <div>
-                  <div class="card-title">1-on-1 WhatsApp Preview</div>
-                  <div class="card-sub">Exact Monday message delivered via <code>/api/whatsapp</code></div>
-                </div>
-                <span class="tag">Private Thread</span>
-              </div>
-              <div class="field">
-                <label for="prev-crop-sel">Preview Crop</label>
-                <select id="prev-crop-sel" onchange="renderWaPreview()"></select>
-              </div>
-              <div class="wa-preview" id="wa-preview-box">Loading preview...</div>
-              <button class="btn btn-pri" style="width:100%;justify-content:center;margin-top:12px" onclick="sendSinglePreviewSignal()">Send Test Signal to +91 8368289737 →</button>
-              <div id="single-sig-toast" class="toast"></div>
-            </div>
+            <div class="card-title" id="ui-calc-title">My Extra Earnings &amp; Rot-Savings Calculator</div>
+            <div class="card-sub" id="ui-calc-sub">See how higher direct price + cutting rot with 48-hr grading raises your net cash.</div>
+          </div>
+          <span class="badge indigo" id="rot-cut-badge">Rot: 30% → 8%</span>
+        </div>
+
+        <div class="slider-wrap">
+          <div class="slider-top">
+            <span style="font-size:13px;font-weight:600;color:var(--ink2)" id="ui-harv-qty">My Expected Harvest Quantity</span>
+            <span class="ton-big" id="calc-ton-lbl">1.5 Tonnes (1,500 kg)</span>
+          </div>
+          <input id="calc-slider" type="range" min="0.5" max="10" step="0.5" value="1.5" oninput="onSliderChange()">
+        </div>
+
+        <div class="compare-2">
+          <div class="cmp-box bad">
+            <span class="cmp-tag" style="color:var(--red)" id="ui-alone-tag">Selling Alone to Middleman</span>
+            <div class="cmp-amt" style="color:var(--red)" id="calc-alone-inr">₹63,000</div>
+            <div class="cmp-meta" id="calc-alone-meta">After ~30% rot &amp; weight deduction</div>
+          </div>
+          <div class="cmp-box good">
+            <span class="cmp-tag" style="color:var(--teal)" id="ui-of-tag">Direct Lot via OneFarm</span>
+            <div class="cmp-amt" style="color:var(--teal)" id="calc-of-inr">₹93,840</div>
+            <div class="cmp-meta" id="calc-of-meta">48-hr grading (8% loss) · Direct buyer rate</div>
+          </div>
+        </div>
+
+        <div class="gain-banner">
+          <div>
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:0.85" id="ui-gain-lbl">Your Extra Season Income</div>
+            <div class="gain-big" id="calc-extra-inr">+₹30,840 Extra</div>
+          </div>
+          <div style="text-align:right;font-size:12.5px;opacity:0.95" id="calc-saved-kg">
+            <strong>330 kg</strong> crop saved from rotting<br>
+            <span>~60 ventilated mesh crates</span>
           </div>
         </div>
       </section>
 
-      <!-- 4. EXPORT LOTS -->
-      <section class="view" id="view-lots">
-        <div class="card">
-          <div class="card-head">
-            <div>
-              <div class="card-title">Pooled Export Lots (20–50t Tracker)</div>
-              <div class="card-sub">Asset-light buyer-ready certificates for NERAMAC &amp; direct export buyers.</div>
+      <!-- CARD 3: LIVE VILLAGE HARVEST WEATHER (OPEN-METEO) -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title" id="ui-weather-title">Live 5-Day Harvest &amp; Curing Weather</div>
+            <div class="card-sub" id="weather-cluster-sub">Fetching live Open-Meteo satellite forecast...</div>
+          </div>
+          <span class="badge" id="weather-src-badge">Open-Meteo Live</span>
+        </div>
+
+        <div id="weather-verdict-box" class="weather-verdict">
+          <div class="wv-head" id="weather-headline">Checking 72-hour rainfall window...</div>
+          <div class="wv-tip" id="weather-tip">Calculating safe harvest and 48-hour shade curing conditions for your cluster.</div>
+        </div>
+
+        <div class="days-strip" id="weather-days"></div>
+      </section>
+    </div>
+
+    <!-- RIGHT COLUMN: 1-TAP JOIN 20T LOT, MY JOURNEY & QC RECEIPT, AI CROP DOCTOR -->
+    <div>
+      <!-- CARD 4: 1-TAP JOIN 20T LOT & HARVEST JOURNEY -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title" id="ui-lot-title">Join This Week’s 20–50t Graded Lot</div>
+            <div class="card-sub" id="ui-lot-sub">Pool your harvest with 200+ farmers to unlock direct NERAMAC &amp; export buyers.</div>
+          </div>
+          <span class="badge" id="lot-code-badge">LOT-AS-2026-W52</span>
+        </div>
+
+        <div class="pool-box">
+          <div style="display:flex;justify-content:space-between;font-size:13px">
+            <span><strong id="pool-tons">7.3 t</strong> <span id="ui-pooled-of">pooled of 20 t threshold</span></span>
+            <strong style="color:var(--teal)" id="pool-pct">37%</strong>
+          </div>
+          <div class="prog-track"><div class="prog-fill" id="pool-bar" style="width:37%"></div></div>
+          <div style="font-size:12px;color:var(--ink2)" id="pool-meta">3 farmers committed · 4.1 t already graded Grade-A</div>
+        </div>
+
+        <form id="commit-form" onsubmit="submitFarmerCommit(event)">
+          <div class="f-grid">
+            <div class="field">
+              <label for="f-name" id="ui-fn-lbl">Your Full Name</label>
+              <input id="f-name" required placeholder="e.g. Bikram Teron">
             </div>
-            <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn" onclick="exportLotCsv()">Export Lot Certificate (CSV)</button>
-              <button class="btn btn-pri" onclick="window.print()">Print Buyer Lot Sheet</button>
+            <div class="field">
+              <label for="f-phone" id="ui-fp-lbl">WhatsApp Mobile</label>
+              <input id="f-phone" required placeholder="e.g. 9625597715" inputmode="tel">
             </div>
           </div>
-          <div class="grid-eq" id="lots-grid"></div>
+          <div class="f-grid">
+            <div class="field">
+              <label for="f-tons" id="ui-ft-lbl">Harvest Tonnes to Pool</label>
+              <input id="f-tons" type="number" step="0.1" min="0.2" max="50" value="1.5" required oninput="syncCalcFromForm()">
+            </div>
+            <div class="field">
+              <label for="f-channel" id="ui-fc-lbl">Direct Sale Channel</label>
+              <select id="f-channel">
+                <option value="NERAMAC">NERAMAC Direct Procurement</option>
+                <option value="EXPORT">Verified Export / B2B Buyer</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-teal" id="commit-btn" style="width:100%;padding:13px;font-size:14.5px">
+            <span id="ui-join-btn">✓ YES — Join 20t Lot &amp; Book 48-Hr Grading</span>
+          </button>
+        </form>
+
+        <!-- 5-Step Journey Tracker -->
+        <div class="journey" id="journey-tracker">
+          <div class="j-step curr" id="js-1"><div class="j-num">1</div><div id="jl-1">Price Signal</div></div>
+          <div class="j-step" id="js-2"><div class="j-num">2</div><div id="jl-2">20t Lot Lock</div></div>
+          <div class="j-step" id="js-3"><div class="j-num">3</div><div id="jl-3">48-Hr Grading</div></div>
+          <div class="j-step" id="js-4"><div class="j-num">4</div><div id="jl-4">QC Receipt</div></div>
+          <div class="j-step" id="js-5"><div class="j-num">5</div><div id="jl-5">Direct Payout</div></div>
         </div>
+
+        <!-- Digital Farmer Pass / Graded QC Receipt Output -->
+        <div id="farmer-pass-slot"></div>
       </section>
 
-      <!-- 5. 48-HR GRADING -->
-      <section class="view" id="view-grading">
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-head">
-              <div>
-                <div class="card-title">Log 48-Hr Village Grading</div>
-                <div class="card-sub">Records QC telemetry via <code>POST /api/grading</code> &amp; updates lot status.</div>
-              </div>
-              <span class="tag">48-Hr SLA</span>
-            </div>
-            <form id="grade-form" onsubmit="submitGrade(event)">
-              <div class="f-row">
-                <div class="field"><label>Field Agent Name</label><input id="g-agent" value="B. Rongpi" required></div>
-                <div class="field"><label>Lot Code</label><input id="g-lot" value="LOT-AS-2026-W52" required></div>
-              </div>
-              <div class="f-row">
-                <div class="field">
-                  <label>Farmer ID</label>
-                  <input id="g-farmer" list="g-farmer-list" placeholder="OF-AS-205" required>
-                  <datalist id="g-farmer-list"></datalist>
-                </div>
-                <div class="field">
-                  <label>Crop</label>
-                  <select id="g-crop" required>
-                    <option value="Karbi Anglong Ginger">Karbi Anglong Ginger</option>
-                    <option value="Queen Pineapple">Queen Pineapple</option>
-                    <option value="Khasi Mandarin">Khasi Mandarin</option>
-                    <option value="Chak-Hao Black Rice">Chak-Hao Black Rice</option>
-                    <option value="Pahadi Ginger">Pahadi Ginger</option>
-                  </select>
-                </div>
-              </div>
-              <div class="f-row">
-                <div class="field"><label>Net Weight (kg)</label><input id="g-weight" type="number" step="0.1" min="1" placeholder="e.g. 1250" required></div>
-                <div class="field"><label>Digital Moisture Meter (%)</label><input id="g-moisture" type="number" step="0.1" min="0" max="100" placeholder="e.g. 79.2" required></div>
-              </div>
-              <div class="f-row">
-                <div class="field">
-                  <label>QC Grade</label>
-                  <select id="g-grade" required>
-                    <option value="A-Export">A-Export (Premium / NERAMAC)</option>
-                    <option value="B-Domestic">B-Domestic (Wholesale)</option>
-                    <option value="C-Reject">C-Reject (Sorted Out)</option>
-                  </select>
-                </div>
-                <div class="field"><label>Ventilated Crates</label><input id="g-crates" type="number" min="0" step="1" value="0" required></div>
-              </div>
-              <div class="field">
-                <label>Lot Photo (local preview)</label>
-                <input id="g-photo-file" type="file" accept="image/*" capture="environment" onchange="previewGradePhoto(event)">
-                <img id="g-photo-prev" class="photo-preview" alt="Lot preview">
-              </div>
-              <div class="field"><label>Inspection Notes</label><textarea id="g-notes" placeholder="Dry soil brushing, shade curing, zero-rot check..."></textarea></div>
-              <button type="submit" class="btn btn-teal" id="g-submit" style="width:100%;justify-content:center;padding:11px">Save Grading Log →</button>
-              <div id="g-toast" class="toast"></div>
-            </form>
+      <!-- CARD 5: ASK ONEFARM AI CROP & ZERO-ROT DOCTOR -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title" id="ui-ai-title">Ask OneFarm AI Crop &amp; Zero-Rot Doctor</div>
+            <div class="card-sub" id="ui-ai-sub">Tap a question or ask anything about harvest timing, moisture %, or direct buyers.</div>
           </div>
-
-          <div class="card">
-            <div class="card-head">
-              <div>
-                <div class="card-title">Recent Grading Logs</div>
-                <div class="card-sub">Synced with Supabase + local device mirror</div>
-              </div>
-              <span class="tag indigo" id="g-count-tag">0 logs</span>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Farmer</th><th>Crop</th><th>Weight</th><th>Moist.</th><th>Grade</th></tr></thead>
-                <tbody id="grading-tbody"></tbody>
-              </table>
-            </div>
-          </div>
+          <span class="badge indigo" id="ai-engine-badge">Agri 4.0 AI</span>
         </div>
+
+        <div class="chip-list">
+          <button class="q-chip" onclick="askPreset('weather')" id="qc-1">🌧️ Safe to harvest this week?</button>
+          <button class="q-chip" onclick="askPreset('rot')" id="qc-2">🧺 How to cut rot from 30% to 8%?</button>
+          <button class="q-chip" onclick="askPreset('moisture')" id="qc-3">📟 What moisture % passes Grade-A?</button>
+          <button class="q-chip" onclick="askPreset('buyer')" id="qc-4">🤝 How does direct NERAMAC pay work?</button>
+        </div>
+
+        <form onsubmit="submitAiQuestion(event)" style="display:flex;gap:8px">
+          <input id="ai-in" class="lookup-in" placeholder="Ask about curing, crates, moisture, or rates...">
+          <button type="submit" class="btn btn-pri" id="ai-btn">Ask →</button>
+        </form>
+
+        <div class="ai-ans" id="ai-ans-box">Select a question above to get tailored guidance for your crop and village weather.</div>
       </section>
 
-      <!-- 6. BUYER DESK -->
-      <section class="view" id="view-buyers">
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-head">
-              <div>
-                <div class="card-title">Ready-to-Dispatch Graded Lots</div>
-                <div class="card-sub">Direct farmer-to-NERAMAC &amp; verified export buyer linkage (Path B · Zero inventory).</div>
-              </div>
-              <span class="tag">Direct Sale</span>
-            </div>
-            <div id="buyer-lots-list"></div>
+      <!-- CARD 6: 3-STEP ZERO-ROT CHECKLIST -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title" id="ui-chk-title">48-Hr Zero-Rot Preparation Checklist</div>
+            <div class="card-sub" id="chk-spec-sub">Target QC Spec: 76–82% cured rhizome moisture</div>
           </div>
-
-          <div class="card">
-            <div class="card-head">
-              <div>
-                <div class="card-title">Direct Buyer / NERAMAC Inquiry</div>
-                <div class="card-sub">Routes straight to OneFarm dispatch desk via <code>/api/whatsapp</code></div>
-              </div>
-            </div>
-            <form onsubmit="submitBuyerInquiry(event)">
-              <div class="field"><label>Buyer / Organization Name</label><input id="b-name" placeholder="e.g. NERAMAC / Spice Exporter" required></div>
-              <div class="f-row">
-                <div class="field">
-                  <label>Preferred Crop</label>
-                  <select id="b-crop">
-                    <option value="Karbi Anglong Ginger">Karbi Anglong Ginger</option>
-                    <option value="Queen Pineapple">Queen Pineapple</option>
-                    <option value="Khasi Mandarin">Khasi Mandarin</option>
-                    <option value="Chak-Hao Black Rice">Chak-Hao Black Rice</option>
-                    <option value="Pahadi Ginger">Pahadi Ginger</option>
-                  </select>
-                </div>
-                <div class="field"><label>Target Volume (Tonnes)</label><input id="b-vol" placeholder="e.g. 20 Tonnes" required></div>
-              </div>
-              <div class="f-row">
-                <div class="field">
-                  <label>Origin Region</label>
-                  <select id="b-state">
-                    <option value="Assam">Assam</option>
-                    <option value="Tripura">Tripura</option>
-                    <option value="Meghalaya">Meghalaya</option>
-                    <option value="Manipur">Manipur</option>
-                    <option value="Uttarakhand">Uttarakhand</option>
-                    <option value="Chhattisgarh">Chhattisgarh</option>
-                  </select>
-                </div>
-                <div class="field"><label>Delivery Window</label><input id="b-win" value="Jan 2027" required></div>
-              </div>
-              <div class="field"><label>Contact Phone / WhatsApp</label><input id="b-phone" placeholder="+91 98XXXXXXXX" required></div>
-              <button type="submit" class="btn btn-pri" id="b-submit" style="width:100%;justify-content:center;padding:11px">Send Direct Lot Inquiry →</button>
-              <div id="b-toast" class="toast"></div>
-            </form>
-          </div>
+          <span class="badge">3 Steps</span>
         </div>
+        <div id="checklist-items"></div>
       </section>
     </div>
   </div>
-</div>
+</main>
 
-<!-- MOBILE BOTTOM NAV -->
-<nav class="mobile-nav">
-  <button class="m-btn on" data-view="overview" onclick="switchView('overview')"><span>▦</span>Home</button>
-  <button class="m-btn" data-view="farmers" onclick="switchView('farmers')"><span>◉</span>Farmers</button>
-  <button class="m-btn" data-view="prices" onclick="switchView('prices')"><span>↗</span>Prices</button>
-  <button class="m-btn" data-view="lots" onclick="switchView('lots')"><span>⬡</span>Lots</button>
-  <button class="m-btn" data-view="grading" onclick="switchView('grading')"><span>✓</span>Grade</button>
-  <button class="m-btn" data-view="buyers" onclick="switchView('buyers')"><span>◈</span>Buyers</button>
-</nav>
-
-<!-- SLIDE-OVER ONBOARD FARMER DRAWER -->
-<div class="drawer-bg" id="onboard-drawer" onclick="if(event.target===this)closeOnboardDrawer()">
-  <div class="drawer">
-    <div class="drawer-head">
-      <div>
-        <div style="font-size:16px;font-weight:700;color:var(--ink)">Onboard Farmer</div>
-        <div style="font-size:12px;color:var(--ink2)">Issues Digital Farmer Pass &amp; sends WhatsApp confirmation</div>
-      </div>
-      <button class="btn" onclick="closeOnboardDrawer()">Close</button>
+<!-- STICKY WHATSAPP 1-ON-1 BAR -->
+<div class="wa-bar">
+  <div class="wa-bar-inner">
+    <div style="font-size:13px;color:var(--ink)">
+      <strong>📲 OneFarm 1-on-1 WhatsApp:</strong>
+      <span class="hide-xs" style="color:var(--ink2)" id="ui-wa-foot">No groups, no spam — get Monday 3-number alerts &amp; book 48-hr pickup on +91 8368289737.</span>
     </div>
-    <div class="drawer-body">
-      <form onsubmit="submitOnboard(event)">
-        <div class="field"><label>Farmer Full Name</label><input id="ob-name" placeholder="e.g. Bikram Teron" required></div>
-        <div class="f-row">
-          <div class="field">
-            <label>State</label>
-            <select id="ob-state" required>
-              <option value="Assam">Assam</option>
-              <option value="Tripura">Tripura</option>
-              <option value="Meghalaya">Meghalaya</option>
-              <option value="Manipur">Manipur</option>
-              <option value="Uttarakhand">Uttarakhand</option>
-              <option value="Chhattisgarh">Chhattisgarh</option>
-            </select>
-          </div>
-          <div class="field"><label>District / Cluster</label><input id="ob-dist" value="Karbi Anglong" required></div>
-        </div>
-        <div class="f-row">
-          <div class="field">
-            <label>Primary Crop</label>
-            <select id="ob-crop" required>
-              <option value="Karbi Anglong Ginger">Karbi Anglong Ginger</option>
-              <option value="Queen Pineapple">Queen Pineapple</option>
-              <option value="Khasi Mandarin">Khasi Mandarin</option>
-              <option value="Chak-Hao Black Rice">Chak-Hao Black Rice</option>
-              <option value="Pahadi Ginger">Pahadi Ginger</option>
-            </select>
-          </div>
-          <div class="field"><label>Expected Tonnes</label><input id="ob-vol" type="number" step="0.1" min="0.1" value="1.5" required></div>
-        </div>
-        <div class="f-row">
-          <div class="field"><label>WhatsApp Mobile</label><input id="ob-phone" placeholder="9198XXXXXXXX" required></div>
-          <div class="field">
-            <label>Alert Language</label>
-            <select id="ob-lang">
-              <option value="Assamese + English">Assamese + English</option>
-              <option value="Hindi + English">Hindi + English</option>
-              <option value="Bengali + English">Bengali + English</option>
-              <option value="English">English</option>
-            </select>
-          </div>
-        </div>
-        <button type="submit" class="btn btn-teal" id="ob-submit" style="width:100%;justify-content:center;padding:11px">Issue Pass &amp; Send WhatsApp →</button>
-      </form>
-      <div id="ob-toast" class="toast"></div>
-      <div id="ob-pass-wrap"></div>
-    </div>
+    <a id="wa-direct-link" href="https://wa.me/918368289737?text=PRICE" target="_blank" rel="noopener" class="btn btn-teal">
+      <span id="ui-wa-btn">Open on WhatsApp →</span>
+    </a>
   </div>
 </div>
 
-<!-- INLINE PIN MODAL (For Admin Writes & Pitch Deck Chooser) -->
-<div class="modal-bg" id="pin-modal" onclick="if(event.target===this)closePinModal()">
+<!-- PITCH DECK PIN 4488 MODAL -->
+<div class="modal-bg" id="deck-modal" onclick="if(event.target===this)closeDeckModal()">
   <div class="modal">
-    <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:6px">Protected Action</div>
-    <h3 id="pin-modal-title" style="font-size:20px;font-weight:700;color:var(--ink)">Enter Ops PIN</h3>
-    <p id="pin-modal-sub" style="font-size:13px;color:var(--ink2);margin-top:4px">Enter the 4-digit PIN (4488) to continue.</p>
-    <div id="pin-entry-block">
-      <input id="pin-input" class="pin-in" type="password" maxlength="4" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter')submitPinModal()">
-      <div id="pin-err" style="font-size:12px;color:var(--red);margin-bottom:10px;display:none">Incorrect PIN.</div>
-      <button class="btn btn-pri" style="width:100%;justify-content:center;padding:11px" onclick="submitPinModal()">Unlock →</button>
+    <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:6px">Investor Access</div>
+    <h3 id="dm-title" style="font-size:20px;font-weight:700;color:var(--ink)">Unlock Pitch Deck</h3>
+    <p id="dm-sub" style="font-size:13px;color:var(--ink2);margin-top:4px">Enter the 4-digit PIN to open the standalone presentation.</p>
+    <div id="dm-pin-wrap">
+      <input id="dm-pin" class="pin-in" type="password" maxlength="4" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter')verifyDeckPin()">
+      <div id="dm-err" style="font-size:12px;color:var(--red);margin-bottom:10px;display:none">Incorrect PIN.</div>
+      <button class="btn btn-pri" style="width:100%" onclick="verifyDeckPin()">Unlock →</button>
     </div>
-    <div id="deck-choice-block" style="display:none;flex-direction:column;gap:8px;margin-top:14px">
-      <button class="btn btn-teal" style="width:100%;justify-content:center;padding:12px" onclick="openDeckUrl('deck-stpi.html#4488')">STPI IGNITE CoE (Dehradun) Deck · 15 Slides →</button>
-      <button class="btn btn-pri" style="width:100%;justify-content:center;padding:12px" onclick="openDeckUrl('deck.html#4488')">General v7 Investor Deck · 13 Slides →</button>
+    <div id="dm-links" style="display:none;flex-direction:column;gap:8px;margin-top:14px">
+      <button class="btn btn-teal" style="width:100%;padding:12px" onclick="launchDeck('deck-stpi.html#4488')">STPI IGNITE CoE (Dehradun) · 15 Slides →</button>
+      <button class="btn btn-pri" style="width:100%;padding:12px" onclick="launchDeck('deck.html#4488')">General v7 Investor Deck · 13 Slides →</button>
     </div>
-    <button class="btn" style="width:100%;justify-content:center;margin-top:8px" onclick="closePinModal()">Cancel</button>
+    <button class="btn" style="width:100%;margin-top:8px" onclick="closeDeckModal()">Close</button>
   </div>
 </div>
 
 <script>
 const ADMIN_WA = '918368289737';
-const STATE_CODES = { Assam:'AS', Tripura:'TR', Meghalaya:'ML', Manipur:'MN', Uttarakhand:'UK', Chhattisgarh:'CG' };
-const VIEW_TITLES = {
-  overview: 'Overview',
-  farmers: 'Farmers Registry',
-  prices: 'Monday Price Signal',
-  lots: 'Export Lots (20–50t)',
-  grading: '48-Hr Field Grading',
-  buyers: 'Direct Buyer Desk'
+
+const I18N = {
+  en: {
+    brandTag: 'Farmer App', navFarmer: 'Farmer', navAgent: '48-Hr Grading', navOps: 'Ops & Buyers', navFilm: 'Film', navDeck: 'Deck',
+    eyebrow: 'WhatsApp-Native Agri 4.0 · Zero Middleman',
+    heroTitle: 'Know the real price. <em>Cut rot. Sell direct.</em>',
+    heroSub: 'Weekly 3-number market signal, live village harvest weather, 48-hour grading, and direct NERAMAC & export buyer linkage.',
+    listenBtn: 'Listen in Voice', stopBtn: 'Stop Voice',
+    cropLbl: '1. Choose Your Crop & Hill Cluster',
+    lookupLbl: '2. Have a Farmer ID or Registered Mobile?', lookupBtn: 'Check My Lot',
+    priceTitle: 'Monday 3-Number Price Signal',
+    priceSub: 'Never sell blind at the farm gate. Compare all 3 market numbers first.',
+    p1: '1. Local Middleman / Mandi Offer',
+    p2: '2. OneFarm Direct NERAMAC / Buyer Target',
+    p3: '3. Export Market Benchmark (Fresh / Processed)',
+    calcTitle: 'My Extra Earnings & Rot-Savings Calculator',
+    calcSub: 'See how higher direct price + cutting rot with 48-hr grading raises your net cash.',
+    harvQty: 'My Expected Harvest Quantity',
+    aloneTag: 'Selling Alone to Middleman', ofTag: 'Direct Lot via OneFarm',
+    gainLbl: 'Your Extra Season Income',
+    weatherTitle: 'Live 5-Day Harvest & Curing Weather',
+    lotTitle: 'Join This Week’s 20–50t Graded Lot',
+    lotSub: 'Pool your harvest with 200+ farmers to unlock direct NERAMAC & export buyers.',
+    pooledOf: 'pooled of 20 t threshold',
+    fnLbl: 'Your Full Name', fpLbl: 'WhatsApp Mobile', ftLbl: 'Harvest Tonnes to Pool', fcLbl: 'Direct Sale Channel',
+    joinBtn: '✓ YES — Join 20t Lot & Book 48-Hr Grading',
+    aiTitle: 'Ask OneFarm AI Crop & Zero-Rot Doctor',
+    aiSub: 'Tap a question or ask anything about harvest timing, moisture %, or direct buyers.',
+    chkTitle: '48-Hr Zero-Rot Preparation Checklist',
+    waBtn: 'Open on WhatsApp →'
+  },
+  hi: {
+    brandTag: 'किसान ऐप', navFarmer: 'किसान', navAgent: '48-घंटे ग्रेडिंग', navOps: 'ऑप्स व खरीदार', navFilm: 'वीडियो', navDeck: 'पिच डेक',
+    eyebrow: 'व्हाट्सएप Agri 4.0 · शून्य बिचौलिया',
+    heroTitle: 'सही भाव जानें। <em>सड़न रोकें। सीधा बेचें।</em>',
+    heroSub: 'हर सोमवार 3-नंबर बाजार भाव, गांव का लाइव कटाई मौसम, 48-घंटे ग्रेडिंग और सीधा NERAMAC व एक्सपोर्ट खरीदार जुड़ाव।',
+    listenBtn: 'आवाज़ में सुनें', stopBtn: 'आवाज़ रोकें',
+    cropLbl: '1. अपनी फसल और पहाड़ी क्लस्टर चुनें',
+    lookupLbl: '2. किसान ID या मोबाइल नंबर से अपना लॉट देखें', lookupBtn: 'मेरा लॉट देखें',
+    priceTitle: 'सोमवार 3-नंबर भाव सिग्नल',
+    priceSub: 'बिना भाव जाने बिचौलिए को न बेचें — तीनों बाजार दरों की तुलना करें।',
+    p1: '1. स्थानीय मंडी / बिचौलिया भाव',
+    p2: '2. OneFarm सीधा NERAMAC / खरीदार लक्ष्य भाव',
+    p3: '3. एक्सपोर्ट बाजार दर (ताज़ा / पाउडर)',
+    calcTitle: 'मेरी अतिरिक्त कमाई और सड़न-बचत कैलकुलेटर',
+    calcSub: 'देखें 48-घंटे ग्रेडिंग से सड़न घटने और सीधे खरीदार भाव से कितनी अतिरिक्त आय होगी।',
+    harvQty: 'मेरी अनुमानित फसल मात्रा',
+    aloneTag: 'अकेले बिचौलिए को बेचना', ofTag: 'OneFarm सीधे लॉट में बेचना',
+    gainLbl: 'इस सीज़न आपकी अतिरिक्त कमाई',
+    weatherTitle: 'लाइव 5-दिन कटाई और सुखाने का मौसम',
+    lotTitle: 'इस हफ्ते के 20–50 टन ग्रेडिंग लॉट से जुड़ें',
+    lotSub: '200+ किसानों के साथ फसल जोड़कर सीधे NERAMAC और एक्सपोर्ट खरीदार पाएं।',
+    pooledOf: '20 टन लक्ष्य में से जुड़ा',
+    fnLbl: 'आपका पूरा नाम', fpLbl: 'व्हाट्सएप मोबाइल नंबर', ftLbl: 'फसल मात्रा (टन)', fcLbl: 'सीधा बिक्री चैनल',
+    joinBtn: '✓ हाँ — 20t लॉट से जुड़ें व 48-घंटे ग्रेडिंग बुक करें',
+    aiTitle: 'OneFarm AI फसल व ज़ीरो-रॉट सलाहकार',
+    aiSub: 'नीचे सवाल चुनें या कटाई, नमी % और सीधे खरीदार के बारे में पूछें।',
+    chkTitle: '48-घंटे सड़न-रोकथाम चेकलिस्ट',
+    waBtn: 'व्हाट्सएप पर जुड़ें →'
+  },
+  as: {
+    brandTag: 'কৃষক এপ', navFarmer: 'কৃষক', navAgent: '৪৮-ঘণ্টা গ্ৰেডিং', navOps: 'অপছ আৰু ক্ৰেতা', navFilm: 'ভিডিঅ’', navDeck: 'পিচ ডেক',
+    eyebrow: 'হোৱাটছএপ Agri 4.0 · শূন্য মধ্যভোগী',
+    heroTitle: 'সঠিক বজাৰ মূল্য জানক। <em>পচন ৰোধ কৰক। পোনপটীয়াকৈ বেচক।</em>',
+    heroSub: 'সোমবাৰৰ ৩-নম্বৰ বজাৰ সংকেত, গাঁৱৰ বতৰৰ আগজাননী, ৪৮-ঘণ্টীয়া গ্ৰেডিং আৰু পোনপটীয়া NERAMAC / ৰপ্তানি ক্ৰেতা সংযোগ।',
+    listenBtn: 'মাতেৰে শুনক', stopBtn: 'বন্ধ কৰক',
+    cropLbl: '১. আপোনাৰ শস্য আৰু ক্লাষ্টাৰ বাছনি কৰক',
+    lookupLbl: '২. কৃষক ID বা মোবাইল নম্বৰেৰে আপোনাৰ লট চাওক', lookupBtn: 'মোৰ লট চাওক',
+    priceTitle: 'সোমবাৰৰ ৩-নম্বৰ মূল্য সংকেত',
+    priceSub: 'অন্ধভাৱে মধ্যভোগীক বিক্ৰী নকৰিব — তিনিওটা বজাৰ দৰ তুলনা কৰক।',
+    p1: '১. স্থানীয় মধ্যভোগী / মাণ্ডি দৰ',
+    p2: '২. OneFarm পোনপটীয়া NERAMAC / ক্ৰেতা দৰ',
+    p3: '৩. ৰপ্তানি বজাৰ মূল্য (সতেজ / পাউডাৰ)',
+    calcTitle: 'মোৰ অতিৰিক্ত উপাৰ্জন আৰু পচন-ৰাহি হিচাপ',
+    calcSub: '৪৮-ঘণ্টীয়া গ্ৰেডিং আৰু পোনপটীয়া ক্ৰেতাৰ দৰে আপোনাৰ আয় কিমান বৃদ্ধি কৰে চাওক।',
+    harvQty: 'মোৰ আনুমানিক উৎপাদন (টন)',
+    aloneTag: 'অকলে মধ্যভোগীক বিক্ৰী', ofTag: 'OneFarm পোনপটীয়া লট',
+    gainLbl: 'এই ঋতুত আপোনাৰ অতিৰিক্ত আয়',
+    weatherTitle: 'পাঁচদিনীয়া শস্য চপোৱাৰ বতৰ',
+    lotTitle: 'এই সপ্তাহৰ ২০-৫০ টন গ্ৰেডেড লটত যোগ দিয়ক',
+    lotSub: '২০০+ কৃষকৰ সৈতে লট গোটাই পোনপটীয়া NERAMAC আৰু ৰপ্তানি ক্ৰেতা লাভ কৰক।',
+    pooledOf: '২০ টন লক্ষ্যৰ ভিতৰত সংগৃহীত',
+    fnLbl: 'আপোনাৰ সম্পূৰ্ণ নাম', fpLbl: 'হোৱাটছএপ মোবাইল', ftLbl: 'শস্যৰ পৰিমাণ (টন)', fcLbl: 'পোনপটীয়া বিক্ৰী চেনেল',
+    joinBtn: '✓ হয় — ২০ টন লটত যোগ দিয়ক আৰু গ্ৰেডিং বুক কৰক',
+    aiTitle: 'OneFarm AI শস্য আৰু পচন-প্ৰতিৰোধী উপদেষ্টা',
+    aiSub: 'তলৰ প্ৰশ্ন বাছক বা শস্য চপোৱা, আৰ্দ্ৰতা % আৰু বজাৰ দৰ সোধক।',
+    chkTitle: '৪৮-ঘণ্টীয়া পচন-ৰোধী প্ৰস্তুতি তালিকা',
+    waBtn: 'হোৱাটছএপত খোলক →'
+  },
+  bn: {
+    brandTag: 'কৃষক অ্যাপ', navFarmer: 'কৃষক', navAgent: '৪৮-ঘণ্টা গ্রেডিং', navOps: 'অপস ও ক্রেতা', navFilm: 'ভিডিও', navDeck: 'পিচ ডেক',
+    eyebrow: 'হোয়াটসঅ্যাপ Agri 4.0 · শূন্য মধ্যস্বত্বভোগী',
+    heroTitle: 'সঠিক দর জানুন। <em>পচন কমান। সরাসরি বিক্রি করুন।</em>',
+    heroSub: 'সোমবারের ৩-নম্বর বাজার দর, গ্রামের লাইভ আবহাওয়া, ৪৮-ঘণ্টার গ্রেডিং এবং সরাসরি NERAMAC ও রপ্তানি ক্রেতা সংযোগ।',
+    listenBtn: 'কণ্ঠে শুনুন', stopBtn: 'থামান',
+    cropLbl: '১. আপনার ফসল ও অঞ্চল বেছে নিন',
+    lookupLbl: '২. কৃষক ID বা মোবাইল নম্বর দিয়ে লট দেখুন', lookupBtn: 'আমার লট দেখুন',
+    priceTitle: 'সোমবারের ৩-নম্বর বাজার সংকেত',
+    priceSub: 'না জেনে মধ্যস্বত্বভোগীর কাছে বিক্রি করবেন না — তিনটি বাজার দর তুলনা করুন।',
+    p1: '১. স্থানীয় মান্ডি / মধ্যস্বত্বভোগী দর',
+    p2: '২. OneFarm সরাসরি NERAMAC / ক্রেতা দর',
+    p3: '৩. রপ্তানি বাজার দর (তাজা / পাউডার)',
+    calcTitle: 'আমার অতিরিক্ত আয় ও পচন-সাশ্রয় হিসাব',
+    calcSub: 'দেখুন ৪৮-ঘণ্টা গ্রেডিং ও সরাসরি বিক্রিতে আপনার নিট আয় কত বাড়ে।',
+    harvQty: 'আমার সম্ভাব্য ফসলের পরিমাণ',
+    aloneTag: 'একা মধ্যস্বত্বভোগীর কাছে বিক্রি', ofTag: 'OneFarm সরাসরি লটে বিক্রি',
+    gainLbl: 'এই মৌসুমে আপনার অতিরিক্ত আয়',
+    weatherTitle: '৫-দিনের লাইভ ফসল তোলার আবহাওয়া',
+    lotTitle: 'এই সপ্তাহের ২০-৫০ টন গ্রেডেড লটে যোগ দিন',
+    lotSub: '২০০+ কৃষকের সাথে ফসল যুক্ত করে সরাসরি NERAMAC ও রপ্তানি ক্রেতা পান।',
+    pooledOf: '২০ টন লক্ষ্যমাত্রার মধ্যে যুক্ত',
+    fnLbl: 'আপনার পুরো নাম', fpLbl: 'হোয়াটসঅ্যাপ মোবাইল', ftLbl: 'ফসলের পরিমাণ (টন)', fcLbl: 'সরাসরি বিক্রয় চ্যানেল',
+    joinBtn: '✓ হ্যাঁ — ২০ টন লটে যোগ দিন ও গ্রেডিং বুক করুন',
+    aiTitle: 'OneFarm AI ফসল ও পচন-রোধক পরামর্শদাতা',
+    aiSub: 'একটি প্রশ্ন বেছে নিন বা আবহাওয়া, আর্দ্রতা % ও বাজার দর সম্পর্কে জিজ্ঞাসা করুন।',
+    chkTitle: '৪৮-ঘণ্টার পচন-রোধক প্রস্তুতি তালিকা',
+    waBtn: 'হোয়াটসঅ্যাপে খুলুন →'
+  }
 };
 
-let pendingPinCallback = null;
-let workspace = {
-  mode: 'demo',
-  dbConnected: false,
-  whatsappConnected: false,
-  prices: [],
-  farmers: [],
-  commitments: [],
-  gradingLogs: [],
-  lotSummary: []
+const FALLBACK_DATA = {
+  'Karbi Anglong Ginger': {
+    state:'Assam', code:'AS', cluster:'Diphu · Karbi Anglong', lat:25.84, lon:93.43, gi:true,
+    mandi:60, target:68, exportFresh:85, exportPowder:680,
+    rotMid:0.30, rotOf:0.08, kgCrate:25, moistSpec:'76–82% cured rhizome moisture',
+    note:'Stop irrigation 14 days pre-harvest. Cure rhizomes 48 hrs in ventilated shade; never pack in plastic sacks.',
+    steps:[
+      'Stop irrigation 14–21 days before lifting so rhizome skin hardens naturally.',
+      'Brush dry soil gently by hand — never wet-wash ginger in the village.',
+      'Cure 48 hours under ventilated bamboo shade and pack only in breathable mesh crates.'
+    ]
+  },
+  'Queen Pineapple': {
+    state:'Tripura', code:'TR', cluster:'Sepahijala · Agartala Belt', lat:23.66, lon:91.32, gi:true,
+    mandi:8, target:18, exportFresh:115, exportPowder:420,
+    rotMid:0.32, rotOf:0.08, kgCrate:18, moistSpec:'82–87% pulp moisture (12–15° Brix)',
+    note:'Harvest at 25–30% yellow shell eye stage with 2 cm stalk. Stack single-layer in breathable crates.',
+    steps:[
+      'Harvest at 1–2 yellow eye rows (25% colour break) early morning before 9 AM.',
+      'Leave a clean 2 cm peduncle stalk so crown fungus cannot enter the fruit.',
+      'Place upright in padded ventilated crates within 48 hours — never heap loose in trucks.'
+    ]
+  },
+  'Khasi Mandarin': {
+    state:'Meghalaya', code:'ML', cluster:'Sohra · East Khasi Hills', lat:25.57, lon:91.89, gi:true,
+    mandi:32, target:46, exportFresh:92, exportPowder:null,
+    rotMid:0.28, rotOf:0.07, kgCrate:20, moistSpec:'83–88% fruit moisture (firm rind)',
+    note:'Clip with 2 mm stem button; avoid pulling rind. Pre-cool in hill shade before 48-hr dispatch.',
+    steps:[
+      'Use secateurs to clip fruit with a 2 mm stem button — never twist or tear the peel.',
+      'Wait until morning dew dries completely before picking to prevent green mould.',
+      'Size-grade within 48 hours into ventilated plastic crates (max 20 kg per crate).'
+    ]
+  },
+  'Chak-Hao Black Rice': {
+    state:'Manipur', code:'MN', cluster:'Imphal Valley Cluster', lat:24.81, lon:93.93, gi:true,
+    mandi:95, target:138, exportFresh:195, exportPowder:290,
+    rotMid:0.16, rotOf:0.04, kgCrate:40, moistSpec:'10.5–13.5% dry grain moisture',
+    note:'Sun-dry on clean tarpaulin to <= 13.5% grain moisture before hermetic food-grade bagging.',
+    steps:[
+      'Harvest panicles at 20–22% field moisture before over-drying causes grain fissuring.',
+      'Dry slowly on clean tarpaulin sheets (never bare road asphalt) down to <= 13.5% moisture.',
+      'Seal in hermetic food-grade liners at 48-hr village grading to lock anthocyanin aroma.'
+    ]
+  },
+  'Pahadi Ginger': {
+    state:'Uttarakhand', code:'UK', cluster:'Almora & Nainital Hills', lat:29.59, lon:79.65, gi:false,
+    mandi:56, target:66, exportFresh:88, exportPowder:650,
+    rotMid:0.30, rotOf:0.08, kgCrate:25, moistSpec:'75–81.5% cured hill rhizome moisture',
+    note:'Brush off dry Himalayan soil only — avoid wet washing prior to 48-hr village grading.',
+    steps:[
+      'Lift rhizomes on clear dry mornings when terrace soil is friable, not sticky.',
+      'Trim roots cleanly and dry-brush soil; keep bruised mother rhizomes separate.',
+      'Shade-cure 48 hours in cross-ventilated hill sheds and load in mesh crates.'
+    ]
+  },
+  'Uttarakhand GI Tejpatta': {
+    state:'Uttarakhand', code:'UK', cluster:'Nainital · Dehradun Belt', lat:30.31, lon:78.03, gi:true,
+    mandi:72, target:115, exportFresh:165, exportPowder:310,
+    rotMid:0.20, rotOf:0.05, kgCrate:15, moistSpec:'9.5–12.0% shade-dried leaf moisture',
+    note:'Shade-dry mature leaves to 10–12% moisture to preserve essential oil aroma and olive-green colour.',
+    steps:[
+      'Prune mature 3-veined aromatic branches in dry sunny weather only.',
+      'Dry under ventilated shade (not harsh noon sun) for 3–4 days to keep olive-green colour & oil.',
+      'Bundle uniformly at 10–12% moisture into moisture-barrier export cartons.'
+    ]
+  },
+  'Munsiyari Rajma': {
+    state:'Uttarakhand', code:'UK', cluster:'Munsiyari · Pithoragarh', lat:30.06, lon:80.23, gi:true,
+    mandi:145, target:195, exportFresh:260, exportPowder:null,
+    rotMid:0.15, rotOf:0.03, kgCrate:40, moistSpec:'10.5–13.0% dry seed moisture',
+    note:'Thresh gently at 12–13% seed moisture; sort split beans before 48-hr GI lot sealing.',
+    steps:[
+      'Harvest pods once crisp and tan before mountain frost cracks the seed coat.',
+      'Sun-dry on raised bamboo mats to <= 13% digital meter moisture.',
+      'Hand-screen split or discoloured beans at 48-hr village QC for Grade-A GI lot pooling.'
+    ]
+  },
+  'Mandua & Jhangora Millets': {
+    state:'Uttarakhand', code:'UK', cluster:'Garhwal · Dehradun CoE Belt', lat:30.15, lon:78.77, gi:false,
+    mandi:34, target:52, exportFresh:78, exportPowder:140,
+    rotMid:0.18, rotOf:0.04, kgCrate:40, moistSpec:'10.0–12.5% dry millet moisture',
+    note:'Dry grain heads below 12.5% moisture and de-stone cleanly for institutional & export millet buyers.',
+    steps:[
+      'Cut ear-heads once stalks turn golden and sun-dry thoroughly on clean sheets.',
+      'Winnow and pass through village de-stoner screen to achieve zero grit/sand.',
+      'Verify <= 12.5% moisture on digital meter before pooling into 20t institutional bags.'
+    ]
+  },
+  'Kodo-Kutki & Chilli': {
+    state:'Chhattisgarh', code:'CG', cluster:'Kabirdham · Kawardha Belt', lat:22.01, lon:81.23, gi:false,
+    mandi:38, target:56, exportFresh:84, exportPowder:155,
+    rotMid:0.22, rotOf:0.05, kgCrate:35, moistSpec:'9.5–12.0% safe storage moisture',
+    note:'Dry pods/grains on raised mats to <= 12% moisture to eliminate aflatoxin & discolouration risk.',
+    steps:[
+      'Pick fully ripe bright-red pods / mature millet panicles after morning dew evaporates.',
+      'Dry on raised mesh or clean tarpaulins (never bare soil) to block fungal aflatoxin.',
+      'Grade at <= 12% digital moisture within 48 hours into sealed food-grade lot bags.'
+    ]
+  }
 };
+
+const DEMO_FARMERS_LOCAL = [
+  { farmer_code:'OF-AS-205', name:'Bikram Teron', phone:'919625597715', state:'Assam', district:'Karbi Anglong', crop:'Karbi Anglong Ginger', expected_tonnes:1.8 },
+  { farmer_code:'OF-AS-206', name:'Rina Rongpi', phone:'919864011223', state:'Assam', district:'Karbi Anglong', crop:'Karbi Anglong Ginger', expected_tonnes:2.4 },
+  { farmer_code:'OF-TR-104', name:'Sujit Debbarma', phone:'919774122334', state:'Tripura', district:'Sepahijala', crop:'Queen Pineapple', expected_tonnes:4.5 },
+  { farmer_code:'OF-UK-301', name:'Harish Rawat', phone:'919897100201', state:'Uttarakhand', district:'Almora', crop:'Pahadi Ginger', expected_tonnes:2.2 },
+  { farmer_code:'OF-UK-302', name:'Kavita Bisht', phone:'919412088412', state:'Uttarakhand', district:'Nainital', crop:'Uttarakhand GI Tejpatta', expected_tonnes:1.5 },
+  { farmer_code:'OF-CG-401', name:'Dinesh Markam', phone:'919300412290', state:'Chhattisgarh', district:'Kabirdham', crop:'Kodo-Kutki & Chilli', expected_tonnes:2.8 }
+];
+
+const DEMO_GRADES_LOCAL = [
+  { lot_code:'LOT-AS-2026-W52', farmer_code:'OF-AS-205', agent_name:'B. Rongpi', crop:'Karbi Anglong Ginger', weight_kg:1750, moisture_pct:79.2, grade:'A-Export', crate_count:70 },
+  { lot_code:'LOT-UK-2026-W52', farmer_code:'OF-UK-301', agent_name:'S. Negi', crop:'Pahadi Ginger', weight_kg:2140, moisture_pct:78.4, grade:'A-Export', crate_count:86 }
+];
+
+let curLang = 'en';
+let activeCrop = 'Karbi Anglong Ginger';
+let serverState = { farmers: DEMO_FARMERS_LOCAL, commitments: [], gradingLogs: DEMO_GRADES_LOCAL, lotSummary: [], prices: [] };
+let latestWeather = null;
+let isSpeaking = false;
 
 function escapeHtml(str) {
   return String(str ?? '').replace(/[&<>"']/g, (m) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;' }[m]));
 }
 
-function getLocalJson(key) {
-  try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { return []; }
+function getLocalJson(k) {
+  try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) { return []; }
 }
 
-function getCachedPin() {
-  return localStorage.getItem('of_ops_auth') || localStorage.getItem('of_deck_auth') || '';
+function getCropInfo(crop) {
+  const base = FALLBACK_DATA[crop] || FALLBACK_DATA['Karbi Anglong Ginger'];
+  const liveP = (serverState.prices || []).find((p) => p.crop === crop);
+  if (!liveP) return base;
+  return {
+    ...base,
+    mandi: Number(liveP.mandi_rate || base.mandi),
+    target: Number(liveP.direct_target_rate || base.target),
+    exportFresh: Number(liveP.export_rate || base.exportFresh),
+    exportPowder: liveP.export_powder_rate ? Number(liveP.export_powder_rate) : base.exportPowder,
+    note: liveP.advisory_note || base.note
+  };
 }
 
-function requirePin(title, sub, cb) {
-  const existing = getCachedPin();
-  if (existing === '4488') {
-    cb(existing);
-    return;
-  }
-  pendingPinCallback = cb;
-  document.getElementById('pin-modal-title').textContent = title;
-  document.getElementById('pin-modal-sub').textContent = sub;
-  document.getElementById('pin-entry-block').style.display = 'block';
-  document.getElementById('deck-choice-block').style.display = 'none';
-  document.getElementById('pin-err').style.display = 'none';
-  document.getElementById('pin-input').value = '';
-  document.getElementById('pin-modal').classList.add('open');
-  setTimeout(() => document.getElementById('pin-input').focus(), 60);
+function setLang(lang) {
+  curLang = I18N[lang] ? lang : 'en';
+  document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('on', b.getAttribute('data-lang') === curLang));
+  const t = I18N[curLang];
+  document.getElementById('ui-brand-tag').textContent = t.brandTag;
+  document.getElementById('nav-farmer').textContent = t.navFarmer;
+  document.getElementById('nav-agent').textContent = t.navAgent;
+  document.getElementById('nav-ops').textContent = t.navOps;
+  document.getElementById('nav-film').textContent = t.navFilm;
+  document.getElementById('nav-deck').textContent = t.navDeck;
+  document.getElementById('ui-eyebrow').textContent = t.eyebrow;
+  document.getElementById('ui-hero-title').innerHTML = t.heroTitle;
+  document.getElementById('ui-hero-sub').textContent = t.heroSub;
+  document.getElementById('ui-listen-btn').textContent = isSpeaking ? t.stopBtn : t.listenBtn;
+  document.getElementById('ui-crop-lbl').textContent = t.cropLbl;
+  document.getElementById('ui-lookup-lbl').textContent = t.lookupLbl;
+  document.getElementById('ui-lookup-btn').textContent = t.lookupBtn;
+  document.getElementById('ui-price-title').textContent = t.priceTitle;
+  document.getElementById('ui-price-sub').textContent = t.priceSub;
+  document.getElementById('ui-p1-lbl').textContent = t.p1;
+  document.getElementById('ui-p2-lbl').textContent = t.p2;
+  document.getElementById('ui-p3-lbl').textContent = t.p3;
+  document.getElementById('ui-calc-title').textContent = t.calcTitle;
+  document.getElementById('ui-calc-sub').textContent = t.calcSub;
+  document.getElementById('ui-harv-qty').textContent = t.harvQty;
+  document.getElementById('ui-alone-tag').textContent = t.aloneTag;
+  document.getElementById('ui-of-tag').textContent = t.ofTag;
+  document.getElementById('ui-gain-lbl').textContent = t.gainLbl;
+  document.getElementById('ui-weather-title').textContent = t.weatherTitle;
+  document.getElementById('ui-lot-title').textContent = t.lotTitle;
+  document.getElementById('ui-lot-sub').textContent = t.lotSub;
+  document.getElementById('ui-pooled-of').textContent = t.pooledOf;
+  document.getElementById('ui-fn-lbl').textContent = t.fnLbl;
+  document.getElementById('ui-fp-lbl').textContent = t.fpLbl;
+  document.getElementById('ui-ft-lbl').textContent = t.ftLbl;
+  document.getElementById('ui-fc-lbl').textContent = t.fcLbl;
+  document.getElementById('ui-join-btn').textContent = t.joinBtn;
+  document.getElementById('ui-ai-title').textContent = t.aiTitle;
+  document.getElementById('ui-ai-sub').textContent = t.aiSub;
+  document.getElementById('ui-chk-title').textContent = t.chkTitle;
+  document.getElementById('ui-wa-btn').textContent = t.waBtn;
+
+  loadWeatherForCrop();
+  askPreset('rot', true);
 }
 
-function submitPinModal() {
-  const v = document.getElementById('pin-input').value.trim();
-  if (v !== '4488') {
-    document.getElementById('pin-err').style.display = 'block';
-    document.getElementById('pin-input').value = '';
-    return;
-  }
-  localStorage.setItem('of_ops_auth', '4488');
-  localStorage.setItem('of_deck_auth', '4488');
-  const cb = pendingPinCallback;
-  pendingPinCallback = null;
-  if (cb) cb('4488');
-}
-
-function openDeckModal() {
-  requirePin('Pitch Deck Access', 'Enter the 4-digit access code to open your investor presentation.', () => {
-    document.getElementById('pin-modal-title').textContent = 'Select Pitch Deck Edition';
-    document.getElementById('pin-modal-sub').textContent = 'Opens in a clean standalone browser tab.';
-    document.getElementById('pin-entry-block').style.display = 'none';
-    document.getElementById('deck-choice-block').style.display = 'flex';
-    document.getElementById('pin-modal').classList.add('open');
-  });
-}
-
-function openDeckUrl(url) {
-  closePinModal();
-  window.open(url, '_blank');
-}
-
-function closePinModal() {
-  document.getElementById('pin-modal').classList.remove('open');
-  pendingPinCallback = null;
-}
-
-function switchView(view) {
-  document.querySelectorAll('.view').forEach((v) => v.classList.remove('on'));
-  document.getElementById('view-' + view).classList.add('on');
-  document.querySelectorAll('.nav-item, .m-btn').forEach((b) => {
-    b.classList.toggle('on', b.getAttribute('data-view') === view);
-  });
-  document.getElementById('tb-title').textContent = VIEW_TITLES[view] || 'OneFarm';
-}
-
-function getRegion() {
-  return document.getElementById('region-filter').value || 'ALL';
-}
-
-function onRegionChange() {
-  renderAll();
-}
-
-function openOnboardDrawer() {
-  document.getElementById('ob-toast').className = 'toast';
-  document.getElementById('ob-pass-wrap').innerHTML = '';
-  document.getElementById('onboard-drawer').classList.add('open');
-}
-
-function closeOnboardDrawer() {
-  document.getElementById('onboard-drawer').classList.remove('open');
-}
-
-function mergeFarmers(serverList) {
-  const map = new Map();
-  for (const f of serverList || []) {
-    if (f.farmer_code) map.set(f.farmer_code, f);
-  }
-  for (const lf of getLocalJson('of_reg_v2')) {
-    const code = lf.id || lf.farmer_code;
-    if (code && !map.has(code)) {
-      map.set(code, {
-        farmer_code: code,
-        name: lf.name || 'Farmer',
-        state: lf.state || 'Assam',
-        district: lf.dist || lf.district || '',
-        crop: lf.crop || 'Karbi Anglong Ginger',
-        expected_tonnes: Number(lf.vol || lf.expected_tonnes || 0),
-        phone: lf.phone || '',
-        language: lf.lang || 'Assamese + English',
-        status: 'LOCAL'
-      });
-    }
-  }
-  return Array.from(map.values());
-}
-
-function mergeLogs(serverList) {
-  const seen = new Set();
-  const out = [];
-  for (const g of [...getLocalJson('of_grading_logs_v1'), ...(serverList || [])]) {
-    const k = g.id || `${g.farmer_code}-${g.weight_kg}-${g.graded_at}`;
-    if (seen.has(k)) continue;
-    seen.add(k);
-    out.push(g);
-  }
-  return out;
-}
-
-function fallbackPrices() {
-  return [
-    { crop:'Karbi Anglong Ginger', state:'Assam', week_label:'2026-W52', mandi_rate:60, export_rate:85, export_powder_rate:680, direct_target_rate:68, advisory_note:'Stop irrigation 14 days pre-harvest. Cure rhizomes 48 hrs in ventilated shade.' },
-    { crop:'Queen Pineapple', state:'Tripura', week_label:'2026-W52', mandi_rate:8, export_rate:115, export_powder_rate:420, direct_target_rate:18, advisory_note:'Harvest at 25-30% yellow shell eye stage. Use breathable crates.' },
-    { crop:'Khasi Mandarin', state:'Meghalaya', week_label:'2026-W52', mandi_rate:32, export_rate:92, export_powder_rate:null, direct_target_rate:46, advisory_note:'Clip with 2mm stem button; avoid pulling.' },
-    { crop:'Chak-Hao Black Rice', state:'Manipur', week_label:'2026-W52', mandi_rate:95, export_rate:195, export_powder_rate:290, direct_target_rate:138, advisory_note:'Maintain grain moisture <= 13.5% before sealed packing.' },
-    { crop:'Pahadi Ginger', state:'Uttarakhand', week_label:'2026-W52', mandi_rate:56, export_rate:88, export_powder_rate:650, direct_target_rate:66, advisory_note:'Brush off dry hill soil only prior to 48-hr village grading.' }
-  ];
-}
-
-function recomputeLotSummary() {
-  const map = new Map();
-  for (const p of workspace.prices) {
-    map.set(p.crop, {
-      crop: p.crop, state: p.state, targetLotTonnes: 20, committedTonnes: 0, gradedTonnes: 0,
-      farmerSet: new Set(), moistSum: 0, moistCnt: 0, crateCount: 0,
-      mandiRate: p.mandi_rate, exportRate: p.export_rate, directTargetRate: p.direct_target_rate
-    });
-  }
-  for (const c of workspace.commitments || []) {
-    if (!map.has(c.crop)) continue;
-    const e = map.get(c.crop);
-    e.committedTonnes += Number(c.committed_tonnes || 0);
-    if (c.farmer_code) e.farmerSet.add(c.farmer_code);
-  }
-  for (const g of workspace.gradingLogs || []) {
-    if (!map.has(g.crop)) continue;
-    const e = map.get(g.crop);
-    e.gradedTonnes += Number(g.weight_kg || 0) / 1000;
-    e.crateCount += Number(g.crate_count || 0);
-    if (!Number.isNaN(Number(g.moisture_pct))) { e.moistSum += Number(g.moisture_pct); e.moistCnt += 1; }
-    if (g.farmer_code) e.farmerSet.add(g.farmer_code);
-  }
-  workspace.lotSummary = Array.from(map.values()).map((e) => ({
-    crop: e.crop, state: e.state, targetLotTonnes: e.targetLotTonnes,
-    committedTonnes: Number(e.committedTonnes.toFixed(2)),
-    gradedTonnes: Number(e.gradedTonnes.toFixed(2)),
-    progressPct: Math.min(100, Math.round((e.committedTonnes / e.targetLotTonnes) * 100)),
-    farmerCount: e.farmerSet.size,
-    avgMoisturePct: e.moistCnt ? Number((e.moistSum / e.moistCnt).toFixed(1)) : null,
-    crateCount: e.crateCount,
-    mandiRate: e.mandiRate, exportRate: e.exportRate, directTargetRate: e.directTargetRate
-  }));
-}
-
-async function loadWorkspace() {
-  const dbPill = document.getElementById('db-pill');
-  const waPill = document.getElementById('wa-pill');
+async function initApp() {
   try {
     const res = await fetch('/api/lots');
-    const data = await res.json();
-    if (data && data.ok) {
-      workspace.mode = data.mode || 'demo';
-      workspace.dbConnected = Boolean(data.dbConnected);
-      workspace.whatsappConnected = Boolean(data.whatsappConnected);
-      workspace.prices = (data.prices && data.prices.length) ? data.prices : fallbackPrices();
-      workspace.farmers = mergeFarmers(data.farmers);
-      workspace.commitments = data.commitments || [];
-      workspace.gradingLogs = mergeLogs(data.gradingLogs);
-      workspace.lotSummary = data.lotSummary || [];
-    } else {
-      throw new Error('Bad API response');
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.ok) {
+        serverState.prices = data.prices || [];
+        serverState.farmers = [...getLocalJson('of_reg_v2').map((lf) => ({
+          farmer_code: lf.id || lf.farmer_code, name: lf.name, phone: lf.phone, state: lf.state, district: lf.dist, crop: lf.crop, expected_tonnes: Number(lf.vol || 1.5)
+        })), ...(data.farmers || [])];
+        serverState.commitments = [...getLocalJson('of_commitments_v1'), ...(data.commitments || [])];
+        serverState.gradingLogs = [...getLocalJson('of_grading_logs_v1'), ...(data.gradingLogs || [])];
+        serverState.lotSummary = data.lotSummary || [];
+      }
     }
   } catch (e) {
-    workspace.mode = 'offline';
-    workspace.dbConnected = false;
-    workspace.whatsappConnected = false;
-    workspace.prices = fallbackPrices();
-    workspace.farmers = mergeFarmers([]);
-    workspace.commitments = [];
-    workspace.gradingLogs = mergeLogs([]);
-    recomputeLotSummary();
+    serverState.commitments = getLocalJson('of_commitments_v1');
+    serverState.gradingLogs = [...getLocalJson('of_grading_logs_v1'), ...DEMO_GRADES_LOCAL];
   }
 
-  dbPill.className = 'status-pill hide-sm' + (workspace.dbConnected ? ' live' : '');
-  dbPill.innerHTML = `<span class="dot"></span>${workspace.dbConnected ? 'DB: Live' : 'DB: Demo'}`;
-  waPill.className = 'status-pill hide-sm' + (workspace.whatsappConnected ? ' live' : '');
-  waPill.innerHTML = `<span class="dot"></span>${workspace.whatsappConnected ? 'WA: Live' : 'WA: Fallback'}`;
-  document.getElementById('ov-mode-tag').textContent = workspace.dbConnected ? 'Live Supabase' : 'Demo Mode';
-  document.getElementById('ov-mode-tag').className = 'tag ' + (workspace.dbConnected ? '' : 'warn');
-
-  renderAll();
+  renderCropEverything();
+  loadWeatherForCrop();
+  askPreset('rot', true);
 }
 
-function filterByRegion(arr, stateKey) {
-  const r = getRegion();
-  if (r === 'ALL') return arr || [];
-  return (arr || []).filter((x) => String(x[stateKey] || '').toLowerCase() === r.toLowerCase());
-}
-
-function renderAll() {
-  recomputeLotSummary();
-  renderOverview();
-  renderFarmers();
-  renderPrices();
-  renderLots();
-  renderGrading();
-  renderBuyers();
-}
-
-function renderOverview() {
-  const farmers = filterByRegion(workspace.farmers, 'state');
-  const lots = filterByRegion(workspace.lotSummary, 'state');
-  const logs = getRegion() === 'ALL' ? workspace.gradingLogs : workspace.gradingLogs.filter((g) => lots.some((l) => l.crop === g.crop));
-
-  const committed = lots.reduce((s, l) => s + Number(l.committedTonnes || 0), 0);
-  const graded = logs.reduce((s, g) => s + Number(g.weight_kg || 0) / 1000, 0);
-  const validMoist = logs.filter((g) => g.moisture_pct !== undefined && g.moisture_pct !== null && !Number.isNaN(Number(g.moisture_pct)));
-  const avgMoist = validMoist.length ? (validMoist.reduce((s, g) => s + Number(g.moisture_pct), 0) / validMoist.length).toFixed(1) + '%' : '--';
-
-  document.getElementById('ov-farmers').textContent = farmers.length;
-  document.getElementById('ov-committed').textContent = `${committed.toFixed(1)} t`;
-  document.getElementById('ov-graded').textContent = `${graded.toFixed(2)} t`;
-  document.getElementById('ov-moisture').textContent = avgMoist;
-  document.getElementById('nav-farmers-cnt').textContent = workspace.farmers.length;
-  document.getElementById('nav-lots-cnt').textContent = workspace.lotSummary.length;
-  document.getElementById('nav-grade-cnt').textContent = workspace.gradingLogs.length;
-
-  const lotsEl = document.getElementById('ov-lots-list');
-  lotsEl.innerHTML = lots.length === 0 ? '<div style="font-size:13px;color:var(--muted)">No lots in this region yet.</div>' : lots.map((l) => `
-    <div class="lot-row">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:13px">
-        <strong>${escapeHtml(l.crop)}</strong>
-        <span style="color:var(--teal);font-weight:700">${escapeHtml(l.committedTonnes)} / ${escapeHtml(l.targetLotTonnes)} t (${escapeHtml(l.progressPct)}%)</span>
-      </div>
-      <div class="prog-track"><div class="prog-fill" style="width:${Number(l.progressPct || 0)}%"></div></div>
-      <div style="font-size:11.5px;color:var(--muted)">${escapeHtml(l.state)} · Graded ${escapeHtml(l.gradedTonnes)} t · ${escapeHtml(l.farmerCount)} farmer(s) · Target Rs.${escapeHtml(l.directTargetRate)}/kg</div>
-    </div>`).join('');
-
-  const acts = [];
-  for (const g of logs.slice(0, 4)) {
-    acts.push({ main: `Graded ${g.weight_kg} kg ${g.crop} (${g.grade})`, meta: `${g.farmer_code} · Moisture ${g.moisture_pct}% · ${g.agent_name}`, badge: 'QC' });
+function onCropChange() {
+  activeCrop = document.getElementById('crop-sel').value;
+  if (isSpeaking && window.speechSynthesis) {
+    window.speechSynthesis.cancel();
+    isSpeaking = false;
+    document.getElementById('voice-btn').classList.remove('speaking');
+    document.getElementById('ui-listen-btn').textContent = I18N[curLang].listenBtn;
   }
-  for (const c of filterByRegion(workspace.commitments, 'state').slice(0, 3)) {
-    acts.push({ main: `${c.farmer_code} committed ${c.committed_tonnes}t ${c.crop}`, meta: `Lot ${c.lot_code} · Channel ${c.channel}`, badge: c.status });
+  renderCropEverything();
+  loadWeatherForCrop();
+  askPreset('rot', true);
+}
+
+function renderCropEverything() {
+  const info = getCropInfo(activeCrop);
+  document.getElementById('price-cluster-badge').textContent = `${info.state}${info.gi ? ' · GI Tagged' : ''}`;
+  document.getElementById('p-mandi').textContent = `₹${info.mandi} / kg`;
+  document.getElementById('p-target').textContent = `₹${info.target} / kg`;
+  document.getElementById('p-export').textContent = `₹${info.exportFresh} / kg`;
+  document.getElementById('p-adv-note').textContent = info.note;
+  document.getElementById('p-powder-line').textContent = info.exportPowder
+    ? `Dehydrated / Processed Export Value: ₹${info.exportPowder} / kg`
+    : `Graded fresh GI institutional & export lot supply`;
+
+  const maxRef = Math.max(info.exportFresh, info.target, info.mandi, 10);
+  document.getElementById('bar-mandi').style.width = `${Math.max(14, Math.round((info.mandi / maxRef) * 92))}%`;
+  document.getElementById('bar-target').style.width = `${Math.max(24, Math.round((info.target / maxRef) * 92))}%`;
+  document.getElementById('bar-export').style.width = `92%`;
+
+  document.getElementById('rot-cut-badge').textContent = `Loss: ${Math.round(info.rotMid * 100)}% → ${Math.round(info.rotOf * 100)}%`;
+  document.getElementById('lot-code-badge').textContent = `LOT-${info.code}-2026-W52`;
+
+  // Pool stats
+  const summary = (serverState.lotSummary || []).find((l) => l.crop === activeCrop);
+  const localExtra = getLocalJson('of_commitments_v1').filter((c) => c.crop === activeCrop).reduce((s, c) => s + Number(c.committed_tonnes || 0), 0);
+  const baseCommitted = summary ? Number(summary.committedTonnes) : (activeCrop === 'Karbi Anglong Ginger' ? 7.3 : (activeCrop === 'Queen Pineapple' ? 4.5 : 3.2));
+  const totalCommitted = Number((baseCommitted + (serverState.lotSummary.length ? 0 : localExtra)).toFixed(1));
+  const pct = Math.min(100, Math.round((totalCommitted / 20) * 100));
+  const gradedT = summary ? summary.gradedTonnes : (activeCrop === 'Karbi Anglong Ginger' ? 4.07 : 2.14);
+  const fCnt = summary ? Math.max(1, summary.farmerCount) : 3;
+
+  document.getElementById('pool-tons').textContent = `${totalCommitted} t`;
+  document.getElementById('pool-pct').textContent = `${pct}%`;
+  document.getElementById('pool-bar').style.width = `${pct}%`;
+  document.getElementById('pool-meta').textContent = `${fCnt} farmer(s) in ${info.cluster} · ${gradedT} t graded Grade-A`;
+
+  // Checklist
+  document.getElementById('chk-spec-sub').textContent = `IoT QC Target: ${info.moistSpec} (~${info.kgCrate} kg / crate)`;
+  document.getElementById('checklist-items').innerHTML = info.steps.map((st, idx) => `
+    <label class="chk-item">
+      <input type="checkbox" ${idx === 0 ? 'checked' : ''}>
+      <span><strong>Step ${idx + 1}:</strong> ${escapeHtml(st)}</span>
+    </label>
+  `).join('');
+
+  // WhatsApp quick deep link
+  const waMsg = `Namaskar OneFarm! Please share Monday's 3-number price signal & 48-hr village grading slot for ${activeCrop} (${info.state}).`;
+  document.getElementById('wa-direct-link').href = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(waMsg)}`;
+
+  renderCalculator();
+}
+
+function onSliderChange() {
+  const v = Number(document.getElementById('calc-slider').value);
+  document.getElementById('f-tons').value = v;
+  renderCalculator();
+}
+
+function syncCalcFromForm() {
+  const v = Number(document.getElementById('f-tons').value);
+  if (!Number.isNaN(v) && v > 0) {
+    document.getElementById('calc-slider').value = Math.min(10, Math.max(0.5, v));
+    renderCalculator();
   }
-  const actEl = document.getElementById('ov-activity');
-  actEl.innerHTML = acts.length === 0 ? '<div style="font-size:13px;color:var(--muted)">No recent activity in this region.</div>' : acts.slice(0, 6).map((a) => `
-    <div class="act-item">
-      <div><div class="act-main">${escapeHtml(a.main)}</div><div class="act-meta">${escapeHtml(a.meta)}</div></div>
-      <span class="tag indigo">${escapeHtml(a.badge)}</span>
-    </div>`).join('');
 }
 
-function renderFarmers() {
-  const q = (document.getElementById('farmer-search').value || '').toLowerCase().trim();
-  const rows = filterByRegion(workspace.farmers, 'state').filter((f) => !q || JSON.stringify(f).toLowerCase().includes(q));
-  document.getElementById('farmers-tbody').innerHTML = rows.length === 0
-    ? '<tr><td colspan="8" style="color:var(--muted)">No matching farmers found.</td></tr>'
-    : rows.map((f) => `
-      <tr>
-        <td><strong>${escapeHtml(f.farmer_code)}</strong></td>
-        <td>${escapeHtml(f.name)}</td>
-        <td>${escapeHtml(f.district ? f.district + ', ' : '')}${escapeHtml(f.state)}</td>
-        <td>${escapeHtml(f.crop)}</td>
-        <td>${escapeHtml(f.expected_tonnes)} t</td>
-        <td>${escapeHtml(f.phone || 'N/A')}</td>
-        <td><span class="tag ${f.status === 'LOCAL' ? 'warn' : ''}">${escapeHtml(f.status || 'ACTIVE')}</span></td>
-        <td><button class="btn" style="padding:4px 9px;font-size:11.5px" onclick="prefillGrade('${escapeHtml(f.farmer_code)}','${escapeHtml(f.crop)}')">Grade →</button></td>
-      </tr>`).join('');
+function renderCalculator() {
+  const info = getCropInfo(activeCrop);
+  const tons = Number(document.getElementById('f-tons').value) || Number(document.getElementById('calc-slider').value) || 1.5;
+  const kg = Math.round(tons * 1000);
+
+  const salableMidKg = Math.round(kg * (1 - info.rotMid));
+  const salableOfKg = Math.round(kg * (1 - info.rotOf));
+  const savedKg = Math.max(0, salableOfKg - salableMidKg);
+
+  const cashMid = Math.round(salableMidKg * info.mandi);
+  const cashOf = Math.round(salableOfKg * info.target);
+  const extra = Math.max(0, cashOf - cashMid);
+  const crates = Math.max(1, Math.ceil(kg / info.kgCrate));
+
+  document.getElementById('calc-ton-lbl').textContent = `${tons} Tonnes (${kg.toLocaleString('en-IN')} kg)`;
+  document.getElementById('calc-alone-inr').textContent = `₹${cashMid.toLocaleString('en-IN')}`;
+  document.getElementById('calc-alone-meta').textContent = `${salableMidKg.toLocaleString('en-IN')} kg net paid @ ₹${info.mandi}/kg (~${Math.round(info.rotMid * 100)}% rot/deduction)`;
+  document.getElementById('calc-of-inr').textContent = `₹${cashOf.toLocaleString('en-IN')}`;
+  document.getElementById('calc-of-meta').textContent = `${salableOfKg.toLocaleString('en-IN')} kg Grade-A @ ₹${info.target}/kg (only ${Math.round(info.rotOf * 100)}% loss)`;
+  document.getElementById('calc-extra-inr').textContent = `+₹${extra.toLocaleString('en-IN')} Extra`;
+  document.getElementById('calc-saved-kg').innerHTML = `<strong>${savedKg.toLocaleString('en-IN')} kg</strong> crop saved from rotting<br><span>~${crates} ventilated mesh crates</span>`;
 }
 
-function prefillGrade(code, crop) {
-  document.getElementById('g-farmer').value = code;
-  document.getElementById('g-crop').value = crop;
-  switchView('grading');
-}
+async function loadWeatherForCrop() {
+  const info = getCropInfo(activeCrop);
+  const subEl = document.getElementById('weather-cluster-sub');
+  const badgeEl = document.getElementById('weather-src-badge');
+  subEl.textContent = `${info.cluster}, ${info.state} (${info.lat}°N, ${info.lon}°E)`;
 
-function renderPrices() {
-  const prices = filterByRegion(workspace.prices, 'state');
-  const sel = document.getElementById('prev-crop-sel');
-  const prevVal = sel.value;
-  sel.innerHTML = (workspace.prices || []).map((p) => `<option value="${escapeHtml(p.crop)}">${escapeHtml(p.crop)} (${escapeHtml(p.state)})</option>`).join('');
-  if (prevVal && workspace.prices.some((p) => p.crop === prevVal)) sel.value = prevVal;
+  let weather = null;
 
-  document.getElementById('price-cards').innerHTML = prices.map((p) => {
-    const idx = workspace.prices.indexOf(p);
-    return `
-      <div style="border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px">
-          <strong style="font-size:14.5px">${escapeHtml(p.crop)}</strong>
-          <span class="tag">${escapeHtml(p.state)}</span>
-        </div>
-        <div class="f-row">
-          <div class="field"><label>Mandi (Rs/kg)</label><input id="pm-${idx}" type="number" step="0.5" value="${escapeHtml(p.mandi_rate)}"></div>
-          <div class="field"><label>Export Fresh (Rs/kg)</label><input id="pe-${idx}" type="number" step="0.5" value="${escapeHtml(p.export_rate)}"></div>
-        </div>
-        <div class="f-row">
-          <div class="field"><label>Export Powder (Rs/kg)</label><input id="pp-${idx}" type="number" step="0.5" value="${p.export_powder_rate ?? ''}" placeholder="Optional"></div>
-          <div class="field"><label>Direct Target (Rs/kg)</label><input id="pt-${idx}" type="number" step="0.5" value="${escapeHtml(p.direct_target_rate)}"></div>
-        </div>
-        <div class="field"><label>Advisory Note</label><input id="pa-${idx}" value="${escapeHtml(p.advisory_note || '')}"></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn btn-pri" onclick="savePrice(${idx})">Save Price Index</button>
-          <button class="btn" onclick="promptBroadcast('${escapeHtml(p.crop)}')">Broadcast Crop Signal</button>
-        </div>
-        <div id="ptst-${idx}" class="toast"></div>
-      </div>`;
-  }).join('');
-  renderWaPreview();
-}
-
-function renderWaPreview() {
-  const crop = document.getElementById('prev-crop-sel').value;
-  const p = workspace.prices.find((x) => x.crop === crop) || workspace.prices[0];
-  if (!p) return;
-  const powder = p.export_powder_rate ? ` | Rs.${p.export_powder_rate}/kg powder` : '';
-  document.getElementById('wa-preview-box').textContent = [
-    `[OneFarm Monday Signal - ${p.crop}]`,
-    `Hello Farmer (OF-${STATE_CODES[p.state] || 'NE'}-205),`,
-    `1. Local Mandi Rate: Rs.${p.mandi_rate}/kg`,
-    `2. Export Reference: Rs.${p.export_rate}/kg fresh${powder}`,
-    `3. Direct NERAMAC / Buyer Target: Rs.${p.direct_target_rate}/kg`,
-    ``,
-    `Tip: ${p.advisory_note || 'Keep produce shaded and ventilated.'}`,
-    ``,
-    `Reply YES to join this week's 20-50t graded lot (48-hr village pickup).`
-  ].join('\n');
-}
-
-function savePrice(idx) {
-  requirePin('Save Weekly Price Index', 'Enter the 4-digit ops PIN to update active crop rates.', async (pin) => {
-    closePinModal();
-    const p = workspace.prices[idx];
-    const toast = document.getElementById(`ptst-${idx}`);
-    const payload = {
-      crop: p.crop, state: p.state, week_label: p.week_label || '2026-W52',
-      mandi_rate: Number(document.getElementById(`pm-${idx}`).value),
-      export_rate: Number(document.getElementById(`pe-${idx}`).value),
-      export_powder_rate: document.getElementById(`pp-${idx}`).value === '' ? null : Number(document.getElementById(`pp-${idx}`).value),
-      direct_target_rate: Number(document.getElementById(`pt-${idx}`).value),
-      advisory_note: document.getElementById(`pa-${idx}`).value.trim()
-    };
-    try {
-      const res = await fetch('/api/prices', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-admin-pin': pin },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      if (!res.ok || !data.ok) throw new Error(data.error || 'Failed to save price');
-      workspace.prices[idx] = { ...p, ...payload };
-      recomputeLotSummary();
-      renderWaPreview();
-      toast.className = 'toast ok';
-      toast.textContent = data.mode === 'live' ? `Saved ${p.crop} to Supabase.` : `Updated in Demo Mode (connect Supabase for persistence).`;
-    } catch (err) {
-      toast.className = 'toast err';
-      toast.textContent = err.message;
-    }
-  });
-}
-
-function promptBroadcast(crop) {
-  const targetCrop = crop === 'ALL' ? (workspace.prices[0]?.crop || 'Karbi Anglong Ginger') : crop;
-  requirePin('Broadcast Monday Signal', `Send 1-on-1 WhatsApp signal for ${targetCrop}.`, async (pin) => {
-    closePinModal();
-    const toast = document.getElementById('broadcast-toast');
-    toast.className = 'toast';
-    toast.style.display = 'block';
-    toast.textContent = `Sending Monday signal for ${targetCrop}...`;
-    const list = workspace.farmers.filter((f) => f.crop === targetCrop);
-    try {
-      const res = await fetch('/api/whatsapp', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-admin-pin': pin },
-        body: JSON.stringify({ action: 'broadcast_monday', crop: targetCrop, state: 'ALL', farmers: list })
-      });
-      const data = await res.json();
-      if (!res.ok || !data.ok) throw new Error(data.error || 'Broadcast failed');
-      toast.className = 'toast ok';
-      toast.textContent = data.mode === 'meta_cloud_api_live'
-        ? `Sent ${data.sent}/${data.total} live 1-on-1 WhatsApp alerts for ${targetCrop}.`
-        : `Generated ${data.total} preview message(s) for ${targetCrop} (Meta Cloud API fallback).`;
-    } catch (err) {
-      toast.className = 'toast err';
-      toast.textContent = err.message;
-    }
-  });
-}
-
-async function sendSinglePreviewSignal() {
-  const crop = document.getElementById('prev-crop-sel').value;
-  const p = workspace.prices.find((x) => x.crop === crop) || workspace.prices[0];
-  const toast = document.getElementById('single-sig-toast');
-  toast.className = 'toast';
-  toast.style.display = 'block';
-  toast.textContent = 'Calling /api/whatsapp...';
+  // 1. Try serverless /api/advisory first
   try {
-    const res = await fetch('/api/whatsapp', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'monday_signal', crop: p.crop, state: p.state, farmerId: 'OF-DEMO', name: 'Pilot Demo', farmerPhone: ADMIN_WA, floorPrice: p.direct_target_rate })
-    });
-    const data = await res.json();
-    toast.className = 'toast ok';
-    if (data.ok) {
-      toast.textContent = `Live WhatsApp message sent (ID: ${data.messageId || 'ok'}).`;
-    } else if (data.fallbackUrl) {
-      toast.innerHTML = `Fallback ready: <a href="${escapeHtml(data.fallbackUrl)}" target="_blank" style="text-decoration:underline;font-weight:700">Open in WhatsApp →</a>`;
-    } else {
-      toast.textContent = data.error || data.message || 'Fallback mode active.';
-    }
-  } catch (err) {
-    toast.className = 'toast err';
-    toast.textContent = err.message;
-  }
-}
-
-function renderLots() {
-  const lots = filterByRegion(workspace.lotSummary, 'state');
-  document.getElementById('lots-grid').innerHTML = lots.length === 0
-    ? '<div style="font-size:13px;color:var(--muted)">No lots in this region.</div>'
-    : lots.map((l) => `
-      <div style="border:1px solid var(--line);border-radius:14px;padding:18px;background:#FFFFFF">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px">
-          <strong style="font-size:15.5px">${escapeHtml(l.crop)}</strong>
-          <span class="tag">${escapeHtml(l.state)}</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:13px">
-          <span><strong>${escapeHtml(l.committedTonnes)} t</strong> committed / ${escapeHtml(l.targetLotTonnes)} t</span>
-          <strong style="color:var(--teal)">${escapeHtml(l.progressPct)}%</strong>
-        </div>
-        <div class="prog-track"><div class="prog-fill" style="width:${Number(l.progressPct || 0)}%"></div></div>
-        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--ink2);margin-top:8px">
-          <span>Graded: <strong>${escapeHtml(l.gradedTonnes)} t</strong></span>
-          <span>Farmers: <strong>${escapeHtml(l.farmerCount)}</strong></span>
-          <span>Moisture: <strong>${l.avgMoisturePct !== null ? l.avgMoisturePct + '%' : 'N/A'}</strong></span>
-          <span>Crates: <strong>${escapeHtml(l.crateCount)}</strong></span>
-        </div>
-        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft);font-size:12px;color:var(--muted)">
-          Mandi Rs.${escapeHtml(l.mandiRate)} · Export Rs.${escapeHtml(l.exportRate)} · Target <strong style="color:var(--teal)">Rs.${escapeHtml(l.directTargetRate)}/kg</strong>
-        </div>
-      </div>`).join('');
-}
-
-function renderGrading() {
-  const dl = document.getElementById('g-farmer-list');
-  dl.innerHTML = workspace.farmers.map((f) => `<option value="${escapeHtml(f.farmer_code)}">${escapeHtml(f.name)} (${escapeHtml(f.crop)})</option>`).join('');
-  document.getElementById('g-count-tag').textContent = `${workspace.gradingLogs.length} log${workspace.gradingLogs.length === 1 ? '' : 's'}`;
-  document.getElementById('grading-tbody').innerHTML = workspace.gradingLogs.length === 0
-    ? '<tr><td colspan="5" style="color:var(--muted)">No grading logs yet.</td></tr>'
-    : workspace.gradingLogs.slice(0, 25).map((g) => {
-      const cls = /^B/i.test(String(g.grade || '')) ? 'indigo' : (/^C/i.test(String(g.grade || '')) ? 'red' : '');
-      return `
-        <tr>
-          <td><strong>${escapeHtml(g.farmer_code)}</strong></td>
-          <td>${escapeHtml(g.crop)}</td>
-          <td>${escapeHtml(g.weight_kg)} kg</td>
-          <td>${escapeHtml(g.moisture_pct)}%</td>
-          <td><span class="tag ${cls}">${escapeHtml(g.grade)}</span></td>
-        </tr>`;
-    }).join('');
-}
-
-function previewGradePhoto(evt) {
-  const file = evt.target.files && evt.target.files[0];
-  const img = document.getElementById('g-photo-prev');
-  if (!file) { img.style.display = 'none'; return; }
-  const r = new FileReader();
-  r.onload = (e) => { img.src = e.target.result; img.style.display = 'block'; };
-  r.readAsDataURL(file);
-}
-
-async function submitGrade(evt) {
-  evt.preventDefault();
-  const btn = document.getElementById('g-submit');
-  const toast = document.getElementById('g-toast');
-  btn.disabled = true;
-  btn.textContent = 'Saving...';
-  const payload = {
-    agent_name: document.getElementById('g-agent').value.trim(),
-    lot_code: document.getElementById('g-lot').value.trim(),
-    farmer_code: document.getElementById('g-farmer').value.trim().toUpperCase(),
-    crop: document.getElementById('g-crop').value,
-    weight_kg: Number(document.getElementById('g-weight').value),
-    moisture_pct: Number(document.getElementById('g-moisture').value),
-    grade: document.getElementById('g-grade').value,
-    crate_count: Number(document.getElementById('g-crates').value || 0),
-    notes: document.getElementById('g-notes').value.trim()
-  };
-
-  let savedLog = { id: `local-${Date.now()}`, ...payload, graded_at: new Date().toISOString() };
-  let msg = 'Saved locally (offline mirror).';
-  try {
-    const res = await fetch('/api/grading', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json();
-    if (res.ok && data.ok) {
-      savedLog = data.log || savedLog;
-      msg = data.mode === 'live'
-        ? (data.commitmentUpdated ? 'Saved to Supabase & marked commitment GRADED.' : 'Saved to Supabase.')
-        : 'Saved in Demo Mode (local mirror active).';
+    const res = await fetch(`/api/advisory?crop=${encodeURIComponent(activeCrop)}&lang=${curLang}`);
+    if (res.ok) {
+      const json = await res.json();
+      if (json && json.ok && json.weather) weather = json.weather;
     }
   } catch (e) {}
 
-  const localLogs = getLocalJson('of_grading_logs_v1');
-  localLogs.unshift(savedLog);
-  localStorage.setItem('of_grading_logs_v1', JSON.stringify(localLogs.slice(0, 50)));
-  workspace.gradingLogs.unshift(savedLog);
+  // 2. Direct browser fallback to Open-Meteo (zero key, works on static python http.server too!)
+  if (!weather) {
+    try {
+      const omUrl = `https://api.open-meteo.com/v1/forecast?latitude=${info.lat}&longitude=${info.lon}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,relative_humidity_2m_mean&timezone=Asia%2FKolkata&forecast_days=5`;
+      const omRes = await fetch(omUrl);
+      if (omRes.ok) {
+        const om = await omRes.json();
+        const d = om.daily || {};
+        const days = (d.time || []).map((dt, i) => ({
+          date: dt,
+          maxTempC: Math.round(Number(d.temperature_2m_max?.[i] ?? 24)),
+          minTempC: Math.round(Number(d.temperature_2m_min?.[i] ?? 13)),
+          rainMm: Number(Number(d.precipitation_sum?.[i] ?? 0).toFixed(1)),
+          humidityPct: Math.round(Number(d.relative_humidity_2m_mean?.[i] ?? 68))
+        }));
+        const rain72 = Number(days.slice(0, 3).reduce((s, x) => s + x.rainMm, 0).toFixed(1));
+        const hum = Math.round(days.slice(0, 3).reduce((s, x) => s + x.humidityPct, 0) / Math.max(1, Math.min(3, days.length)));
+        let status = 'GOOD_TO_HARVEST';
+        let headline = `Good Window to Harvest & Shade-Cure (${rain72} mm rain / 72h)`;
+        let actionTip = `Dry conditions (${hum}% humidity) in ${info.cluster}. Lift mature crop in morning hours and start 48-hr ventilated crate curing.`;
+        if (rain72 >= 15) {
+          status = 'HOLD_RAIN_RISK';
+          headline = `Hold Harvest — ${rain72} mm Rain Forecast in 72 Hrs`;
+          actionTip = `Wet soil spikes fungal rot risk. Delay harvesting until rain clears and keep lifted produce under dry ventilated bamboo shade.`;
+        } else if (rain72 >= 4 || hum >= 84) {
+          status = 'CAUTION_SHADE_COVER';
+          headline = `Harvest Early Morning · Use Covered Shade (${rain72} mm rain)`;
+          actionTip = `Light rain or ${hum}% humidity ahead. Avoid plastic sacks completely and cure under covered ventilated racks.`;
+        }
+        weather = { source: 'open_meteo_live', status, headline, actionTip, days, rain72hMm: rain72, avgHumidityPct: hum };
+      }
+    } catch (e) {}
+  }
 
-  toast.className = 'toast ok';
-  toast.textContent = msg;
-  document.getElementById('g-weight').value = '';
-  document.getElementById('g-moisture').value = '';
-  document.getElementById('g-crates').value = '0';
-  document.getElementById('g-notes').value = '';
-  document.getElementById('g-photo-file').value = '';
-  document.getElementById('g-photo-prev').style.display = 'none';
-  btn.disabled = false;
-  btn.textContent = 'Save Grading Log →';
-  renderAll();
+  // 3. Offline fallback
+  if (!weather) {
+    weather = {
+      source: 'offline_seasonal',
+      status: 'GOOD_TO_HARVEST',
+      headline: `Clear Dry Hill Window in ${info.cluster}`,
+      actionTip: `Ideal dry morning harvest window. Cure 48 hours in ventilated shade before lot dispatch.`,
+      days: [0,1,2,3,4].map((i) => ({
+        date: new Date(Date.now() + i * 86400000).toISOString().slice(0, 10),
+        maxTempC: 23 - (i % 2), minTempC: 12, rainMm: i === 3 ? 0.8 : 0, humidityPct: 67
+      }))
+    };
+  }
+
+  latestWeather = weather;
+  badgeEl.textContent = weather.source === 'open_meteo_live' ? 'Open-Meteo Live' : 'Seasonal Model';
+  const box = document.getElementById('weather-verdict-box');
+  box.className = 'weather-verdict' + (weather.status === 'HOLD_RAIN_RISK' ? ' risk' : (weather.status === 'CAUTION_SHADE_COVER' ? ' warn' : ''));
+  document.getElementById('weather-headline').textContent = (weather.status === 'HOLD_RAIN_RISK' ? '🔴 ' : (weather.status === 'CAUTION_SHADE_COVER' ? '🟡 ' : '🟢 ')) + weather.headline;
+  document.getElementById('weather-tip').textContent = weather.actionTip;
+
+  document.getElementById('weather-days').innerHTML = (weather.days || []).slice(0, 5).map((d, idx) => {
+    const dtObj = new Date(d.date + 'T00:00:00');
+    const lbl = idx === 0 ? 'Today' : dtObj.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric' });
+    return `
+      <div class="day-card">
+        <div class="day-lbl">${escapeHtml(lbl)}</div>
+        <div class="day-temp">${d.maxTempC}° / ${d.minTempC}°</div>
+        <div class="day-rain">${d.rainMm} mm · ${d.humidityPct}%</div>
+      </div>`;
+  }).join('');
 }
 
-function renderBuyers() {
-  const lots = filterByRegion(workspace.lotSummary, 'state');
-  document.getElementById('buyer-lots-list').innerHTML = lots.length === 0
-    ? '<div style="font-size:13px;color:var(--muted)">No lots available in this region.</div>'
-    : lots.map((l) => `
-      <div class="lot-row" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
-        <div>
-          <strong style="font-size:14px">${escapeHtml(l.crop)}</strong>
-          <div style="font-size:12px;color:var(--ink2);margin-top:2px">${escapeHtml(l.state)} · <strong>${escapeHtml(l.committedTonnes)}t</strong> pooled · <strong>${escapeHtml(l.gradedTonnes)}t</strong> graded · Target Rs.${escapeHtml(l.directTargetRate)}/kg</div>
-        </div>
-        <button class="btn" onclick="prefillBuyer('${escapeHtml(l.crop)}','${escapeHtml(l.state)}')">Inquire →</button>
-      </div>`).join('');
+function setJourneyStage(stage) {
+  for (let i = 1; i <= 5; i++) {
+    const el = document.getElementById(`js-${i}`);
+    el.className = 'j-step' + (i < stage ? ' done' : (i === stage ? ' curr' : ''));
+  }
 }
 
-function prefillBuyer(crop, state) {
-  document.getElementById('b-crop').value = crop;
-  document.getElementById('b-state').value = state;
-  document.getElementById('b-name').focus();
-}
-
-async function submitBuyerInquiry(evt) {
+async function submitFarmerCommit(evt) {
   evt.preventDefault();
-  const btn = document.getElementById('b-submit');
-  const toast = document.getElementById('b-toast');
+  const btn = document.getElementById('commit-btn');
+  const slot = document.getElementById('farmer-pass-slot');
+  const info = getCropInfo(activeCrop);
+  const name = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const tonnes = Number(document.getElementById('f-tons').value || 1.5);
+  const channel = document.getElementById('f-channel').value;
+
   btn.disabled = true;
-  btn.textContent = 'Sending...';
-  const payload = {
-    action: 'buyer_inquiry',
-    farmerId: 'BUYER-' + Date.now().toString().slice(-4),
-    name: document.getElementById('b-name').value.trim(),
-    state: document.getElementById('b-state').value,
-    crop: document.getElementById('b-crop').value,
-    volume: document.getElementById('b-vol').value.trim(),
-    windowStr: document.getElementById('b-win').value.trim(),
-    farmerPhone: document.getElementById('b-phone').value.trim()
+  btn.textContent = 'Pooling into 20t Lot...';
+
+  const digits = phone.replace(/[^\d]/g, '');
+  const fallbackCode = `OF-${info.code}-${digits.slice(-3) || '209'}`;
+  let comm = {
+    lot_code: `LOT-${info.code}-2026-W52`,
+    farmer_code: fallbackCode,
+    name,
+    farmer_phone: digits,
+    crop: activeCrop,
+    state: info.state,
+    district: info.cluster,
+    committed_tonnes: tonnes,
+    target_rate: info.target,
+    channel,
+    crates_needed: Math.max(1, Math.ceil((tonnes * 1000) / info.kgCrate)),
+    est_direct_payout_inr: Math.round(tonnes * 1000 * (1 - info.rotOf) * info.target)
   };
+  let waUrl = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(`[OneFarm Lot Join - ${comm.lot_code}]\nFarmer: ${name} (${comm.farmer_code})\nCrop: ${activeCrop} (${tonnes}t)\nChannel: ${channel} @ Rs.${info.target}/kg`)}`;
+
   try {
-    const res = await fetch('/api/whatsapp', {
+    const res = await fetch('/api/commit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify({ name, phone, crop: activeCrop, state: info.state, district: info.cluster, committed_tonnes: tonnes, channel })
     });
-    const data = await res.json();
-    toast.className = 'toast ok';
-    if (data.ok) {
-      toast.textContent = 'Buyer inquiry sent live via WhatsApp Cloud API.';
-    } else if (data.fallbackUrl) {
-      toast.innerHTML = `Inquiry prepared: <a href="${escapeHtml(data.fallbackUrl)}" target="_blank" style="text-decoration:underline;font-weight:700">Open WhatsApp Dispatch (+91 8368289737) →</a>`;
-    } else {
-      toast.textContent = 'Saved inquiry request.';
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.ok && data.commitment) {
+        comm = data.commitment;
+        if (data.whatsappUrl) waUrl = data.whatsappUrl;
+      }
     }
-  } catch (err) {
-    toast.className = 'toast err';
-    toast.textContent = err.message;
-  }
-  btn.disabled = false;
-  btn.textContent = 'Send Direct Lot Inquiry →';
-}
+  } catch (e) {}
 
-async function submitOnboard(evt) {
-  evt.preventDefault();
-  const btn = document.getElementById('ob-submit');
-  const toast = document.getElementById('ob-toast');
-  const passWrap = document.getElementById('ob-pass-wrap');
-  btn.disabled = true;
-  btn.textContent = 'Issuing Pass...';
+  // Save to localStorage so Ops & Field Agent apps see this farmer immediately too!
+  const localC = getLocalJson('of_commitments_v1');
+  localC.unshift(comm);
+  localStorage.setItem('of_commitments_v1', JSON.stringify(localC.slice(0, 50)));
 
-  const name = document.getElementById('ob-name').value.trim();
-  const state = document.getElementById('ob-state').value;
-  const dist = document.getElementById('ob-dist').value.trim();
-  const crop = document.getElementById('ob-crop').value;
-  const vol = Number(document.getElementById('ob-vol').value || 1.2);
-  const phone = document.getElementById('ob-phone').value.trim();
-  const lang = document.getElementById('ob-lang').value;
-  const code = STATE_CODES[state] || 'NE';
-  const farmerId = `OF-${code}-${205 + workspace.farmers.length}`;
-  const priceObj = workspace.prices.find((p) => p.crop === crop) || { direct_target_rate: 68 };
+  const localF = getLocalJson('of_reg_v2');
+  localF.unshift({ id: comm.farmer_code, name, state: info.state, dist: info.cluster, crop: activeCrop, vol: tonnes, rate: info.target, phone: digits });
+  localStorage.setItem('of_reg_v2', JSON.stringify(localF.slice(0, 50)));
 
-  const localList = getLocalJson('of_reg_v2');
-  localList.push({ id: farmerId, name, state, dist, crop, vol, rate: priceObj.direct_target_rate, phone, lang, ts: new Date().toLocaleString('en-IN') });
-  localStorage.setItem('of_reg_v2', JSON.stringify(localList));
-
-  workspace.farmers.unshift({ farmer_code: farmerId, name, state, district: dist, crop, expected_tonnes: vol, phone, language: lang, status: 'ACTIVE' });
-  renderAll();
-
-  let waNote = '';
-  try {
-    const res = await fetch('/api/whatsapp', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'onboard', farmerId, name, state, dist, crop, volume: vol, floorPrice: priceObj.direct_target_rate, farmerPhone: phone, lang, windowStr: 'Nov-Dec 2026' })
-    });
-    const data = await res.json();
-    if (data.ok) {
-      waNote = `WhatsApp sent live via Cloud API${data.dbSaved ? ' & saved to Supabase.' : '.'}`;
-    } else if (data.fallbackUrl) {
-      waNote = `${data.dbSaved ? 'Saved to Supabase. ' : ''}<a href="${escapeHtml(data.fallbackUrl)}" target="_blank" style="text-decoration:underline;font-weight:700">Send Pass via WhatsApp →</a>`;
-    } else {
-      waNote = data.dbSaved ? 'Saved to Supabase.' : 'Saved to browser registry.';
+  if (serverState.lotSummary.length) {
+    const s = serverState.lotSummary.find((l) => l.crop === activeCrop);
+    if (s) {
+      s.committedTonnes = Number((s.committedTonnes + tonnes).toFixed(2));
+      s.progressPct = Math.min(100, Math.round((s.committedTonnes / 20) * 100));
+      s.farmerCount += 1;
     }
-  } catch (e) {
-    waNote = 'Saved locally (API unavailable).';
   }
 
-  toast.className = 'toast ok';
-  toast.innerHTML = waNote;
-  passWrap.innerHTML = `
+  renderCropEverything();
+  setJourneyStage(3);
+
+  slot.innerHTML = `
     <div class="pass-card">
-      <div class="pass-id">OneFarm Digital Farmer Pass · ${escapeHtml(farmerId)}</div>
-      <div class="pass-name">${escapeHtml(name)}</div>
+      <div style="font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:0.82">OneFarm Digital Lot Pass · ${escapeHtml(comm.lot_code)}</div>
+      <div style="font-size:19px;font-weight:700;margin:4px 0">${escapeHtml(comm.name)} · ${escapeHtml(comm.farmer_code)}</div>
       <div class="pass-grid">
-        <div><strong>Cluster</strong><br>${escapeHtml(dist)}, ${escapeHtml(state)}</div>
-        <div><strong>Crop</strong><br>${escapeHtml(crop)}</div>
-        <div><strong>Expected</strong><br>${escapeHtml(vol)} Tonnes</div>
-        <div><strong>Direct Target</strong><br>Rs.${escapeHtml(priceObj.direct_target_rate)} / kg</div>
+        <div><strong>Pooled Harvest</strong><br>${escapeHtml(comm.committed_tonnes)}t ${escapeHtml(comm.crop)}</div>
+        <div><strong>Direct ${escapeHtml(comm.channel)} Rate</strong><br>₹${escapeHtml(comm.target_rate)} / kg</div>
+        <div><strong>48-Hr Grading Prep</strong><br>~${escapeHtml(comm.crates_needed)} breathable crates</div>
+        <div><strong>Est. Direct Payout</strong><br>₹${Number(comm.est_direct_payout_inr).toLocaleString('en-IN')}</div>
       </div>
-    </div>`;
+      <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener" class="btn" style="width:100%;margin-top:14px;background:#FFFFFF;color:var(--ink);border:none;font-weight:700">
+        📲 Confirm 48-Hr Village Pickup on WhatsApp →
+      </a>
+    </div>
+  `;
 
   btn.disabled = false;
-  btn.textContent = 'Issue Pass & Send WhatsApp →';
+  btn.innerHTML = `<span>${escapeHtml(I18N[curLang].joinBtn)}</span>`;
 }
 
-function downloadCsv(filename, rows) {
-  const csv = rows.map((r) => r.map((cell) => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(url);
+function quickLoadFarmer(code) {
+  document.getElementById('lookup-in').value = code;
+  lookupFarmer();
 }
 
-function exportFarmersCsv() {
-  const rows = [
-    ['Farmer ID', 'Name', 'District', 'State', 'Crop', 'Expected Tonnes', 'Phone', 'Status'],
-    ...workspace.farmers.map((f) => [f.farmer_code, f.name, f.district || '', f.state, f.crop, f.expected_tonnes, f.phone || '', f.status || 'ACTIVE'])
+function lookupFarmer() {
+  const q = document.getElementById('lookup-in').value.trim().toUpperCase();
+  if (!q) return;
+  const digits = q.replace(/[^\d]/g, '');
+
+  const allFarmers = [
+    ...getLocalJson('of_reg_v2').map((lf) => ({ farmer_code: (lf.id || '').toUpperCase(), name: lf.name, phone: lf.phone || '', state: lf.state, district: lf.dist, crop: lf.crop, expected_tonnes: Number(lf.vol || 1.5) })),
+    ...serverState.farmers,
+    ...DEMO_FARMERS_LOCAL
   ];
-  downloadCsv('onefarm-farmers-registry.csv', rows);
+
+  const found = allFarmers.find((f) =>
+    String(f.farmer_code || '').toUpperCase() === q ||
+    (digits.length >= 6 && String(f.phone || '').includes(digits))
+  );
+
+  const slot = document.getElementById('farmer-pass-slot');
+  if (!found) {
+    slot.innerHTML = `<div style="margin-top:14px;padding:13px;border-radius:12px;background:var(--amber-soft);border:1px solid var(--amber-border);font-size:13px;color:var(--amber)">No pass found for <strong>${escapeHtml(q)}</strong> yet. Fill your name &amp; tonnes above to get your instant Digital Farmer Pass!</div>`;
+    return;
+  }
+
+  if (found.crop && FALLBACK_DATA[found.crop]) {
+    activeCrop = found.crop;
+    document.getElementById('crop-sel').value = found.crop;
+  }
+  document.getElementById('f-name').value = found.name || '';
+  document.getElementById('f-phone').value = found.phone || '';
+  document.getElementById('f-tons').value = found.expected_tonnes || 1.5;
+  syncCalcFromForm();
+  renderCropEverything();
+  loadWeatherForCrop();
+
+  // Check if farmer has a verified 48-Hr Grading Log!
+  const allGrades = [...getLocalJson('of_grading_logs_v1'), ...serverState.gradingLogs, ...DEMO_GRADES_LOCAL];
+  const gradeLog = allGrades.find((g) => String(g.farmer_code || '').toUpperCase() === String(found.farmer_code).toUpperCase());
+  const info = getCropInfo(activeCrop);
+
+  if (gradeLog) {
+    setJourneyStage(5);
+    const estPay = Math.round(Number(gradeLog.weight_kg) * info.target);
+    slot.innerHTML = `
+      <div class="pass-card">
+        <div style="font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:0.85">✓ Verified 48-Hr Village QC Receipt · ${escapeHtml(gradeLog.lot_code)}</div>
+        <div style="font-size:19px;font-weight:700;margin:4px 0">${escapeHtml(found.name)} (${escapeHtml(found.farmer_code)})</div>
+        <div class="pass-grid">
+          <div><strong>Verified Net Weight</strong><br>${Number(gradeLog.weight_kg).toLocaleString('en-IN')} kg (${escapeHtml(gradeLog.crate_count)} crates)</div>
+          <div><strong>Digital Moisture &amp; Grade</strong><br>${escapeHtml(gradeLog.moisture_pct)}% · ${escapeHtml(gradeLog.grade)}</div>
+          <div><strong>Inspected By</strong><br>Agent ${escapeHtml(gradeLog.agent_name)}</div>
+          <div><strong>Direct Buyer Settlement</strong><br>₹${estPay.toLocaleString('en-IN')} (@ ₹${info.target}/kg)</div>
+        </div>
+      </div>`;
+  } else {
+    setJourneyStage(3);
+    const estPay = Math.round((found.expected_tonnes || 1.5) * 1000 * (1 - info.rotOf) * info.target);
+    slot.innerHTML = `
+      <div class="pass-card">
+        <div style="font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:0.85">Active Pooled Lot Pass · LOT-${info.code}-2026-W52</div>
+        <div style="font-size:19px;font-weight:700;margin:4px 0">${escapeHtml(found.name)} (${escapeHtml(found.farmer_code)})</div>
+        <div class="pass-grid">
+          <div><strong>Cluster</strong><br>${escapeHtml(found.district || info.cluster)}, ${escapeHtml(found.state)}</div>
+          <div><strong>Committed Harvest</strong><br>${escapeHtml(found.expected_tonnes)}t ${escapeHtml(activeCrop)}</div>
+          <div><strong>Status</strong><br>48-Hr Grading Scheduled</div>
+          <div><strong>Est. Direct Payout</strong><br>₹${estPay.toLocaleString('en-IN')}</div>
+        </div>
+      </div>`;
+  }
 }
 
-function exportLotCsv() {
-  const rows = [
-    ['Crop', 'State', 'Target Tonnes', 'Committed Tonnes', 'Graded Tonnes', 'Farmers', 'Avg Moisture %', 'Crates', 'Mandi Rs/kg', 'Export Rs/kg', 'Direct Target Rs/kg'],
-    ...workspace.lotSummary.map((l) => [l.crop, l.state, l.targetLotTonnes, l.committedTonnes, l.gradedTonnes, l.farmerCount, l.avgMoisturePct ?? '', l.crateCount, l.mandiRate, l.exportRate, l.directTargetRate])
-  ];
-  downloadCsv('onefarm-lot-certificate.csv', rows);
+async function askPreset(topic, silent = false) {
+  const prompts = {
+    weather: `Is it safe to harvest ${activeCrop} this week based on rain and humidity?`,
+    rot: `How do I prevent post-harvest rot and cut loss for ${activeCrop}?`,
+    moisture: `What digital moisture % and crate packing passes Grade-A export QC for ${activeCrop}?`,
+    buyer: `How do I sell ${activeCrop} directly to NERAMAC or export buyers without a middleman?`
+  };
+  const q = prompts[topic] || prompts.rot;
+  if (!silent) document.getElementById('ai-in').value = q;
+  await runAdvisoryQuery(q);
 }
 
-loadWorkspace();
+async function submitAiQuestion(evt) {
+  evt.preventDefault();
+  const q = document.getElementById('ai-in').value.trim();
+  if (!q) return;
+  await runAdvisoryQuery(q);
+}
+
+async function runAdvisoryQuery(question) {
+  const box = document.getElementById('ai-ans-box');
+  const badge = document.getElementById('ai-engine-badge');
+  box.textContent = 'Analyzing crop specs & live village weather...';
+
+  try {
+    const res = await fetch('/api/advisory', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ crop: activeCrop, question, lang: curLang })
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.ok && data.answer) {
+        badge.textContent = data.source === 'gemini_live' ? 'Gemini AI Live' : 'Agri 4.0 Advisory';
+        box.textContent = data.answer;
+        return;
+      }
+    }
+  } catch (e) {}
+
+  // Offline / static localhost fallback
+  const info = getCropInfo(activeCrop);
+  const ql = question.toLowerCase();
+  if (/buyer|neramac|price|sell|mandi/.test(ql)) {
+    box.textContent = [
+      `• Farm-Gate vs Direct: Middlemen offer ~₹${info.mandi}/kg for ${activeCrop}, while export lots reach ₹${info.exportFresh}/kg.`,
+      `• Direct Pool Rate: Joining OneFarm's 20–50t graded lot connects you directly to NERAMAC & verified buyers at ~₹${info.target}/kg (zero middleman).`,
+      `• Next Step: Use the "Join 20t Lot" card above or message YES on WhatsApp (+91 8368289737).`
+    ].join('\n');
+  } else if (/moist|grade|qc|crate/.test(ql)) {
+    box.textContent = [
+      `• Grade-A Moisture Target (${activeCrop}): ${info.moistSpec}.`,
+      `• Breathable Packing: Load ~${info.kgCrate} kg per ventilated mesh crate — never seal fresh harvest in plastic sacks.`,
+      `• Verified Receipt: Your field agent logs digital moisture % and weight within 48 hrs so you get full direct buyer payout.`
+    ].join('\n');
+  } else if (/rain|weather|harvest|when/.test(ql) && latestWeather) {
+    box.textContent = [
+      `• ${info.cluster} Forecast: ${latestWeather.headline}`,
+      `• Harvest Action: ${latestWeather.actionTip}`,
+      `• Pre-Harvest Rule: ${info.steps[0]}`
+    ].join('\n');
+  } else {
+    box.textContent = [
+      `• Step 1 (${activeCrop}): ${info.steps[0]}`,
+      `• Step 2: ${info.steps[1]}`,
+      `• Step 3: ${info.steps[2]} (Cuts post-harvest loss from ${Math.round(info.rotMid * 100)}% to ${Math.round(info.rotOf * 100)}%).`
+    ].join('\n');
+  }
+}
+
+function toggleVoiceSummary() {
+  if (!('speechSynthesis' in window)) {
+    alert('Voice read-aloud is not supported in this browser.');
+    return;
+  }
+  const btn = document.getElementById('voice-btn');
+  if (isSpeaking) {
+    window.speechSynthesis.cancel();
+    isSpeaking = false;
+    btn.classList.remove('speaking');
+    document.getElementById('ui-listen-btn').textContent = I18N[curLang].listenBtn;
+    return;
+  }
+
+  const info = getCropInfo(activeCrop);
+  const tons = Number(document.getElementById('f-tons').value || 1.5);
+  const extra = Math.max(0, Math.round(tons * 1000 * (1 - info.rotOf) * info.target) - Math.round(tons * 1000 * (1 - info.rotMid) * info.mandi));
+  const wLine = latestWeather ? latestWeather.headline : '';
+
+  let speechText = '';
+  let voiceLang = 'en-IN';
+  if (curLang === 'hi') {
+    voiceLang = 'hi-IN';
+    speechText = `नमस्कार किसान साथी। ${activeCrop} के लिए आज का स्थानीय मंडी भाव ${info.mandi} रुपये प्रति किलो है, जबकि वनफार्म के 20 टन सामूहिक लॉट में सीधा खरीदार लक्ष्य भाव ${info.target} रुपये प्रति किलो है। 48 घंटे की ग्रेडिंग से ${tons} टन फसल पर आपको लगभग ${extra} रुपये की अतिरिक्त कमाई हो सकती है। ${wLine}`;
+  } else if (curLang === 'bn' || curLang === 'as') {
+    voiceLang = 'bn-IN';
+    speechText = `নমস্কাৰ। ${activeCrop} ফসলের স্থানীয় মান্ডি দর প্রতি কেজি ${info.mandi} টাকা, এবং ওয়ানফার্ম সরাসরি ক্রেতা দর প্রতি কেজি ${info.target} টাকা। ৪৮ ঘণ্টার গ্রেডিংয়ে আপনার অতিরিক্ত আয় প্রায় ${extra} টাকা।`;
+  } else {
+    speechText = `Welcome to OneFarm. For ${activeCrop} in ${info.cluster}, local middlemen pay ${info.mandi} rupees per kilogram, while OneFarm's direct NERAMAC and export buyer lot target is ${info.target} rupees per kilogram. On ${tons} tonnes, 48-hour grading and direct selling puts approximately ${extra} rupees extra in your pocket. ${wLine}`;
+  }
+
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(speechText);
+  utter.lang = voiceLang;
+  utter.rate = 0.96;
+  utter.onend = () => {
+    isSpeaking = false;
+    btn.classList.remove('speaking');
+    document.getElementById('ui-listen-btn').textContent = I18N[curLang].listenBtn;
+  };
+  utter.onerror = utter.onend;
+  isSpeaking = true;
+  btn.classList.add('speaking');
+  document.getElementById('ui-listen-btn').textContent = I18N[curLang].stopBtn;
+  window.speechSynthesis.speak(utter);
+}
+
+/* Pitch Deck PIN 4488 Modal */
+function openDeckModal() {
+  const authed = localStorage.getItem('of_deck_auth') === '4488' || localStorage.getItem('of_ops_auth') === '4488';
+  document.getElementById('dm-err').style.display = 'none';
+  document.getElementById('dm-pin').value = '';
+  if (authed) {
+    document.getElementById('dm-pin-wrap').style.display = 'none';
+    document.getElementById('dm-links').style.display = 'flex';
+  } else {
+    document.getElementById('dm-pin-wrap').style.display = 'block';
+    document.getElementById('dm-links').style.display = 'none';
+    setTimeout(() => document.getElementById('dm-pin').focus(), 60);
+  }
+  document.getElementById('deck-modal').classList.add('open');
+}
+function closeDeckModal() { document.getElementById('deck-modal').classList.remove('open'); }
+function verifyDeckPin() {
+  if (document.getElementById('dm-pin').value.trim() === '4488') {
+    localStorage.setItem('of_deck_auth', '4488');
+    document.getElementById('dm-pin-wrap').style.display = 'none';
+    document.getElementById('dm-links').style.display = 'flex';
+  } else {
+    document.getElementById('dm-err').style.display = 'block';
+    document.getElementById('dm-pin').value = '';
+  }
+}
+function launchDeck(url) { closeDeckModal(); window.open(url, '_blank'); }
+
+initApp();
 </script>
 </body>
 </html>

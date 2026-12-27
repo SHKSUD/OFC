@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OneFarm — 48-Hr Field Grading App</title>
+<title>OneFarm — 48-Hr Field Grading App (IoT-Ready QC)</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -17,6 +17,9 @@
   --teal-soft:#F0FDFA;
   --teal-border:#99F6E4;
   --indigo-soft:#EEF2FF;
+  --amber:#B45309;
+  --amber-soft:#FFFBEB;
+  --amber-border:#FDE68A;
   --red:#DC2626;
   --red-soft:#FEF2F2;
   --font:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',system-ui,sans-serif;
@@ -25,16 +28,17 @@
 body{background:var(--canvas);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-bottom:48px}
 a{color:inherit;text-decoration:none}
 
-.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.brand{font-weight:700;font-size:15px;letter-spacing:-0.02em;display:flex;align-items:center;gap:8px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:15.5px;letter-spacing:-0.02em;display:flex;align-items:center;gap:8px}
 .brand em{font-style:normal;color:var(--teal)}
 .pill{font-size:11px;font-weight:600;padding:3px 10px;border-radius:100px;background:var(--indigo-soft);color:var(--ink)}
 .pill.live{background:var(--teal-soft);color:var(--teal)}
-.nav-links{display:flex;gap:8px;align-items:center}
-.link-btn{font-size:12px;font-weight:500;color:var(--ink2);padding:6px 12px;border-radius:100px;border:1px solid var(--line);background:#FFFFFF}
+.nav-links{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.link-btn{font-size:12px;font-weight:600;color:var(--ink2);padding:6px 12px;border-radius:100px;border:1px solid var(--line);background:#FFFFFF}
 .link-btn:hover{background:var(--indigo-soft);color:var(--ink)}
+.link-btn.active{background:var(--teal-soft);color:var(--teal);border-color:var(--teal-border)}
 
-.wrap{max-width:620px;margin:0 auto;padding:24px 16px}
+.wrap{max-width:640px;margin:0 auto;padding:24px 16px}
 .head{margin-bottom:20px}
 .eyebrow{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:6px;display:block}
 h1{font-size:28px;font-weight:700;letter-spacing:-0.03em;line-height:1.1;margin-bottom:6px}
@@ -46,17 +50,27 @@ h1{font-size:28px;font-weight:700;letter-spacing:-0.03em;line-height:1.1;margin-
 .field label{font-size:11.5px;font-weight:600;color:var(--ink2)}
 .field input,.field select,.field textarea{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:#FFFFFF;color:var(--ink);font-size:14px;font-family:var(--font);outline:none;transition:border-color .15s}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,0.08)}
-.field textarea{resize:vertical;min-height:68px}
+.field textarea{resize:vertical;min-height:66px}
 
-.btn{width:100%;padding:13px 16px;border-radius:12px;border:none;background:var(--ink);color:#FFFFFF;font-size:14.5px;font-weight:600;font-family:var(--font);cursor:pointer;transition:background .15s}
+.qc-meter{padding:11px 13px;border-radius:12px;font-size:12.5px;line-height:1.45;margin-bottom:14px;border:1px solid var(--line);background:var(--canvas);color:var(--ink2)}
+.qc-meter.ok{background:var(--teal-soft);border-color:var(--teal-border);color:var(--teal);font-weight:600}
+.qc-meter.warn{background:var(--amber-soft);border-color:var(--amber-border);color:var(--amber);font-weight:600}
+.qc-meter.risk{background:var(--red-soft);border-color:#FECACA;color:var(--red);font-weight:600}
+
+.btn{width:100%;padding:13px 16px;border-radius:12px;border:none;background:var(--ink);color:#FFFFFF;font-size:14.5px;font-weight:600;font-family:var(--font);cursor:pointer;transition:background .15s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn:hover{background:#312E81}
 .btn-teal{background:var(--teal)}
 .btn-teal:hover{background:#0D635C}
 .btn:disabled{opacity:0.6;cursor:not-allowed}
 
-.banner{padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.45;margin-top:14px;display:none}
+.banner{padding:13px 15px;border-radius:12px;font-size:13px;line-height:1.5;margin-top:14px;display:none}
 .banner.ok{display:block;background:var(--teal-soft);border:1px solid var(--teal-border);color:var(--teal)}
 .banner.err{display:block;background:var(--red-soft);border:1px solid #FECACA;color:var(--red)}
+
+.receipt-box{margin-top:14px;background:linear-gradient(135deg,#1E1B4B 0%,#0F766E 100%);color:#FFFFFF;border-radius:16px;padding:18px;display:none}
+.receipt-box h3{font-size:15px;font-weight:700;margin:4px 0 10px}
+.receipt-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;margin-bottom:14px;opacity:0.95}
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px;border-radius:10px;background:#FFFFFF;color:var(--ink);font-weight:700;font-size:13px}
 
 .photo-preview{width:100%;max-height:180px;object-fit:cover;border-radius:12px;border:1px solid var(--line);margin-top:6px;display:none}
 
@@ -86,27 +100,28 @@ h1{font-size:28px;font-weight:700;letter-spacing:-0.03em;line-height:1.1;margin-
   <div class="pin-box">
     <span class="eyebrow">OneFarm Field Ops</span>
     <h2 style="font-size:22px;font-weight:700;letter-spacing:-0.02em;margin-bottom:6px">48-Hr Grading Access</h2>
-    <p style="font-size:13px;color:var(--ink2)">Enter your 4-digit ops PIN to log village QC inspections.</p>
+    <p style="font-size:13px;color:var(--ink2)">Enter your 4-digit ops PIN (4488) to log village QC inspections.</p>
     <input id="pin-in" class="pin-in" type="password" maxlength="4" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter')unlockOps()">
     <div id="pin-err" style="font-size:12px;color:var(--red);margin-bottom:10px;display:none">Incorrect PIN.</div>
     <button class="btn btn-teal" onclick="unlockOps()">Unlock Grading Form</button>
-    <a href="index.html" class="link-btn" style="display:block;margin-top:10px;text-align:center">Return to OneFarm</a>
+    <a href="index.html" class="link-btn" style="display:block;margin-top:10px;text-align:center">Return to Farmer App</a>
   </div>
 </div>
 
 <header class="topbar">
   <a href="index.html" class="brand">One<em>Farm</em> <span class="pill" id="mode-pill">Checking DB...</span></a>
   <div class="nav-links">
-    <a href="admin.html" class="link-btn">Ops Desk</a>
-    <a href="index.html" class="link-btn">Home</a>
+    <a href="index.html" class="link-btn">🌾 Farmer App</a>
+    <a href="agent.html" class="link-btn active">📱 Field Agent</a>
+    <a href="ops.html" class="link-btn">🧭 Ops &amp; Buyers</a>
   </div>
 </header>
 
 <main class="wrap">
   <div class="head">
-    <span class="eyebrow">Village Field Agent · 48-Hr SLA</span>
-    <h1>Log Grading Inspection</h1>
-    <p class="sub">Record weight, digital moisture reading, crate count, and grade so pooled export lots stay buyer-verified.</p>
+    <span class="eyebrow">Village Field Agent · 48-Hr SLA · IoT-Ready QC</span>
+    <h1>Log Grading &amp; Issue Farmer Receipt</h1>
+    <p class="sub">Verify weight, digital moisture meter %, and ventilated mesh crates so the farmer receives an instant tamper-evident payout receipt.</p>
   </div>
 
   <form class="card" id="grade-form" onsubmit="submitGrade(event)">
@@ -124,17 +139,21 @@ h1{font-size:28px;font-weight:700;letter-spacing:-0.03em;line-height:1.1;margin-
     <div class="grid-2">
       <div class="field">
         <label for="farmer-code">Farmer ID</label>
-        <input id="farmer-code" list="farmer-datalist" required placeholder="OF-AS-205">
+        <input id="farmer-code" list="farmer-datalist" required placeholder="OF-AS-205" oninput="onFarmerPick()">
         <datalist id="farmer-datalist"></datalist>
       </div>
       <div class="field">
-        <label for="crop">Crop</label>
-        <select id="crop" required>
+        <label for="crop">Crop (9 Hill &amp; Tribal Clusters)</label>
+        <select id="crop" required onchange="onCropOrMeterChange()">
           <option value="Karbi Anglong Ginger">Karbi Anglong Ginger (Assam)</option>
           <option value="Queen Pineapple">Queen Pineapple (Tripura)</option>
           <option value="Khasi Mandarin">Khasi Mandarin (Meghalaya)</option>
           <option value="Chak-Hao Black Rice">Chak-Hao Black Rice (Manipur)</option>
           <option value="Pahadi Ginger">Pahadi Ginger (Uttarakhand)</option>
+          <option value="Uttarakhand GI Tejpatta">Uttarakhand GI Tejpatta (Uttarakhand)</option>
+          <option value="Munsiyari Rajma">Munsiyari Rajma (Uttarakhand)</option>
+          <option value="Mandua & Jhangora Millets">Mandua &amp; Jhangora Millets (Uttarakhand)</option>
+          <option value="Kodo-Kutki & Chilli">Kodo-Kutki &amp; Chilli (Chhattisgarh)</option>
         </select>
       </div>
     </div>
@@ -142,12 +161,16 @@ h1{font-size:28px;font-weight:700;letter-spacing:-0.03em;line-height:1.1;margin-
     <div class="grid-2">
       <div class="field">
         <label for="weight-kg">Net Weight (kg)</label>
-        <input id="weight-kg" type="number" step="0.1" min="1" required placeholder="e.g. 1200">
+        <input id="weight-kg" type="number" step="0.1" min="1" required placeholder="e.g. 1250" oninput="onWeightChange()">
       </div>
       <div class="field">
         <label for="moisture-pct">Digital Moisture Meter (%)</label>
-        <input id="moisture-pct" type="number" step="0.1" min="0" max="100" required placeholder="e.g. 78.5">
+        <input id="moisture-pct" type="number" step="0.1" min="0" max="100" required placeholder="e.g. 79.2" oninput="onCropOrMeterChange()">
       </div>
+    </div>
+
+    <div id="qc-meter-box" class="qc-meter">
+      IoT QC Spec: <strong>76–82% cured rhizome moisture</strong> (~25 kg per ventilated mesh crate).
     </div>
 
     <div class="grid-2">
@@ -160,29 +183,32 @@ h1{font-size:28px;font-weight:700;letter-spacing:-0.03em;line-height:1.1;margin-
         </select>
       </div>
       <div class="field">
-        <label for="crate-count">Ventilated Crates</label>
-        <input id="crate-count" type="number" min="0" step="1" required placeholder="e.g. 48" value="0">
+        <label for="crate-count">Ventilated Mesh Crates</label>
+        <input id="crate-count" type="number" min="0" step="1" required placeholder="Auto-calculated" value="0">
       </div>
     </div>
 
-    <div class="field">
-      <label for="photo-url">Photo URL (optional)</label>
-      <input id="photo-url" type="url" placeholder="https://... (optional lot photo link)">
+    <div class="grid-2">
+      <div class="field">
+        <label for="farmer-phone">Farmer WhatsApp (for Receipt)</label>
+        <input id="farmer-phone" placeholder="e.g. 919625597715">
+      </div>
+      <div class="field">
+        <label for="photo-file">Lot Photo (local preview)</label>
+        <input id="photo-file" type="file" accept="image/*" capture="environment" onchange="previewPhoto(event)">
+      </div>
     </div>
-
-    <div class="field">
-      <label for="photo-file">Attach Lot Photo (local preview)</label>
-      <input id="photo-file" type="file" accept="image/*" capture="environment" onchange="previewPhoto(event)">
-      <img id="photo-preview" class="photo-preview" alt="Lot inspection preview">
-    </div>
+    <img id="photo-preview" class="photo-preview" alt="Lot inspection preview">
 
     <div class="field">
       <label for="notes">Inspection Notes</label>
-      <textarea id="notes" placeholder="Soil brushing, curing status, bruising or rot check..."></textarea>
+      <textarea id="notes" placeholder="Dry soil brushing, 48-hr shade curing, zero-rot check..."></textarea>
     </div>
 
-    <button type="submit" class="btn btn-teal" id="submit-btn">Save 48-Hr Grading Log →</button>
+    <button type="submit" class="btn btn-teal" id="submit-btn">Save 48-Hr Grading &amp; Generate Receipt →</button>
     <div id="status-banner" class="banner"></div>
+
+    <div id="receipt-card" class="receipt-box"></div>
   </form>
 
   <section class="card">
@@ -197,7 +223,21 @@ h1{font-size:28px;font-weight:700;letter-spacing:-0.03em;line-height:1.1;margin-
 <script>
 const LOCAL_LOGS_KEY = 'of_grading_logs_v1';
 const LOCAL_FARMERS_KEY = 'of_reg_v2';
+
+const SPECS = {
+  'Karbi Anglong Ginger': { code:'AS', min:76, max:82, borderMax:84.5, kgCrate:25, rate:68, label:'76–82% cured rhizome moisture' },
+  'Queen Pineapple': { code:'TR', min:82, max:87, borderMax:89, kgCrate:18, rate:18, label:'82–87% pulp moisture (12–15° Brix)' },
+  'Khasi Mandarin': { code:'ML', min:83, max:88, borderMax:90, kgCrate:20, rate:46, label:'83–88% fruit moisture (firm rind)' },
+  'Chak-Hao Black Rice': { code:'MN', min:10.5, max:13.5, borderMax:14.8, kgCrate:40, rate:138, label:'10.5–13.5% dry grain moisture' },
+  'Pahadi Ginger': { code:'UK', min:75, max:81.5, borderMax:84, kgCrate:25, rate:66, label:'75–81.5% cured hill rhizome moisture' },
+  'Uttarakhand GI Tejpatta': { code:'UK', min:9.5, max:12.0, borderMax:13.5, kgCrate:15, rate:115, label:'9.5–12.0% shade-dried leaf moisture' },
+  'Munsiyari Rajma': { code:'UK', min:10.5, max:13.0, borderMax:14.5, kgCrate:40, rate:195, label:'10.5–13.0% dry seed moisture' },
+  'Mandua & Jhangora Millets': { code:'UK', min:10.0, max:12.5, borderMax:14.0, kgCrate:40, rate:52, label:'10.0–12.5% dry millet moisture' },
+  'Kodo-Kutki & Chilli': { code:'CG', min:9.5, max:12.0, borderMax:13.5, kgCrate:35, rate:56, label:'9.5–12.0% safe storage moisture' }
+};
+
 let serverLogs = [];
+let farmerLookup = new Map();
 
 function checkAuth() {
   const ok = localStorage.getItem('of_ops_auth') === '4488' || localStorage.getItem('of_deck_auth') === '4488' || window.location.hash === '#4488';
@@ -228,7 +268,55 @@ function getLocalJson(key) {
 }
 
 function escapeHtml(str) {
-  return String(str || '').replace(/[&<>"']/g, (m) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;' }[m]));
+  return String(str ?? '').replace(/[&<>"']/g, (m) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;' }[m]));
+}
+
+function onFarmerPick() {
+  const code = document.getElementById('farmer-code').value.trim().toUpperCase();
+  const f = farmerLookup.get(code);
+  if (f) {
+    if (f.crop && SPECS[f.crop]) document.getElementById('crop').value = f.crop;
+    if (f.phone) document.getElementById('farmer-phone').value = f.phone;
+    onCropOrMeterChange();
+  }
+}
+
+function onWeightChange() {
+  const crop = document.getElementById('crop').value;
+  const spec = SPECS[crop] || SPECS['Karbi Anglong Ginger'];
+  const w = Number(document.getElementById('weight-kg').value);
+  if (!Number.isNaN(w) && w > 0) {
+    document.getElementById('crate-count').value = Math.max(1, Math.ceil(w / spec.kgCrate));
+  }
+}
+
+function onCropOrMeterChange() {
+  const crop = document.getElementById('crop').value;
+  const spec = SPECS[crop] || SPECS['Karbi Anglong Ginger'];
+  document.getElementById('lot-code').value = `LOT-${spec.code}-2026-W52`;
+  onWeightChange();
+
+  const box = document.getElementById('qc-meter-box');
+  const raw = document.getElementById('moisture-pct').value;
+  if (raw === '') {
+    box.className = 'qc-meter';
+    box.innerHTML = `IoT QC Spec (${escapeHtml(crop)}): <strong>${escapeHtml(spec.label)}</strong> (~${spec.kgCrate} kg / breathable crate).`;
+    return;
+  }
+  const m = Number(raw);
+  if (m >= spec.min && m <= spec.max) {
+    box.className = 'qc-meter ok';
+    box.textContent = `✓ OPTIMAL EXPORT MOISTURE (${m}% within ${spec.min}–${spec.max}%). Eligible for Grade A-Export.`;
+    document.getElementById('grade').value = 'A-Export';
+  } else if ((m >= spec.min - 2 && m < spec.min) || (m > spec.max && m <= spec.borderMax)) {
+    box.className = 'qc-meter warn';
+    box.textContent = `⚠ BORDERLINE MOISTURE (${m}% vs ${spec.min}–${spec.max}%). Cure 12–24 hrs in ventilated shade before dispatch.`;
+  } else {
+    box.className = 'qc-meter risk';
+    box.textContent = m > spec.borderMax
+      ? `✕ HIGH ROT RISK (${m}% > ${spec.borderMax}%). Hold sealing & dry on ventilated racks immediately.`
+      : `⚠ OVER-DRIED (${m}% < ${spec.min - 2}%). Route to dehydration / powder processing lot.`;
+  }
 }
 
 function previewPhoto(evt) {
@@ -236,36 +324,30 @@ function previewPhoto(evt) {
   const img = document.getElementById('photo-preview');
   if (!file) { img.style.display = 'none'; return; }
   const reader = new FileReader();
-  reader.onload = (e) => {
-    img.src = e.target.result;
-    img.style.display = 'block';
-  };
+  reader.onload = (e) => { img.src = e.target.result; img.style.display = 'block'; };
   reader.readAsDataURL(file);
 }
 
 async function loadContext() {
   const pill = document.getElementById('mode-pill');
   const dl = document.getElementById('farmer-datalist');
-  const farmersMap = new Map();
+  farmerLookup.clear();
 
-  // Always seed from browser localStorage too
   for (const lf of getLocalJson(LOCAL_FARMERS_KEY)) {
-    const code = lf.id || lf.farmer_code;
-    if (code) farmersMap.set(code, `${lf.name || 'Farmer'} (${lf.crop || ''})`);
+    const code = (lf.id || lf.farmer_code || '').toUpperCase();
+    if (code) farmerLookup.set(code, { name: lf.name || 'Farmer', crop: lf.crop || '', phone: lf.phone || '' });
   }
 
   try {
     const res = await fetch('/api/lots');
     const data = await res.json();
     if (data && data.ok) {
-      if (data.dbConnected) {
-        pill.textContent = 'Supabase Live';
-        pill.classList.add('live');
-      } else {
-        pill.textContent = 'Demo Mode';
-      }
+      pill.textContent = data.dbConnected ? 'Supabase Live' : 'Demo Mode';
+      if (data.dbConnected) pill.classList.add('live');
       for (const f of (data.farmers || [])) {
-        if (f.farmer_code) farmersMap.set(f.farmer_code, `${f.name || 'Farmer'} (${f.crop || ''})`);
+        if (f.farmer_code) {
+          farmerLookup.set(f.farmer_code.toUpperCase(), { name: f.name || 'Farmer', crop: f.crop || '', phone: f.phone || '' });
+        }
       }
       serverLogs = data.gradingLogs || [];
     } else {
@@ -277,13 +359,14 @@ async function loadContext() {
   }
 
   dl.innerHTML = '';
-  for (const [code, label] of farmersMap.entries()) {
+  for (const [code, f] of farmerLookup.entries()) {
     const opt = document.createElement('option');
     opt.value = code;
-    opt.textContent = label;
+    opt.textContent = `${f.name} (${f.crop})`;
     dl.appendChild(opt);
   }
 
+  onCropOrMeterChange();
   renderLogs();
 }
 
@@ -328,26 +411,31 @@ async function submitGrade(evt) {
   evt.preventDefault();
   const btn = document.getElementById('submit-btn');
   const banner = document.getElementById('status-banner');
+  const receiptCard = document.getElementById('receipt-card');
   btn.disabled = true;
-  btn.textContent = 'Saving...';
+  btn.textContent = 'Saving QC & Issuing Receipt...';
   banner.className = 'banner';
-  banner.textContent = '';
+  receiptCard.style.display = 'none';
 
+  const crop = document.getElementById('crop').value;
+  const spec = SPECS[crop] || SPECS['Karbi Anglong Ginger'];
   const payload = {
     agent_name: document.getElementById('agent-name').value.trim(),
     lot_code: document.getElementById('lot-code').value.trim(),
     farmer_code: document.getElementById('farmer-code').value.trim().toUpperCase(),
-    crop: document.getElementById('crop').value,
+    farmer_phone: document.getElementById('farmer-phone').value.trim(),
+    crop,
     weight_kg: Number(document.getElementById('weight-kg').value),
     moisture_pct: Number(document.getElementById('moisture-pct').value),
     grade: document.getElementById('grade').value,
     crate_count: Number(document.getElementById('crate-count').value || 0),
-    photo_url: document.getElementById('photo-url').value.trim(),
     notes: document.getElementById('notes').value.trim()
   };
 
   let savedLog = { id: `local-${Date.now()}`, ...payload, graded_at: new Date().toISOString() };
-  let modeMsg = 'Saved locally (offline/demo mirror).';
+  let estPayout = Math.round(payload.weight_kg * spec.rate * (/^A/i.test(payload.grade) ? 1 : (/^B/i.test(payload.grade) ? 0.85 : 0)));
+  let waUrl = `https://wa.me/${(payload.farmer_phone || '918368289737').replace(/[^\d]/g,'')}?text=${encodeURIComponent(`[OneFarm Verified 48-Hr QC Receipt]\nFarmer: ${payload.farmer_code}\nCrop: ${crop}\nWeight: ${payload.weight_kg} kg (${payload.crate_count} crates)\nMoisture: ${payload.moisture_pct}% | Grade: ${payload.grade}\nEst. Direct Payout: Rs.${estPayout.toLocaleString('en-IN')}`)}`;
+  let modeMsg = 'Saved locally on device.';
 
   try {
     const res = await fetch('/api/grading', {
@@ -358,21 +446,16 @@ async function submitGrade(evt) {
     const data = await res.json();
     if (res.ok && data.ok) {
       savedLog = data.log || savedLog;
-      if (data.mode === 'live') {
-        modeMsg = data.commitmentUpdated
-          ? 'Saved to Supabase DB and marked farmer lot commitment as GRADED.'
-          : 'Saved to Supabase DB successfully.';
-      } else {
-        modeMsg = 'Saved in Demo Mode (connect Supabase env vars in Vercel for cloud persistence).';
-      }
-    } else {
-      throw new Error(data.error || 'Server rejected grading log');
+      if (data.estimatedPayoutInr !== undefined) estPayout = data.estimatedPayoutInr;
+      if (data.whatsappReceiptUrl) waUrl = data.whatsappReceiptUrl;
+      modeMsg = data.mode === 'live'
+        ? 'Saved to Supabase DB & updated farmer lot status to GRADED.'
+        : 'Saved in Demo Mode (local device mirror active).';
     }
   } catch (err) {
-    modeMsg = `Saved locally on device (API unavailable: ${err.message}).`;
+    modeMsg = `Saved offline on device (${err.message}).`;
   }
 
-  // Always keep a local device mirror
   const localLogs = getLocalJson(LOCAL_LOGS_KEY);
   localLogs.unshift(savedLog);
   localStorage.setItem(LOCAL_LOGS_KEY, JSON.stringify(localLogs.slice(0, 50)));
@@ -380,16 +463,28 @@ async function submitGrade(evt) {
   banner.className = 'banner ok';
   banner.textContent = modeMsg;
 
+  receiptCard.style.display = 'block';
+  receiptCard.innerHTML = `
+    <div style="font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:0.8">Verified Digital Weight &amp; QC Receipt</div>
+    <h3>${escapeHtml(payload.farmer_code)} · ${escapeHtml(crop)}</h3>
+    <div class="receipt-grid">
+      <div><strong>Net Weight</strong><br>${escapeHtml(payload.weight_kg)} kg (${escapeHtml(payload.crate_count)} crates)</div>
+      <div><strong>Moisture &amp; Grade</strong><br>${escapeHtml(payload.moisture_pct)}% · ${escapeHtml(payload.grade)}</div>
+      <div><strong>Lot Code</strong><br>${escapeHtml(payload.lot_code)}</div>
+      <div><strong>Est. Direct Payout</strong><br>₹${estPayout.toLocaleString('en-IN')}</div>
+    </div>
+    <a class="wa-btn" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener">📲 Send Receipt to Farmer on WhatsApp →</a>
+  `;
+
   document.getElementById('weight-kg').value = '';
   document.getElementById('moisture-pct').value = '';
-  document.getElementById('crate-count').value = '0';
   document.getElementById('notes').value = '';
-  document.getElementById('photo-url').value = '';
   document.getElementById('photo-file').value = '';
   document.getElementById('photo-preview').style.display = 'none';
 
   btn.disabled = false;
-  btn.textContent = 'Save 48-Hr Grading Log →';
+  btn.textContent = 'Save 48-Hr Grading & Generate Receipt →';
+  onCropOrMeterChange();
   renderLogs();
 }
 
