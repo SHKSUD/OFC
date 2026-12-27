@@ -33,8 +33,8 @@
   --font:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',system-ui,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{min-height:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-body{background:var(--canvas);color:var(--ink);font-family:var(--font);padding-bottom:76px}
+html,body{min-height:100%;max-width:100%;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{background:var(--canvas);color:var(--ink);font-family:var(--font);padding-bottom:84px}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font-family:var(--font)}
 
@@ -46,40 +46,41 @@ button,input,select,textarea{font-family:var(--font)}
 .brand em{font-style:normal;color:var(--teal)}
 .brand-tag{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:100px;background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal-border)}
 
-.tb-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tb-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
 .lang-group{display:inline-flex;background:var(--line-soft);padding:3px;border-radius:100px;border:1px solid var(--line)}
-.lang-btn{border:none;background:transparent;color:var(--ink2);font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:100px;cursor:pointer;transition:all .15s}
+.lang-btn{border:none;background:transparent;color:var(--ink2);font-size:12px;font-weight:600;padding:6px 11px;min-height:34px;border-radius:100px;cursor:pointer;transition:all .15s}
 .lang-btn.on{background:#FFFFFF;color:var(--ink);box-shadow:0 1px 4px rgba(30,27,75,0.08)}
 
 .role-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.r-pill{font-size:12px;font-weight:600;padding:6px 12px;border-radius:100px;border:1px solid var(--line);background:#FFFFFF;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.r-pill{font-size:12.5px;font-weight:600;padding:7px 13px;min-height:36px;border-radius:100px;border:1px solid var(--line);background:#FFFFFF;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .15s;white-space:nowrap}
 .r-pill:hover{background:var(--indigo-soft);color:var(--ink);border-color:var(--indigo-border)}
 .r-pill.on{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
 
 /* Container */
-.wrap{max-width:1160px;margin:0 auto;padding:22px 18px 28px}
+.wrap{max-width:1160px;margin:0 auto;padding:24px 18px 32px}
 
 /* Hero Strip */
-.hero{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px 26px;margin-bottom:18px;box-shadow:0 8px 30px rgba(30,27,75,0.035)}
-.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px 28px;margin-bottom:20px;box-shadow:0 8px 30px rgba(30,27,75,0.03)}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:20px}
 .eyebrow{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:6px;display:block}
 .hero h1{font-size:clamp(24px,3.2vw,34px);font-weight:700;letter-spacing:-0.03em;line-height:1.12;color:var(--ink)}
 .hero h1 em{font-style:normal;color:var(--teal)}
-.hero-sub{font-size:14.5px;color:var(--ink2);margin-top:6px;max-width:650px;line-height:1.5}
+.hero-sub{font-size:14.5px;color:var(--ink2);margin-top:8px;max-width:650px;line-height:1.55}
 
-.voice-btn{padding:11px 18px;border-radius:100px;border:1px solid var(--teal-border);background:var(--teal-soft);color:var(--teal);font-size:13.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .15s;white-space:nowrap}
+.voice-btn{padding:11px 18px;min-height:44px;border-radius:100px;border:1px solid var(--teal-border);background:var(--teal-soft);color:var(--teal);font-size:13.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .15s;white-space:nowrap}
 .voice-btn:hover{background:var(--teal);color:#FFFFFF;border-color:var(--teal)}
 .voice-btn.speaking{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
 
-.selector-bar{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;padding-top:16px;border-top:1px solid var(--line-soft)}
-.sel-box label{display:block;font-size:11.5px;font-weight:600;color:var(--ink2);margin-bottom:5px}
-.big-select{width:100%;padding:12px 14px;border-radius:13px;border:1.5px solid var(--line);background:#FFFFFF;color:var(--ink);font-size:15px;font-weight:600;outline:none;cursor:pointer}
+.selector-bar{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;padding-top:18px;border-top:1px solid var(--line-soft)}
+.sel-box{min-width:0}
+.sel-box label{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:6px}
+.big-select{width:100%;max-width:100%;min-height:46px;padding:11px 14px;border-radius:13px;border:1.5px solid var(--line);background:#FFFFFF;color:var(--ink);font-size:15px;font-weight:600;outline:none;cursor:pointer;text-overflow:ellipsis}
 .big-select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,0.09)}
 
-.lookup-row{display:flex;gap:8px}
-.lookup-in{flex:1;padding:12px 14px;border-radius:13px;border:1.5px solid var(--line);font-size:14px;color:var(--ink);outline:none}
+.lookup-row{display:flex;gap:8px;min-width:0}
+.lookup-in{flex:1;min-width:0;max-width:100%;min-height:46px;padding:11px 14px;border-radius:13px;border:1.5px solid var(--line);font-size:14px;color:var(--ink);outline:none}
 .lookup-in:focus{border-color:var(--teal)}
-.btn{padding:11px 16px;border-radius:12px;border:1px solid var(--line);background:#FFFFFF;color:var(--ink);font-size:13.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:all .15s;white-space:nowrap}
+.btn{padding:11px 16px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#FFFFFF;color:var(--ink);font-size:13.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:all .15s;white-space:nowrap}
 .btn:hover{background:var(--indigo-soft);border-color:var(--indigo-border)}
 .btn-teal{background:var(--teal);color:#FFFFFF;border-color:var(--teal)}
 .btn-teal:hover{background:#0D635C;border-color:#0D635C}
@@ -87,12 +88,13 @@ button,input,select,textarea{font-family:var(--font)}
 .btn-pri:hover{background:#312E81;border-color:#312E81}
 .btn:disabled{opacity:0.6;cursor:not-allowed}
 
-.demo-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;align-items:center}
-.demo-chip{font-size:11px;font-weight:600;padding:3px 9px;border-radius:100px;background:var(--line-soft);color:var(--ink2);border:1px solid var(--line);cursor:pointer}
+.demo-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.demo-chip{font-size:11.5px;font-weight:600;padding:5px 11px;min-height:32px;border-radius:100px;background:var(--line-soft);color:var(--ink2);border:1px solid var(--line);cursor:pointer}
 .demo-chip:hover{background:var(--indigo-soft);color:var(--ink)}
 
 /* Main 2-Column Farmer Grid */
-.main-grid{display:grid;grid-template-columns:1.08fr 0.92fr;gap:18px;align-items:start}
+.main-grid{display:grid;grid-template-columns:1.08fr 0.92fr;gap:20px;align-items:start}
+.main-grid > *{min-width:0}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px 24px;margin-bottom:18px;box-shadow:0 4px 18px rgba(30,27,75,0.025)}
 .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:16px;flex-wrap:wrap}
 .card-title{font-size:17.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink)}
@@ -106,9 +108,9 @@ button,input,select,textarea{font-family:var(--font)}
 /* 1. 3-Number Price Bars */
 .p-row{margin-bottom:14px}
 .p-row:last-of-type{margin-bottom:0}
-.p-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;gap:8px}
-.p-lbl{font-size:13px;font-weight:600;color:var(--ink2)}
-.p-val{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.p-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;gap:10px}
+.p-lbl{font-size:13px;font-weight:600;color:var(--ink2);min-width:0}
+.p-val{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;flex-shrink:0}
 .p-track{height:12px;background:var(--line-soft);border-radius:100px;overflow:hidden}
 .p-fill{height:100%;border-radius:100px;transition:width .35s ease}
 .p-highlight{background:var(--teal-soft);border:1.5px solid var(--teal-border);border-radius:14px;padding:12px 14px;margin:12px 0}
@@ -116,9 +118,11 @@ button,input,select,textarea{font-family:var(--font)}
 
 /* 2. Earnings & Rot-Savings Calculator */
 .slider-wrap{background:var(--canvas);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
-.slider-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.ton-big{font-size:22px;font-weight:700;color:var(--teal);font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;accent-color:var(--teal);cursor:pointer;height:6px}
+.slider-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.ton-big{font-size:21px;font-weight:700;color:var(--teal);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;background:var(--line);border-radius:100px;cursor:pointer;height:8px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;background:var(--teal);border:3px solid #FFFFFF;box-shadow:0 2px 8px rgba(15,118,110,0.32);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--teal);border:3px solid #FFFFFF;box-shadow:0 2px 8px rgba(15,118,110,0.32);cursor:pointer}
 .compare-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
 .cmp-box{border-radius:14px;padding:14px;border:1px solid var(--line)}
 .cmp-box.bad{background:var(--red-soft);border-color:var(--red-border)}
@@ -186,11 +190,25 @@ input[type=range]{width:100%;accent-color:var(--teal);cursor:pointer;height:6px}
 @media(max-width:920px){
   .main-grid,.selector-bar{grid-template-columns:1fr}
 }
+@media(max-width:720px){
+  .topbar{position:relative}
+  .tb-inner{padding:10px 14px;gap:10px}
+  .tb-controls{width:100%;flex-direction:column;align-items:stretch;gap:8px}
+  .lang-group{align-self:flex-start}
+  .lang-btn{min-height:40px;padding:7px 12px;font-size:12.5px}
+  .role-links{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  .role-links::-webkit-scrollbar{display:none}
+  .r-pill{min-height:40px;padding:8px 14px;flex-shrink:0}
+  .wrap{padding:14px 14px 28px}
+}
 @media(max-width:560px){
   .compare-2,.f-grid{grid-template-columns:1fr}
+  .lookup-row{flex-direction:column}
+  .lookup-row .btn{width:100%}
   .days-strip{grid-template-columns:repeat(3,1fr)}
   .journey{grid-template-columns:1fr 1fr}
-  .hero,.card{padding:18px}
+  .hero,.card{padding:18px 16px;border-radius:18px}
+  .wa-bar{padding:8px 14px}
   .wa-bar-inner span.hide-xs{display:none}
 }
 </style>
@@ -262,7 +280,7 @@ input[type=range]{width:100%;accent-color:var(--teal);cursor:pointer;height:6px}
           <button class="btn btn-pri" onclick="lookupFarmer()" id="ui-lookup-btn">Check My Lot</button>
         </div>
         <div class="demo-chips">
-          <span style="font-size:11px;color:var(--muted)">Try graded pass:</span>
+          <span style="font-size:11.5px;color:var(--muted)" id="ui-try-graded">Try graded pass:</span>
           <button class="demo-chip" onclick="quickLoadFarmer('OF-AS-205')">OF-AS-205 (Assam Ginger)</button>
           <button class="demo-chip" onclick="quickLoadFarmer('OF-UK-301')">OF-UK-301 (Uttarakhand)</button>
         </div>
@@ -332,7 +350,7 @@ input[type=range]{width:100%;accent-color:var(--teal);cursor:pointer;height:6px}
             <span style="font-size:13px;font-weight:600;color:var(--ink2)" id="ui-harv-qty">My Expected Harvest Quantity</span>
             <span class="ton-big" id="calc-ton-lbl">1.5 Tonnes (1,500 kg)</span>
           </div>
-          <input id="calc-slider" type="range" min="0.5" max="10" step="0.5" value="1.5" oninput="onSliderChange()">
+          <input id="calc-slider" type="range" min="0.5" max="10" step="0.1" value="1.5" oninput="onSliderChange()">
         </div>
 
         <div class="compare-2">
@@ -419,8 +437,8 @@ input[type=range]{width:100%;accent-color:var(--teal);cursor:pointer;height:6px}
             <div class="field">
               <label for="f-channel" id="ui-fc-lbl">Direct Sale Channel</label>
               <select id="f-channel">
-                <option value="NERAMAC">NERAMAC Direct Procurement</option>
-                <option value="EXPORT">Verified Export / B2B Buyer</option>
+                <option value="NERAMAC" id="opt-ch-neramac">NERAMAC Direct Procurement</option>
+                <option value="EXPORT" id="opt-ch-export">Verified Export / B2B Buyer</option>
               </select>
             </div>
           </div>
@@ -474,7 +492,7 @@ input[type=range]{width:100%;accent-color:var(--teal);cursor:pointer;height:6px}
             <div class="card-title" id="ui-chk-title">48-Hr Zero-Rot Preparation Checklist</div>
             <div class="card-sub" id="chk-spec-sub">Target QC Spec: 76–82% cured rhizome moisture</div>
           </div>
-          <span class="badge">3 Steps</span>
+          <span class="badge" id="ui-chk-badge">3 Steps</span>
         </div>
         <div id="checklist-items"></div>
       </section>
@@ -486,7 +504,7 @@ input[type=range]{width:100%;accent-color:var(--teal);cursor:pointer;height:6px}
 <div class="wa-bar">
   <div class="wa-bar-inner">
     <div style="font-size:13px;color:var(--ink)">
-      <strong>📲 OneFarm 1-on-1 WhatsApp:</strong>
+      <strong id="ui-wa-title">📲 OneFarm 1-on-1 WhatsApp:</strong>
       <span class="hide-xs" style="color:var(--ink2)" id="ui-wa-foot">No groups, no spam — get Monday 3-number alerts &amp; book 48-hr pickup on +91 8368289737.</span>
     </div>
     <a id="wa-direct-link" href="https://wa.me/918368289737?text=PRICE" target="_blank" rel="noopener" class="btn btn-teal">
@@ -500,15 +518,15 @@ input[type=range]{width:100%;accent-color:var(--teal);cursor:pointer;height:6px}
   <div class="modal">
     <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:6px">Investor Access</div>
     <h3 id="dm-title" style="font-size:20px;font-weight:700;color:var(--ink)">Unlock Pitch Deck</h3>
-    <p id="dm-sub" style="font-size:13px;color:var(--ink2);margin-top:4px">Enter the 4-digit PIN to open the standalone presentation.</p>
+    <p id="dm-sub" style="font-size:13px;color:var(--ink2);margin-top:4px">Enter the 4-digit access code to open the standalone presentation.</p>
     <div id="dm-pin-wrap">
       <input id="dm-pin" class="pin-in" type="password" maxlength="4" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter')verifyDeckPin()">
       <div id="dm-err" style="font-size:12px;color:var(--red);margin-bottom:10px;display:none">Incorrect PIN.</div>
       <button class="btn btn-pri" style="width:100%" onclick="verifyDeckPin()">Unlock →</button>
     </div>
     <div id="dm-links" style="display:none;flex-direction:column;gap:8px;margin-top:14px">
-      <button class="btn btn-teal" style="width:100%;padding:12px" onclick="launchDeck('deck-stpi.html#4488')">STPI IGNITE CoE (Dehradun) · 15 Slides →</button>
-      <button class="btn btn-pri" style="width:100%;padding:12px" onclick="launchDeck('deck.html#4488')">General v7 Investor Deck · 13 Slides →</button>
+      <button class="btn btn-teal" style="width:100%;padding:12px" onclick="launchDeck('deck-stpi.html#4488')">STPI IGNITE CoE (Dehradun) Deck →</button>
+      <button class="btn btn-pri" style="width:100%;padding:12px" onclick="launchDeck('deck.html#4488')">General v7 Investor Deck →</button>
     </div>
     <button class="btn" style="width:100%;margin-top:8px" onclick="closeDeckModal()">Close</button>
   </div>
@@ -545,7 +563,29 @@ const I18N = {
     aiTitle: 'Ask OneFarm AI Crop & Zero-Rot Doctor',
     aiSub: 'Tap a question or ask anything about harvest timing, moisture %, or direct buyers.',
     chkTitle: '48-Hr Zero-Rot Preparation Checklist',
-    waBtn: 'Open on WhatsApp →'
+    waBtn: 'Open on WhatsApp →',
+    tryGraded: 'Try graded pass:',
+    trustLine: '<strong>Zero Middleman Guarantee:</strong> OneFarm never buys crops onto its balance sheet. You sell directly to NERAMAC or verified buyers inside a 20–50t graded lot.',
+    lossWord: 'Loss', extraWord: 'Extra', savedCrop: 'crop saved from rotting', cratesWord: 'ventilated mesh crates',
+    tonnesWord: 'Tonnes', todayWord: 'Today', farmersIn: 'farmer(s) in', gradedA: 'graded Grade-A',
+    chNeramac: 'NERAMAC Direct Procurement', chExport: 'Verified Export / B2B Buyer',
+    j1: 'Price Signal', j2: '20t Lot Lock', j3: '48-Hr Grading', j4: 'QC Receipt', j5: 'Direct Payout',
+    qc1: '🌧️ Safe to harvest this week?', qc2: '🧺 How to cut rot from 30% to 8%?', qc3: '📟 What moisture % passes Grade-A?', qc4: '🤝 How does direct NERAMAC pay work?',
+    aiPlaceholder: 'Ask about curing, crates, moisture, or rates...', aiAskBtn: 'Ask →',
+    chkBadge: '3 Steps', stepWord: 'Step',
+    waTitle: '📲 OneFarm 1-on-1 WhatsApp:', waFoot: 'No groups, no spam — get Monday 3-number alerts & book 48-hr pickup on +91 8368289737.',
+    rcptHead: '✓ Verified 48-Hr Village QC Receipt', rcptWeight: 'Verified Net Weight', rcptMoist: 'Digital Moisture & Grade', rcptAgent: 'Inspected By', rcptPay: 'Direct Buyer Settlement',
+    cropLabels: {
+      'Karbi Anglong Ginger': 'Karbi Anglong Ginger · Assam (GI)',
+      'Queen Pineapple': 'Queen Pineapple · Tripura (GI)',
+      'Khasi Mandarin': 'Khasi Mandarin · Meghalaya (GI)',
+      'Chak-Hao Black Rice': 'Chak-Hao Black Rice · Manipur (GI)',
+      'Pahadi Ginger': 'Pahadi Ginger · Uttarakhand (Almora/Nainital)',
+      'Uttarakhand GI Tejpatta': 'Uttarakhand GI Tejpatta · Uttarakhand (GI)',
+      'Munsiyari Rajma': 'Munsiyari Rajma · Uttarakhand (GI)',
+      'Mandua & Jhangora Millets': 'Mandua & Jhangora Millets · Uttarakhand',
+      'Kodo-Kutki & Chilli': 'Kodo-Kutki & Chilli · Chhattisgarh (Kabirdham)'
+    }
   },
   hi: {
     brandTag: 'किसान ऐप', navFarmer: 'किसान', navAgent: '48-घंटे ग्रेडिंग', navOps: 'ऑप्स व खरीदार', navFilm: 'वीडियो', navDeck: 'पिच डेक',
@@ -574,7 +614,29 @@ const I18N = {
     aiTitle: 'OneFarm AI फसल व ज़ीरो-रॉट सलाहकार',
     aiSub: 'नीचे सवाल चुनें या कटाई, नमी % और सीधे खरीदार के बारे में पूछें।',
     chkTitle: '48-घंटे सड़न-रोकथाम चेकलिस्ट',
-    waBtn: 'व्हाट्सएप पर जुड़ें →'
+    waBtn: 'व्हाट्सएप पर जुड़ें →',
+    tryGraded: 'डेमो ग्रेडिंग पास देखें:',
+    trustLine: '<strong>शून्य बिचौलिया गारंटी:</strong> OneFarm फसल खुद नहीं खरीदता। आप 20–50 टन ग्रेडिंग लॉट में सीधे NERAMAC या सत्यापित खरीदार को बेचते हैं।',
+    lossWord: 'नुकसान', extraWord: 'अतिरिक्त', savedCrop: 'फसल सड़ने से बची', cratesWord: 'हवादार जाली क्रेट',
+    tonnesWord: 'टन', todayWord: 'आज', farmersIn: 'किसान ·', gradedA: 'ग्रेड-A सत्यापित',
+    chNeramac: 'NERAMAC सीधी खरीद', chExport: 'सत्यापित एक्सपोर्ट / B2B खरीदार',
+    j1: 'भाव सिग्नल', j2: '20t लॉट लॉक', j3: '48-घंटे ग्रेडिंग', j4: 'QC रसीद', j5: 'सीधा भुगतान',
+    qc1: '🌧️ क्या इस हफ्ते कटाई सुरक्षित है?', qc2: '🧺 सड़न 30% से 8% कैसे घटाएं?', qc3: '📟 ग्रेड-A के लिए नमी % क्या हो?', qc4: '🤝 NERAMAC सीधा भुगतान कैसे होता है?',
+    aiPlaceholder: 'सुखाने, क्रेट, नमी % या भाव के बारे में पूछें...', aiAskBtn: 'पूछें →',
+    chkBadge: '3 कदम', stepWord: 'कदम',
+    waTitle: '📲 OneFarm 1-on-1 व्हाट्सएप:', waFoot: 'कोई ग्रुप या स्पैम नहीं — सोमवार भाव और 48-घंटे पिकअप के लिए +91 8368289737।',
+    rcptHead: '✓ सत्यापित 48-घंटे ग्राम QC रसीद', rcptWeight: 'सत्यापित शुद्ध वज़न', rcptMoist: 'डिजिटल नमी व ग्रेड', rcptAgent: 'जाँचकर्ता एजेंट', rcptPay: 'सीधा खरीदार भुगतान',
+    cropLabels: {
+      'Karbi Anglong Ginger': 'कार्बी आंगलोंग अदरक · असम (GI)',
+      'Queen Pineapple': 'क्वीन अनानास · त्रिपुरा (GI)',
+      'Khasi Mandarin': 'खासी संतरा · मेघालय (GI)',
+      'Chak-Hao Black Rice': 'चाक-हाओ काला चावल · मणिपुर (GI)',
+      'Pahadi Ginger': 'पहाड़ी अदरक · उत्तराखंड (अल्मोड़ा/नैनीताल)',
+      'Uttarakhand GI Tejpatta': 'उत्तराखंड GI तेजपत्ता · उत्तराखंड',
+      'Munsiyari Rajma': 'मुनस्यारी राजमा · उत्तराखंड (GI)',
+      'Mandua & Jhangora Millets': 'मंडुआ व झंगोरा श्रीअन्न · उत्तराखंड',
+      'Kodo-Kutki & Chilli': 'कोदो-कुटकी व मिर्च · छत्तीसगढ़ (कबीरधाम)'
+    }
   },
   as: {
     brandTag: 'কৃষক এপ', navFarmer: 'কৃষক', navAgent: '৪৮-ঘণ্টা গ্ৰেডিং', navOps: 'অপছ আৰু ক্ৰেতা', navFilm: 'ভিডিঅ’', navDeck: 'পিচ ডেক',
@@ -603,7 +665,29 @@ const I18N = {
     aiTitle: 'OneFarm AI শস্য আৰু পচন-প্ৰতিৰোধী উপদেষ্টা',
     aiSub: 'তলৰ প্ৰশ্ন বাছক বা শস্য চপোৱা, আৰ্দ্ৰতা % আৰু বজাৰ দৰ সোধক।',
     chkTitle: '৪৮-ঘণ্টীয়া পচন-ৰোধী প্ৰস্তুতি তালিকা',
-    waBtn: 'হোৱাটছএপত খোলক →'
+    waBtn: 'হোৱাটছএপত খোলক →',
+    tryGraded: 'নমুনা গ্ৰেডিং পাছ চাওক:',
+    trustLine: '<strong>শূন্য মধ্যভোগী নিশ্চয়তা:</strong> OneFarm-এ শস্য ক্ৰয় নকৰে। আপুনি ২০-৫০ টন লটত পোনপটীয়াকৈ NERAMAC বা ক্ৰেতাক বিক্ৰী কৰে।',
+    lossWord: 'ক্ষতি', extraWord: 'অতিৰিক্ত', savedCrop: 'শস্য পচনৰ পৰা ৰক্ষা', cratesWord: 'বতাহ চলাচল কৰা ক্ৰেট',
+    tonnesWord: 'টন', todayWord: 'আজি', farmersIn: 'কৃষক ·', gradedA: 'গ্ৰেড-A গ্ৰেডিং',
+    chNeramac: 'NERAMAC পোনপটীয়া ক্ৰয়', chExport: 'পঞ্জীকৃত ৰপ্তানি / B2B ক্ৰেতা',
+    j1: 'মূল্য সংকেত', j2: '২০ টন লট', j3: '৪৮-ঘণ্টা গ্ৰেডিং', j4: 'QC ৰচিদ', j5: 'পোনপটীয়া ধন',
+    qc1: '🌧️ এই সপ্তাহত শস্য চপোৱা নিৰাপদ নে?', qc2: '🧺 পচন ৩০% ৰ পৰা ৮% লৈ কেনেকৈ কমাব?', qc3: '📟 গ্ৰেড-A ৰ বাবে আৰ্দ্ৰতা % কিমান?', qc4: '🤝 NERAMAC-এ কেনেকৈ ধন দিয়ে?',
+    aiPlaceholder: 'শুকুওৱা, ক্ৰেট, আৰ্দ্ৰতা বা দৰ সোধক...', aiAskBtn: 'সোধক →',
+    chkBadge: '৩টা খাপ', stepWord: 'খাপ',
+    waTitle: '📲 OneFarm ১-অন-১ হোৱাটছএপ:', waFoot: 'কোনো গ্ৰুপ নাই — সোমবাৰৰ দৰ আৰু ৪৮-ঘণ্টীয়া পিকআপৰ বাবে +91 8368289737।',
+    rcptHead: '✓ ৪৮-ঘণ্টীয়া গাওঁ QC ৰচিদ', rcptWeight: 'প্ৰমাণিত ওজন', rcptMoist: 'আৰ্দ্ৰতা আৰু গ্ৰেড', rcptAgent: 'পৰীক্ষক', rcptPay: 'পোনপটীয়া মূল্য',
+    cropLabels: {
+      'Karbi Anglong Ginger': 'কাৰ্বি আংলং আদা · অসম (GI)',
+      'Queen Pineapple': 'কুইন আনাৰস · ত্ৰিপুৰা (GI)',
+      'Khasi Mandarin': 'খাচী কমলা · মেঘালয় (GI)',
+      'Chak-Hao Black Rice': 'চাক-হাও ক’লা চাউল · মণিপুৰ (GI)',
+      'Pahadi Ginger': 'পাহাৰী আদা · উত্তৰাখণ্ড',
+      'Uttarakhand GI Tejpatta': 'উত্তৰাখণ্ড GI তেজপাত',
+      'Munsiyari Rajma': 'মুনচিয়াৰী ৰাজমা · উত্তৰাখণ্ড (GI)',
+      'Mandua & Jhangora Millets': 'মণ্ডুৱা আৰু ঝাংগোৰা মিলেট · উত্তৰাখণ্ড',
+      'Kodo-Kutki & Chilli': 'কদো-কুটকী আৰু জলকীয়া · ছত্তীশগড়'
+    }
   },
   bn: {
     brandTag: 'কৃষক অ্যাপ', navFarmer: 'কৃষক', navAgent: '৪৮-ঘণ্টা গ্রেডিং', navOps: 'অপস ও ক্রেতা', navFilm: 'ভিডিও', navDeck: 'পিচ ডেক',
@@ -632,7 +716,29 @@ const I18N = {
     aiTitle: 'OneFarm AI ফসল ও পচন-রোধক পরামর্শদাতা',
     aiSub: 'একটি প্রশ্ন বেছে নিন বা আবহাওয়া, আর্দ্রতা % ও বাজার দর সম্পর্কে জিজ্ঞাসা করুন।',
     chkTitle: '৪৮-ঘণ্টার পচন-রোধক প্রস্তুতি তালিকা',
-    waBtn: 'হোয়াটসঅ্যাপে খুলুন →'
+    waBtn: 'হোয়াটসঅ্যাপে খুলুন →',
+    tryGraded: 'নমুনা গ্রেডিং পাস দেখুন:',
+    trustLine: '<strong>শূন্য মধ্যস্বত্বভোগী গ্যারান্টি:</strong> OneFarm ফসল কিনে মজুত করে না। আপনি ২০-৫০ টন লটে সরাসরি NERAMAC বা ক্রেতার কাছে বিক্রি করেন।',
+    lossWord: 'ক্ষতি', extraWord: 'অতিরিক্ত', savedCrop: 'ফসল পচন থেকে রক্ষা', cratesWord: 'বাতাস চলাচলযোগ্য ক্রেট',
+    tonnesWord: 'টন', todayWord: 'আজ', farmersIn: 'কৃষক ·', gradedA: 'গ্রেড-A গ্রেডিং',
+    chNeramac: 'NERAMAC সরাসরি ক্রয়', chExport: 'যাচাইকৃত রপ্তানি / B2B ক্রেতা',
+    j1: 'দর সংকেত', j2: '২০ টন লট', j3: '৪৮-ঘণ্টা গ্রেডিং', j4: 'QC রসিদ', j5: 'সরাসরি টাকা',
+    qc1: '🌧️ এই সপ্তাহে ফসল তোলা নিরাপদ?', qc2: '🧺 পচন ৩০% থেকে ৮% কীভাবে কমাব?', qc3: '📟 গ্রেড-A আর্দ্রতা % কত?', qc4: '🤝 NERAMAC সরাসরি পেমেন্ট কীভাবে?',
+    aiPlaceholder: 'শুকানো, ক্রেট, আর্দ্রতা বা দর জিজ্ঞাসা করুন...', aiAskBtn: 'জিজ্ঞাসা →',
+    chkBadge: '৩টি ধাপ', stepWord: 'ধাপ',
+    waTitle: '📲 OneFarm ১-অন-১ হোয়াটসঅ্যাপ:', waFoot: 'কোনো গ্রুপ বা স্প্যাম নয় — সোমবার দর ও ৪৮-ঘণ্টা পিকআপের জন্য +91 8368289737।',
+    rcptHead: '✓ যাচাইকৃত ৪৮-ঘণ্টা গ্রাম QC রসিদ', rcptWeight: 'যাচাইকৃত ওজন', rcptMoist: 'আর্দ্রতা ও গ্রেড', rcptAgent: 'পরিদর্শক', rcptPay: 'সরাসরি ক্রেতা মূল্য',
+    cropLabels: {
+      'Karbi Anglong Ginger': 'কার্বি আংলং আদা · আসাম (GI)',
+      'Queen Pineapple': 'কুইন আনারস · ত্রিপুরা (GI)',
+      'Khasi Mandarin': 'খাসি কমলা · মেঘালয় (GI)',
+      'Chak-Hao Black Rice': 'চাক-হাও কালো চাল · মণিপুর (GI)',
+      'Pahadi Ginger': 'পাহাড়ি আদা · উত্তরাখণ্ড',
+      'Uttarakhand GI Tejpatta': 'উত্তরাখণ্ড GI তেজপাতা',
+      'Munsiyari Rajma': 'মুনসিয়ারি রাজমা · উত্তরাখণ্ড (GI)',
+      'Mandua & Jhangora Millets': 'মান্ডুয়া ও ঝাঙ্গোরা মিলেট · উত্তরাখণ্ড',
+      'Kodo-Kutki & Chilli': 'কোদো-কুটকি ও মরিচ · ছত্তিশগড়'
+    }
   }
 };
 
@@ -821,7 +927,31 @@ function setLang(lang) {
   document.getElementById('ui-ai-sub').textContent = t.aiSub;
   document.getElementById('ui-chk-title').textContent = t.chkTitle;
   document.getElementById('ui-wa-btn').textContent = t.waBtn;
+  document.getElementById('ui-try-graded').textContent = t.tryGraded;
+  document.getElementById('ui-trust-line').innerHTML = t.trustLine;
+  document.getElementById('opt-ch-neramac').textContent = t.chNeramac;
+  document.getElementById('opt-ch-export').textContent = t.chExport;
+  document.getElementById('jl-1').textContent = t.j1;
+  document.getElementById('jl-2').textContent = t.j2;
+  document.getElementById('jl-3').textContent = t.j3;
+  document.getElementById('jl-4').textContent = t.j4;
+  document.getElementById('jl-5').textContent = t.j5;
+  document.getElementById('qc-1').textContent = t.qc1;
+  document.getElementById('qc-2').textContent = t.qc2;
+  document.getElementById('qc-3').textContent = t.qc3;
+  document.getElementById('qc-4').textContent = t.qc4;
+  document.getElementById('ai-in').placeholder = t.aiPlaceholder;
+  document.getElementById('ai-btn').textContent = t.aiAskBtn;
+  document.getElementById('ui-chk-badge').textContent = t.chkBadge;
+  document.getElementById('ui-wa-title').textContent = t.waTitle;
+  document.getElementById('ui-wa-foot').textContent = t.waFoot;
 
+  const sel = document.getElementById('crop-sel');
+  Array.from(sel.options).forEach((opt) => {
+    if (t.cropLabels && t.cropLabels[opt.value]) opt.textContent = t.cropLabels[opt.value];
+  });
+
+  renderCropEverything();
   loadWeatherForCrop();
   askPreset('rot', true);
 }
@@ -880,7 +1010,8 @@ function renderCropEverything() {
   document.getElementById('bar-target').style.width = `${Math.max(24, Math.round((info.target / maxRef) * 92))}%`;
   document.getElementById('bar-export').style.width = `92%`;
 
-  document.getElementById('rot-cut-badge').textContent = `Loss: ${Math.round(info.rotMid * 100)}% → ${Math.round(info.rotOf * 100)}%`;
+  const t = I18N[curLang];
+  document.getElementById('rot-cut-badge').textContent = `${t.lossWord}: ${Math.round(info.rotMid * 100)}% → ${Math.round(info.rotOf * 100)}%`;
   document.getElementById('lot-code-badge').textContent = `LOT-${info.code}-2026-W52`;
 
   // Pool stats
@@ -895,14 +1026,14 @@ function renderCropEverything() {
   document.getElementById('pool-tons').textContent = `${totalCommitted} t`;
   document.getElementById('pool-pct').textContent = `${pct}%`;
   document.getElementById('pool-bar').style.width = `${pct}%`;
-  document.getElementById('pool-meta').textContent = `${fCnt} farmer(s) in ${info.cluster} · ${gradedT} t graded Grade-A`;
+  document.getElementById('pool-meta').textContent = `${fCnt} ${t.farmersIn} ${info.cluster} · ${gradedT} t ${t.gradedA}`;
 
   // Checklist
   document.getElementById('chk-spec-sub').textContent = `IoT QC Target: ${info.moistSpec} (~${info.kgCrate} kg / crate)`;
   document.getElementById('checklist-items').innerHTML = info.steps.map((st, idx) => `
     <label class="chk-item">
       <input type="checkbox" ${idx === 0 ? 'checked' : ''}>
-      <span><strong>Step ${idx + 1}:</strong> ${escapeHtml(st)}</span>
+      <span><strong>${escapeHtml(t.stepWord)} ${idx + 1}:</strong> ${escapeHtml(st)}</span>
     </label>
   `).join('');
 
@@ -941,13 +1072,14 @@ function renderCalculator() {
   const extra = Math.max(0, cashOf - cashMid);
   const crates = Math.max(1, Math.ceil(kg / info.kgCrate));
 
-  document.getElementById('calc-ton-lbl').textContent = `${tons} Tonnes (${kg.toLocaleString('en-IN')} kg)`;
+  const t = I18N[curLang];
+  document.getElementById('calc-ton-lbl').textContent = `${tons} ${t.tonnesWord} (${kg.toLocaleString('en-IN')} kg)`;
   document.getElementById('calc-alone-inr').textContent = `₹${cashMid.toLocaleString('en-IN')}`;
-  document.getElementById('calc-alone-meta').textContent = `${salableMidKg.toLocaleString('en-IN')} kg net paid @ ₹${info.mandi}/kg (~${Math.round(info.rotMid * 100)}% rot/deduction)`;
+  document.getElementById('calc-alone-meta').textContent = `${salableMidKg.toLocaleString('en-IN')} kg @ ₹${info.mandi}/kg (~${Math.round(info.rotMid * 100)}% ${t.lossWord})`;
   document.getElementById('calc-of-inr').textContent = `₹${cashOf.toLocaleString('en-IN')}`;
-  document.getElementById('calc-of-meta').textContent = `${salableOfKg.toLocaleString('en-IN')} kg Grade-A @ ₹${info.target}/kg (only ${Math.round(info.rotOf * 100)}% loss)`;
-  document.getElementById('calc-extra-inr').textContent = `+₹${extra.toLocaleString('en-IN')} Extra`;
-  document.getElementById('calc-saved-kg').innerHTML = `<strong>${savedKg.toLocaleString('en-IN')} kg</strong> crop saved from rotting<br><span>~${crates} ventilated mesh crates</span>`;
+  document.getElementById('calc-of-meta').textContent = `${salableOfKg.toLocaleString('en-IN')} kg Grade-A @ ₹${info.target}/kg (${Math.round(info.rotOf * 100)}% ${t.lossWord})`;
+  document.getElementById('calc-extra-inr').textContent = `+₹${extra.toLocaleString('en-IN')} ${t.extraWord}`;
+  document.getElementById('calc-saved-kg').innerHTML = `<strong>${savedKg.toLocaleString('en-IN')} kg</strong> ${escapeHtml(t.savedCrop)}<br><span>~${crates} ${escapeHtml(t.cratesWord)}</span>`;
 }
 
 async function loadWeatherForCrop() {
@@ -1022,9 +1154,11 @@ async function loadWeatherForCrop() {
   document.getElementById('weather-headline').textContent = (weather.status === 'HOLD_RAIN_RISK' ? '🔴 ' : (weather.status === 'CAUTION_SHADE_COVER' ? '🟡 ' : '🟢 ')) + weather.headline;
   document.getElementById('weather-tip').textContent = weather.actionTip;
 
+  const locMap = { en: 'en-IN', hi: 'hi-IN', as: 'as-IN', bn: 'bn-IN' };
+  const tW = I18N[curLang];
   document.getElementById('weather-days').innerHTML = (weather.days || []).slice(0, 5).map((d, idx) => {
     const dtObj = new Date(d.date + 'T00:00:00');
-    const lbl = idx === 0 ? 'Today' : dtObj.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric' });
+    const lbl = idx === 0 ? tW.todayWord : dtObj.toLocaleDateString(locMap[curLang] || 'en-IN', { weekday: 'short', day: 'numeric' });
     return `
       <div class="day-card">
         <div class="day-lbl">${escapeHtml(lbl)}</div>
@@ -1174,15 +1308,16 @@ function lookupFarmer() {
   if (gradeLog) {
     setJourneyStage(5);
     const estPay = Math.round(Number(gradeLog.weight_kg) * info.target);
+    const tR = I18N[curLang];
     slot.innerHTML = `
       <div class="pass-card">
-        <div style="font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:0.85">✓ Verified 48-Hr Village QC Receipt · ${escapeHtml(gradeLog.lot_code)}</div>
+        <div style="font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:0.85">${escapeHtml(tR.rcptHead)} · ${escapeHtml(gradeLog.lot_code)}</div>
         <div style="font-size:19px;font-weight:700;margin:4px 0">${escapeHtml(found.name)} (${escapeHtml(found.farmer_code)})</div>
         <div class="pass-grid">
-          <div><strong>Verified Net Weight</strong><br>${Number(gradeLog.weight_kg).toLocaleString('en-IN')} kg (${escapeHtml(gradeLog.crate_count)} crates)</div>
-          <div><strong>Digital Moisture &amp; Grade</strong><br>${escapeHtml(gradeLog.moisture_pct)}% · ${escapeHtml(gradeLog.grade)}</div>
-          <div><strong>Inspected By</strong><br>Agent ${escapeHtml(gradeLog.agent_name)}</div>
-          <div><strong>Direct Buyer Settlement</strong><br>₹${estPay.toLocaleString('en-IN')} (@ ₹${info.target}/kg)</div>
+          <div><strong>${escapeHtml(tR.rcptWeight)}</strong><br>${Number(gradeLog.weight_kg).toLocaleString('en-IN')} kg (${escapeHtml(gradeLog.crate_count)} crates)</div>
+          <div><strong>${escapeHtml(tR.rcptMoist)}</strong><br>${escapeHtml(gradeLog.moisture_pct)}% · ${escapeHtml(gradeLog.grade)}</div>
+          <div><strong>${escapeHtml(tR.rcptAgent)}</strong><br>${escapeHtml(gradeLog.agent_name)}</div>
+          <div><strong>${escapeHtml(tR.rcptPay)}</strong><br>₹${estPay.toLocaleString('en-IN')} (@ ₹${info.target}/kg)</div>
         </div>
       </div>`;
   } else {
@@ -1319,15 +1454,19 @@ function toggleVoiceSummary() {
   window.speechSynthesis.speak(utter);
 }
 
-/* Pitch Deck PIN 4488 Modal */
+/* Pitch Deck PIN Modal */
 function openDeckModal() {
   const authed = localStorage.getItem('of_deck_auth') === '4488' || localStorage.getItem('of_ops_auth') === '4488';
   document.getElementById('dm-err').style.display = 'none';
   document.getElementById('dm-pin').value = '';
   if (authed) {
+    document.getElementById('dm-title').textContent = 'Select Pitch Deck';
+    document.getElementById('dm-sub').textContent = 'Opens cleanly in a standalone presentation tab.';
     document.getElementById('dm-pin-wrap').style.display = 'none';
     document.getElementById('dm-links').style.display = 'flex';
   } else {
+    document.getElementById('dm-title').textContent = 'Unlock Pitch Deck';
+    document.getElementById('dm-sub').textContent = 'Enter the 4-digit access code to open the standalone presentation.';
     document.getElementById('dm-pin-wrap').style.display = 'block';
     document.getElementById('dm-links').style.display = 'none';
     setTimeout(() => document.getElementById('dm-pin').focus(), 60);
@@ -1338,6 +1477,8 @@ function closeDeckModal() { document.getElementById('deck-modal').classList.remo
 function verifyDeckPin() {
   if (document.getElementById('dm-pin').value.trim() === '4488') {
     localStorage.setItem('of_deck_auth', '4488');
+    document.getElementById('dm-title').textContent = 'Select Pitch Deck';
+    document.getElementById('dm-sub').textContent = 'Opens cleanly in a standalone presentation tab.';
     document.getElementById('dm-pin-wrap').style.display = 'none';
     document.getElementById('dm-links').style.display = 'flex';
   } else {

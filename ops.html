@@ -188,11 +188,19 @@ tr:last-child td{border-bottom:none}
   .quick-grid{grid-template-columns:1fr}
   .status-pill.hide-sm{display:none}
 }
+.show-xs{display:none}
 @media(max-width:820px){
   .sidebar{display:none}
   .mobile-nav{display:flex}
-  .content{padding:16px 14px 86px}
-  .topbar{padding:0 14px}
+  .content{padding:16px 14px 104px}
+  .topbar{height:auto;min-height:56px;padding:10px 14px;flex-wrap:wrap;gap:8px}
+  .tb-left{flex:1 1 auto;min-width:0;gap:8px}
+  .tb-title{font-size:15px;overflow:hidden;text-overflow:ellipsis}
+  .region-sel{min-height:38px;max-width:130px;font-size:12px}
+  .tb-right{gap:6px;flex-shrink:0}
+  .tb-right .btn{min-height:38px;padding:6px 10px;font-size:12px}
+  .hide-xs{display:none}
+  .show-xs{display:inline-flex}
   .f-row{grid-template-columns:1fr}
 }
 
@@ -254,8 +262,7 @@ tr:last-child td{border-bottom:none}
     </nav>
 
     <div class="sb-foot">
-      <button class="sb-link" onclick="openDeckModal()">🔒 Pitch Deck (PIN 4488)</button>
-      <a class="sb-link" href="landing.html">▶ Overview &amp; 1080p Film</a>
+      <button class="sb-link" onclick="openDeckModal()">🔒 Pitch Deck</button>
     </div>
   </aside>
 
@@ -277,9 +284,10 @@ tr:last-child td{border-bottom:none}
       <div class="tb-right">
         <span class="status-pill hide-sm" id="db-pill"><span class="dot"></span>DB: Checking</span>
         <span class="status-pill hide-sm" id="wa-pill"><span class="dot"></span>WA: Checking</span>
-        <button class="btn" onclick="loadWorkspace()">Refresh</button>
+        <a href="index.html" class="btn show-xs" aria-label="Farmer App">🌾</a>
+        <button class="btn" onclick="loadWorkspace()" aria-label="Refresh"><span class="hide-xs">Refresh</span><span class="show-xs">↻</span></button>
         <button class="btn" id="pwa-install-btn" onclick="installDesktopApp()" style="display:none;background:var(--teal-soft);color:var(--teal);border-color:var(--teal-border)">⬇ Install App</button>
-        <button class="btn btn-teal" onclick="openOnboardDrawer()">+ Onboard Farmer</button>
+        <button class="btn btn-teal" onclick="openOnboardDrawer()">+ <span class="hide-xs">Onboard Farmer</span><span class="show-xs">Onboard</span></button>
       </div>
     </header>
 
@@ -329,7 +337,7 @@ tr:last-child td{border-bottom:none}
             <div class="card-head">
               <div>
                 <div class="card-title">20t Export Lot Readiness</div>
-                <div class="card-sub">Live farmer commitments vs. graded tonnage</div>
+                <div class="card-sub" id="ov-lots-sub">Farmer commitments vs. graded tonnage</div>
               </div>
               <button class="btn" onclick="switchView('lots')">View All Lots</button>
             </div>
@@ -355,12 +363,11 @@ tr:last-child td{border-bottom:none}
           <div class="card-head">
             <div>
               <div class="card-title">Farmers Registry</div>
-              <div class="card-sub">Merged live Supabase registry + browser-local onboarding fallback.</div>
+              <div class="card-sub" id="farmers-sub">Farmer records synced with local device fallback.</div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button class="btn" onclick="exportFarmersCsv()">Export CSV</button>
-              <button class="btn" id="pwa-install-btn" onclick="installDesktopApp()" style="display:none;background:var(--teal-soft);color:var(--teal);border-color:var(--teal-border)">⬇ Install App</button>
-        <button class="btn btn-teal" onclick="openOnboardDrawer()">+ Onboard Farmer</button>
+              <button class="btn btn-teal" onclick="openOnboardDrawer()">+ Onboard Farmer</button>
             </div>
           </div>
           <div class="search-bar">
@@ -498,7 +505,7 @@ tr:last-child td{border-bottom:none}
             <div class="card-head">
               <div>
                 <div class="card-title">Recent Grading Logs</div>
-                <div class="card-sub">Synced with Supabase + local device mirror</div>
+                <div class="card-sub" id="grading-sub">Village QC inspections &amp; local device mirror</div>
               </div>
               <span class="tag indigo" id="g-count-tag">0 logs</span>
             </div>
@@ -656,15 +663,15 @@ tr:last-child td{border-bottom:none}
   <div class="modal">
     <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:6px">Protected Action</div>
     <h3 id="pin-modal-title" style="font-size:20px;font-weight:700;color:var(--ink)">Enter Ops PIN</h3>
-    <p id="pin-modal-sub" style="font-size:13px;color:var(--ink2);margin-top:4px">Enter the 4-digit PIN (4488) to continue.</p>
+    <p id="pin-modal-sub" style="font-size:13px;color:var(--ink2);margin-top:4px">Enter your 4-digit access code to continue.</p>
     <div id="pin-entry-block">
       <input id="pin-input" class="pin-in" type="password" maxlength="4" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter')submitPinModal()">
       <div id="pin-err" style="font-size:12px;color:var(--red);margin-bottom:10px;display:none">Incorrect PIN.</div>
       <button class="btn btn-pri" style="width:100%;justify-content:center;padding:11px" onclick="submitPinModal()">Unlock →</button>
     </div>
     <div id="deck-choice-block" style="display:none;flex-direction:column;gap:8px;margin-top:14px">
-      <button class="btn btn-teal" style="width:100%;justify-content:center;padding:12px" onclick="openDeckUrl('deck-stpi.html#4488')">STPI IGNITE CoE (Dehradun) Deck · 15 Slides →</button>
-      <button class="btn btn-pri" style="width:100%;justify-content:center;padding:12px" onclick="openDeckUrl('deck.html#4488')">General v7 Investor Deck · 13 Slides →</button>
+      <button class="btn btn-teal" style="width:100%;justify-content:center;padding:12px" onclick="openDeckUrl('deck-stpi.html#4488')">STPI IGNITE CoE (Dehradun) Deck →</button>
+      <button class="btn btn-pri" style="width:100%;justify-content:center;padding:12px" onclick="openDeckUrl('deck.html#4488')">General v7 Investor Deck →</button>
     </div>
     <button class="btn" style="width:100%;justify-content:center;margin-top:8px" onclick="closePinModal()">Cancel</button>
   </div>
@@ -904,6 +911,15 @@ async function loadWorkspace() {
   waPill.innerHTML = `<span class="dot"></span>${workspace.whatsappConnected ? 'WA: Live' : 'WA: Fallback'}`;
   document.getElementById('ov-mode-tag').textContent = workspace.dbConnected ? 'Live Supabase' : 'Demo Mode';
   document.getElementById('ov-mode-tag').className = 'tag ' + (workspace.dbConnected ? '' : 'warn');
+  document.getElementById('ov-lots-sub').textContent = workspace.dbConnected
+    ? 'Live Supabase farmer commitments vs. graded tonnage'
+    : 'Demo preview · local commitments merged on this device';
+  document.getElementById('farmers-sub').textContent = workspace.dbConnected
+    ? 'Live Supabase farmer registry + browser-local fallback.'
+    : 'Demo preview dataset + farmers onboarded on this device.';
+  document.getElementById('grading-sub').textContent = workspace.dbConnected
+    ? 'Live Supabase QC logs + local device mirror'
+    : 'Demo preview logs + inspections logged on this device';
 
   renderAll();
 }

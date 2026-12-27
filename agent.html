@@ -28,13 +28,13 @@
 body{background:var(--canvas);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-bottom:48px}
 a{color:inherit;text-decoration:none}
 
-.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.brand{font-weight:700;font-size:15.5px;letter-spacing:-0.02em;display:flex;align-items:center;gap:8px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:11px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;letter-spacing:-0.03em;display:inline-flex;align-items:center}
 .brand em{font-style:normal;color:var(--teal)}
-.pill{font-size:11px;font-weight:600;padding:3px 10px;border-radius:100px;background:var(--indigo-soft);color:var(--ink)}
+.pill{font-size:11px;font-weight:600;padding:3px 10px;border-radius:100px;background:var(--indigo-soft);color:var(--ink);margin-left:8px}
 .pill.live{background:var(--teal-soft);color:var(--teal)}
 .nav-links{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-.link-btn{font-size:12px;font-weight:600;color:var(--ink2);padding:6px 12px;border-radius:100px;border:1px solid var(--line);background:#FFFFFF}
+.link-btn{font-size:12.5px;font-weight:600;color:var(--ink2);padding:8px 13px;min-height:40px;border-radius:100px;border:1px solid var(--line);background:#FFFFFF;display:inline-flex;align-items:center;white-space:nowrap}
 .link-btn:hover{background:var(--indigo-soft);color:var(--ink)}
 .link-btn.active{background:var(--teal-soft);color:var(--teal);border-color:var(--teal-border)}
 
@@ -48,7 +48,7 @@ h1{font-size:28px;font-weight:700;letter-spacing:-0.03em;line-height:1.1;margin-
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .field{display:flex;flex-direction:column;gap:5px;margin-bottom:13px}
 .field label{font-size:11.5px;font-weight:600;color:var(--ink2)}
-.field input,.field select,.field textarea{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:#FFFFFF;color:var(--ink);font-size:14px;font-family:var(--font);outline:none;transition:border-color .15s}
+.field input,.field select,.field textarea{width:100%;min-height:44px;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:#FFFFFF;color:var(--ink);font-size:14px;font-family:var(--font);outline:none;transition:border-color .15s}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,0.08)}
 .field textarea{resize:vertical;min-height:66px}
 
@@ -88,7 +88,10 @@ h1{font-size:28px;font-weight:700;letter-spacing:-0.03em;line-height:1.1;margin-
 .pin-in{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);font-size:24px;font-weight:600;letter-spacing:.4em;text-align:center;margin:16px 0 12px;color:var(--ink);font-family:var(--font);outline:none}
 .pin-in:focus{border-color:var(--teal)}
 
-@media(max-width:480px){
+@media(max-width:560px){
+  .topbar{position:relative;padding:10px 14px}
+  .nav-links{width:100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .nav-links::-webkit-scrollbar{display:none}
   .grid-2{grid-template-columns:1fr}
   .card{padding:18px}
 }
@@ -100,7 +103,7 @@ h1{font-size:28px;font-weight:700;letter-spacing:-0.03em;line-height:1.1;margin-
   <div class="pin-box">
     <span class="eyebrow">OneFarm Field Ops</span>
     <h2 style="font-size:22px;font-weight:700;letter-spacing:-0.02em;margin-bottom:6px">48-Hr Grading Access</h2>
-    <p style="font-size:13px;color:var(--ink2)">Enter your 4-digit ops PIN (4488) to log village QC inspections.</p>
+    <p style="font-size:13px;color:var(--ink2)">Enter your 4-digit ops PIN to log village QC inspections.</p>
     <input id="pin-in" class="pin-in" type="password" maxlength="4" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter')unlockOps()">
     <div id="pin-err" style="font-size:12px;color:var(--red);margin-bottom:10px;display:none">Incorrect PIN.</div>
     <button class="btn btn-teal" onclick="unlockOps()">Unlock Grading Form</button>
@@ -176,7 +179,7 @@ h1{font-size:28px;font-weight:700;letter-spacing:-0.03em;line-height:1.1;margin-
     <div class="grid-2">
       <div class="field">
         <label for="grade">QC Grade</label>
-        <select id="grade" required>
+        <select id="grade" required onchange="checkGradeOverride()">
           <option value="A-Export">A-Export (Premium / NERAMAC)</option>
           <option value="B-Domestic">B-Domestic (Wholesale)</option>
           <option value="C-Reject">C-Reject (Sorted Out)</option>
@@ -187,6 +190,7 @@ h1{font-size:28px;font-weight:700;letter-spacing:-0.03em;line-height:1.1;margin-
         <input id="crate-count" type="number" min="0" step="1" required placeholder="Auto-calculated" value="0">
       </div>
     </div>
+    <div id="grade-warn" class="qc-meter warn" style="display:none;margin-top:-4px"></div>
 
     <div class="grid-2">
       <div class="field">
@@ -310,12 +314,35 @@ function onCropOrMeterChange() {
     document.getElementById('grade').value = 'A-Export';
   } else if ((m >= spec.min - 2 && m < spec.min) || (m > spec.max && m <= spec.borderMax)) {
     box.className = 'qc-meter warn';
-    box.textContent = `⚠ BORDERLINE MOISTURE (${m}% vs ${spec.min}–${spec.max}%). Cure 12–24 hrs in ventilated shade before dispatch.`;
+    box.textContent = `⚠ BORDERLINE MOISTURE (${m}% vs ${spec.min}–${spec.max}%). Cure 12–24 hrs in ventilated shade — suggested Grade B-Domestic.`;
+    document.getElementById('grade').value = 'B-Domestic';
   } else {
     box.className = 'qc-meter risk';
-    box.textContent = m > spec.borderMax
-      ? `✕ HIGH ROT RISK (${m}% > ${spec.borderMax}%). Hold sealing & dry on ventilated racks immediately.`
-      : `⚠ OVER-DRIED (${m}% < ${spec.min - 2}%). Route to dehydration / powder processing lot.`;
+    if (m > spec.borderMax) {
+      box.textContent = `✕ HIGH ROT RISK (${m}% > ${spec.borderMax}%). Hold sealing & dry immediately — auto-set to Grade C-Reject.`;
+      document.getElementById('grade').value = 'C-Reject';
+    } else {
+      box.textContent = `⚠ OVER-DRIED (${m}% < ${spec.min - 2}%). Route to dehydration / powder lot — auto-set to Grade B-Domestic.`;
+      document.getElementById('grade').value = 'B-Domestic';
+    }
+  }
+  checkGradeOverride();
+}
+
+function checkGradeOverride() {
+  const warn = document.getElementById('grade-warn');
+  const raw = document.getElementById('moisture-pct').value;
+  if (raw === '') { warn.style.display = 'none'; return; }
+  const crop = document.getElementById('crop').value;
+  const spec = SPECS[crop] || SPECS['Karbi Anglong Ginger'];
+  const m = Number(raw);
+  const grade = document.getElementById('grade').value;
+  const outOfSpec = m < spec.min || m > spec.max;
+  if (outOfSpec && grade === 'A-Export') {
+    warn.style.display = 'block';
+    warn.textContent = `⚠ Grade Override Warning: Moisture (${m}%) is outside Grade-A spec (${spec.min}–${spec.max}%). Document justification in Inspection Notes before saving.`;
+  } else {
+    warn.style.display = 'none';
   }
 }
 
