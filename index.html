@@ -15,7 +15,7 @@
   --surface:#FFFFFF;
   --ink:#1E1B4B;
   --ink2:#475569;
-  --muted:#94A3B8;
+  --muted:#64748B;
   --line:#E2E8F0;
   --line-soft:#F1F5F9;
   --teal:#0F766E;
@@ -34,14 +34,14 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{min-height:100%;max-width:100%;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-body{background:var(--canvas);color:var(--ink);font-family:var(--font);padding-bottom:84px}
+body{background:var(--canvas);color:var(--ink);font-family:var(--font);padding-bottom:84px;line-height:1.5}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font-family:var(--font)}
 
-/* Frosted Top Header */
+/* Minimal Top Bar */
 .topbar{position:sticky;top:0;z-index:80;background:rgba(255,255,255,0.92);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
-.tb-inner{max-width:1160px;margin:0 auto;padding:11px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand-wrap{display:flex;align-items:center;gap:10px}
+.tb-inner{max-width:1080px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand-btn{display:inline-flex;align-items:center;gap:9px;background:none;border:none;cursor:pointer;padding:0;color:var(--ink)}
 .brand{font-weight:700;font-size:19px;letter-spacing:-0.03em;color:var(--ink)}
 .brand em{font-style:normal;color:var(--teal)}
 .brand-tag{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:100px;background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal-border)}
@@ -54,69 +54,112 @@ button,input,select,textarea{font-family:var(--font)}
 .role-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .r-pill{font-size:12.5px;font-weight:600;padding:7px 13px;min-height:36px;border-radius:100px;border:1px solid var(--line);background:#FFFFFF;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .15s;white-space:nowrap}
 .r-pill:hover{background:var(--indigo-soft);color:var(--ink);border-color:var(--indigo-border)}
-.r-pill.on{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
 
-/* Container */
-.wrap{max-width:1160px;margin:0 auto;padding:24px 18px 32px}
+/* Main Canvas */
+.wrap{max-width:920px;margin:0 auto;padding:32px 20px 36px}
 
-/* Hero Strip */
-.hero{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px 28px;margin-bottom:20px;box-shadow:0 8px 30px rgba(30,27,75,0.03)}
-.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:20px}
-.eyebrow{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:6px;display:block}
-.hero h1{font-size:clamp(24px,3.2vw,34px);font-weight:700;letter-spacing:-0.03em;line-height:1.12;color:var(--ink)}
-.hero h1 em{font-style:normal;color:var(--teal)}
-.hero-sub{font-size:14.5px;color:var(--ink2);margin-top:8px;max-width:650px;line-height:1.55}
+/* === VIEW 0: OPENAI-STYLE SERENE HOME CANVAS === */
+.home-hero{text-align:center;max-width:740px;margin:0 auto 28px}
+.crop-pill-wrap{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:100px;padding:5px 8px 5px 14px;margin-bottom:20px;box-shadow:0 2px 10px rgba(30,27,75,0.03);max-width:100%}
+.crop-pill-lbl{font-size:12px;font-weight:600;color:var(--teal);white-space:nowrap}
+.crop-pill-sel{border:none;background:transparent;color:var(--ink);font-size:13.5px;font-weight:700;outline:none;cursor:pointer;padding:6px 6px 6px 0;max-width:100%;text-overflow:ellipsis}
 
-.voice-btn{padding:11px 18px;min-height:44px;border-radius:100px;border:1px solid var(--teal-border);background:var(--teal-soft);color:var(--teal);font-size:13.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .15s;white-space:nowrap}
+.home-hero h1{font-size:clamp(28px,4.2vw,42px);font-weight:700;letter-spacing:-0.035em;line-height:1.12;color:var(--ink);margin-bottom:10px}
+.home-hero h1 em{font-style:normal;color:var(--teal)}
+.home-hero p{font-size:15.5px;color:var(--ink2);max-width:580px;margin:0 auto 24px;line-height:1.55}
+
+/* Centered OpenAI-Style Prompt Box */
+.prompt-box{background:var(--surface);border:1.5px solid var(--line);border-radius:24px;padding:14px 16px 12px;box-shadow:0 12px 36px rgba(30,27,75,0.055);transition:border-color .16s,box-shadow .16s;text-align:left}
+.prompt-box:focus-within{border-color:var(--teal);box-shadow:0 14px 40px rgba(15,118,110,0.09)}
+.prompt-input{width:100%;border:none;outline:none;font-size:16px;color:var(--ink);background:transparent;padding:6px 4px 12px;line-height:1.45}
+.prompt-input::placeholder{color:#94A3B8}
+.prompt-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--line-soft)}
+.prompt-hints{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.p-hint{font-size:12px;font-weight:600;padding:6px 11px;min-height:34px;border-radius:100px;background:var(--canvas);color:var(--ink2);border:1px solid var(--line);cursor:pointer;transition:all .15s}
+.p-hint:hover{background:var(--teal-soft);color:var(--teal);border-color:var(--teal-border)}
+.prompt-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+
+.voice-btn{padding:8px 14px;min-height:40px;border-radius:100px;border:1px solid var(--teal-border);background:var(--teal-soft);color:var(--teal);font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .15s;white-space:nowrap}
 .voice-btn:hover{background:var(--teal);color:#FFFFFF;border-color:var(--teal)}
 .voice-btn.speaking{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
 
-.selector-bar{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;padding-top:18px;border-top:1px solid var(--line-soft)}
-.sel-box{min-width:0}
-.sel-box label{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:6px}
-.big-select{width:100%;max-width:100%;min-height:46px;padding:11px 14px;border-radius:13px;border:1.5px solid var(--line);background:#FFFFFF;color:var(--ink);font-size:15px;font-weight:600;outline:none;cursor:pointer;text-overflow:ellipsis}
-.big-select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,0.09)}
-
-.lookup-row{display:flex;gap:8px;min-width:0}
-.lookup-in{flex:1;min-width:0;max-width:100%;min-height:46px;padding:11px 14px;border-radius:13px;border:1.5px solid var(--line);font-size:14px;color:var(--ink);outline:none}
-.lookup-in:focus{border-color:var(--teal)}
-.btn{padding:11px 16px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#FFFFFF;color:var(--ink);font-size:13.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:all .15s;white-space:nowrap}
+.btn{padding:10px 16px;min-height:42px;border-radius:12px;border:1px solid var(--line);background:#FFFFFF;color:var(--ink);font-size:13.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:all .15s;white-space:nowrap}
 .btn:hover{background:var(--indigo-soft);border-color:var(--indigo-border)}
+.btn-round{border-radius:100px;padding:8px 18px}
 .btn-teal{background:var(--teal);color:#FFFFFF;border-color:var(--teal)}
 .btn-teal:hover{background:#0D635C;border-color:#0D635C}
 .btn-pri{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
 .btn-pri:hover{background:#312E81;border-color:#312E81}
 .btn:disabled{opacity:0.6;cursor:not-allowed}
 
-.demo-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
-.demo-chip{font-size:11.5px;font-weight:600;padding:5px 11px;min-height:32px;border-radius:100px;background:var(--line-soft);color:var(--ink2);border:1px solid var(--line);cursor:pointer}
-.demo-chip:hover{background:var(--indigo-soft);color:var(--ink)}
+/* 5 Capability Cards Grid */
+.cap-section-lbl{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;margin:28px 0 14px}
+.cap-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.cap-card{grid-column:span 2;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;text-align:left;cursor:pointer;transition:all .18s;display:flex;flex-direction:column;justify-content:space-between;gap:12px;box-shadow:0 4px 16px rgba(30,27,75,0.025)}
+.cap-card.wide{grid-column:span 3}
+.cap-card:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:0 12px 28px rgba(15,118,110,0.08)}
+.cap-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.cap-ico{width:38px;height:38px;border-radius:12px;background:var(--teal-soft);border:1px solid var(--teal-border);display:grid;place-items:center;font-size:18px;flex-shrink:0}
+.cap-arrow{color:var(--muted);font-size:16px;font-weight:600;transition:transform .15s,color .15s}
+.cap-card:hover .cap-arrow{color:var(--teal);transform:translateX(3px)}
+.cap-title{font-size:16px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin-bottom:4px}
+.cap-desc{font-size:13px;color:var(--ink2);line-height:1.45}
+.cap-live{font-size:12px;font-weight:700;color:var(--teal);background:var(--teal-soft);border:1px solid var(--teal-border);padding:5px 10px;border-radius:10px;display:inline-flex;align-items:center;gap:6px;width:fit-content;max-width:100%}
 
-/* Main 2-Column Farmer Grid */
-.main-grid{display:grid;grid-template-columns:1.08fr 0.92fr;gap:20px;align-items:start}
-.main-grid > *{min-width:0}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px 24px;margin-bottom:18px;box-shadow:0 4px 18px rgba(30,27,75,0.025)}
+/* Below-the-Fold "How It Works" Strip + 1080p Film */
+.hiw-section{margin-top:44px;padding-top:34px;border-top:1px solid var(--line)}
+.hiw-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:6px;display:block}
+.hiw-title{font-size:24px;font-weight:700;letter-spacing:-0.025em;color:var(--ink)}
+.hiw-sub{font-size:14px;color:var(--ink2);margin-top:4px;max-width:560px}
+
+.hiw-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
+.hiw-step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px 14px}
+.hiw-n{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--teal);margin-bottom:5px}
+.hiw-step h4{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.hiw-step p{font-size:12px;color:var(--ink2);line-height:1.45}
+
+.film-drawer{display:none;background:#0F172A;border-radius:20px;padding:14px;margin-bottom:18px;box-shadow:0 18px 44px rgba(15,23,42,0.14)}
+.film-drawer.open{display:block}
+.film-drawer video{width:100%;max-height:480px;border-radius:12px;display:block;background:#000}
+
+/* === FOCUSED WORKSPACE SHELL (PROGRESSIVE DISCLOSURE) === */
+.ws-shell{display:none;max-width:780px;margin:0 auto;animation:fadeUp .18s ease}
+.ws-shell.open{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.ws-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.ws-tabs{display:flex;align-items:center;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px;max-width:100%}
+.ws-tabs::-webkit-scrollbar{display:none}
+.ws-tab{font-size:12.5px;font-weight:600;padding:8px 13px;min-height:38px;border-radius:100px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .15s}
+.ws-tab:hover{background:var(--indigo-soft);color:var(--ink);border-color:var(--indigo-border)}
+.ws-tab.on{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
+
+.ws-crop-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:16px}
+.ws-pane{display:none}
+.ws-pane.on{display:block}
+
+/* Cards & Workspace Internals */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:16px;box-shadow:0 4px 18px rgba(30,27,75,0.025)}
 .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:16px;flex-wrap:wrap}
-.card-title{font-size:17.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink)}
-.card-sub{font-size:13px;color:var(--ink2);margin-top:3px;line-height:1.45}
+.card-title{font-size:18px;font-weight:700;letter-spacing:-0.02em;color:var(--ink)}
+.card-sub{font-size:13.5px;color:var(--ink2);margin-top:3px;line-height:1.45}
 
 .badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:100px;background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal-border);white-space:nowrap}
 .badge.indigo{background:var(--indigo-soft);color:var(--ink);border-color:var(--indigo-border)}
-.badge.amber{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-border)}
-.badge.red{background:var(--red-soft);color:var(--red);border-color:var(--red-border)}
 
-/* 1. 3-Number Price Bars */
+/* Price Signal Bars */
 .p-row{margin-bottom:14px}
 .p-row:last-of-type{margin-bottom:0}
 .p-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;gap:10px}
-.p-lbl{font-size:13px;font-weight:600;color:var(--ink2);min-width:0}
+.p-lbl{font-size:13.5px;font-weight:600;color:var(--ink2);min-width:0}
 .p-val{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;flex-shrink:0}
 .p-track{height:12px;background:var(--line-soft);border-radius:100px;overflow:hidden}
 .p-fill{height:100%;border-radius:100px;transition:width .35s ease}
-.p-highlight{background:var(--teal-soft);border:1.5px solid var(--teal-border);border-radius:14px;padding:12px 14px;margin:12px 0}
-.trust-note{margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:12px;color:var(--ink2);display:flex;align-items:center;gap:8px;line-height:1.45}
+.p-highlight{background:var(--teal-soft);border:1.5px solid var(--teal-border);border-radius:14px;padding:14px;margin:12px 0}
+.trust-note{margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:12.5px;color:var(--ink2);display:flex;align-items:flex-start;gap:8px;line-height:1.45}
 
-/* 2. Earnings & Rot-Savings Calculator */
+/* Calculator */
 .slider-wrap{background:var(--canvas);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
 .slider-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .ton-big{font-size:21px;font-weight:700;color:var(--teal);font-variant-numeric:tabular-nums}
@@ -128,12 +171,12 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .cmp-box.bad{background:var(--red-soft);border-color:var(--red-border)}
 .cmp-box.good{background:var(--teal-soft);border-color:var(--teal-border)}
 .cmp-tag{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;display:block}
-.cmp-amt{font-size:21px;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
-.cmp-meta{font-size:11.5px;color:var(--ink2);margin-top:4px;line-height:1.4}
-.gain-banner{background:linear-gradient(135deg,#1E1B4B 0%,#0F766E 100%);color:#FFFFFF;border-radius:15px;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.gain-big{font-size:23px;font-weight:700;letter-spacing:-0.02em}
+.cmp-amt{font-size:22px;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.cmp-meta{font-size:12px;color:var(--ink2);margin-top:4px;line-height:1.4}
+.gain-banner{background:linear-gradient(135deg,#1E1B4B 0%,#0F766E 100%);color:#FFFFFF;border-radius:15px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.gain-big{font-size:24px;font-weight:700;letter-spacing:-0.02em}
 
-/* 3. Live Open-Meteo Weather */
+/* Weather & Checklist */
 .weather-verdict{border-radius:15px;padding:15px 16px;margin-bottom:14px;border:1px solid var(--teal-border);background:var(--teal-soft)}
 .weather-verdict.warn{background:var(--amber-soft);border-color:var(--amber-border)}
 .weather-verdict.risk{background:var(--red-soft);border-color:var(--red-border)}
@@ -144,17 +187,26 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .day-lbl{font-size:11px;font-weight:600;color:var(--ink2);margin-bottom:4px}
 .day-temp{font-size:14.5px;font-weight:700;color:var(--ink)}
 .day-rain{font-size:11px;font-weight:600;color:var(--teal);margin-top:3px}
+.chk-item{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px;color:var(--ink);line-height:1.45;cursor:pointer}
+.chk-item:last-child{border-bottom:none;padding-bottom:0}
+.chk-item input{margin-top:3px;width:18px;height:18px;accent-color:var(--teal);flex-shrink:0}
 
-/* 4. 1-Tap Lot Commitment & 5-Step Journey */
+/* Lot Form & Receipt */
 .pool-box{background:var(--canvas);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px}
 .prog-track{height:10px;background:var(--indigo-soft);border-radius:100px;overflow:hidden;margin:8px 0 6px}
 .prog-fill{height:100%;background:var(--teal);border-radius:100px;transition:width .35s ease}
-
-.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.field{display:flex;flex-direction:column;gap:4px;margin-bottom:11px}
-.field label{font-size:11.5px;font-weight:600;color:var(--ink2)}
-.field input,.field select{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line);font-size:14px;color:var(--ink);background:#FFFFFF;outline:none}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.field label{font-size:12px;font-weight:600;color:var(--ink2)}
+.field input,.field select{width:100%;min-height:44px;padding:11px 12px;border-radius:11px;border:1px solid var(--line);font-size:14px;color:var(--ink);background:#FFFFFF;outline:none}
 .field input:focus,.field select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,0.08)}
+
+.lookup-row{display:flex;gap:8px;min-width:0}
+.lookup-in{flex:1;min-width:0;max-width:100%;min-height:46px;padding:11px 14px;border-radius:13px;border:1.5px solid var(--line);font-size:14.5px;color:var(--ink);outline:none;background:#FFFFFF}
+.lookup-in:focus{border-color:var(--teal)}
+.demo-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.demo-chip{font-size:12px;font-weight:600;padding:6px 12px;min-height:34px;border-radius:100px;background:var(--line-soft);color:var(--ink2);border:1px solid var(--line);cursor:pointer}
+.demo-chip:hover{background:var(--indigo-soft);color:var(--ink)}
 
 .journey{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line-soft)}
 .j-step{text-align:center;padding:8px 4px;border-radius:11px;background:var(--canvas);border:1px solid var(--line);font-size:11px;color:var(--muted);font-weight:600}
@@ -165,30 +217,28 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .j-step.curr .j-num{background:var(--ink);color:#FFFFFF}
 
 .pass-card{background:linear-gradient(135deg,#1E1B4B 0%,#0F766E 100%);color:#FFFFFF;border-radius:16px;padding:18px;margin-top:14px}
-.pass-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;margin-top:10px;opacity:0.95}
+.pass-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12.5px;margin-top:10px;opacity:0.95}
 
-/* 5. AI Crop Doctor & Zero-Rot Checklist */
-.chip-list{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
-.q-chip{font-size:12px;font-weight:600;padding:7px 12px;border-radius:100px;background:var(--indigo-soft);color:var(--ink);border:1px solid var(--indigo-border);cursor:pointer;text-align:left;transition:all .15s}
+/* AI Thread */
+.chip-list{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.q-chip{font-size:12.5px;font-weight:600;padding:8px 13px;min-height:36px;border-radius:100px;background:var(--indigo-soft);color:var(--ink);border:1px solid var(--indigo-border);cursor:pointer;text-align:left;transition:all .15s}
 .q-chip:hover{background:var(--teal-soft);color:var(--teal);border-color:var(--teal-border)}
-.ai-ans{background:var(--canvas);border:1px solid var(--line);border-radius:14px;padding:15px;font-size:13.5px;line-height:1.6;color:var(--ink);white-space:pre-line;margin-top:12px}
-
-.chk-item{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px;color:var(--ink);line-height:1.45;cursor:pointer}
-.chk-item:last-child{border-bottom:none;padding-bottom:0}
-.chk-item input{margin-top:3px;width:17px;height:17px;accent-color:var(--teal);flex-shrink:0}
+.ai-ans{background:var(--canvas);border:1px solid var(--line);border-radius:16px;padding:18px;font-size:14.5px;line-height:1.65;color:var(--ink);white-space:pre-line;margin-top:14px}
 
 /* Sticky Bottom WhatsApp Bar */
 .wa-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,0.95);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px 18px;z-index:70}
-.wa-bar-inner{max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.wa-bar-inner{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
 
 /* Pitch Deck PIN Modal */
 .modal-bg{position:fixed;inset:0;background:rgba(30,27,75,0.34);backdrop-filter:blur(8px);z-index:300;display:none;place-items:center;padding:20px}
 .modal-bg.open{display:grid}
-.modal{background:#FFFFFF;border:1px solid var(--line);border-radius:20px;padding:26px 24px;max-width:400px;width:100%;box-shadow:0 24px 64px rgba(30,27,75,0.18)}
+.modal{background:#FFFFFF;border:1px solid var(--line);border-radius:20px;padding:26px 24px;max-width:410px;width:100%;box-shadow:0 24px 64px rgba(30,27,75,0.18)}
 .pin-in{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);font-size:22px;font-weight:700;letter-spacing:.4em;text-align:center;margin:14px 0 10px;outline:none;color:var(--ink)}
 
-@media(max-width:920px){
-  .main-grid,.selector-bar{grid-template-columns:1fr}
+@media(max-width:820px){
+  .cap-grid{grid-template-columns:1fr 1fr}
+  .cap-card,.cap-card.wide{grid-column:span 1}
+  .hiw-steps{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:720px){
   .topbar{position:relative}
@@ -199,15 +249,16 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   .role-links{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
   .role-links::-webkit-scrollbar{display:none}
   .r-pill{min-height:40px;padding:8px 14px;flex-shrink:0}
-  .wrap{padding:14px 14px 28px}
+  .wrap{padding:20px 14px 32px}
 }
 @media(max-width:560px){
-  .compare-2,.f-grid{grid-template-columns:1fr}
+  .cap-grid,.compare-2,.f-grid,.hiw-steps{grid-template-columns:1fr}
   .lookup-row{flex-direction:column}
   .lookup-row .btn{width:100%}
   .days-strip{grid-template-columns:repeat(3,1fr)}
   .journey{grid-template-columns:1fr 1fr}
-  .hero,.card{padding:18px 16px;border-radius:18px}
+  .card{padding:18px 16px;border-radius:18px}
+  .prompt-box{padding:12px 14px}
   .wa-bar{padding:8px 14px}
   .wa-bar-inner span.hide-xs{display:none}
 }
@@ -215,13 +266,13 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 </head>
 <body>
 
-<!-- TOP HEADER -->
+<!-- MINIMAL TOP HEADER -->
 <header class="topbar">
   <div class="tb-inner">
-    <div class="brand-wrap">
-      <a href="index.html" class="brand">One<em>Farm</em></a>
+    <button class="brand-btn" onclick="openHome()" aria-label="OneFarm Home">
+      <span class="brand">One<em>Farm</em></span>
       <span class="brand-tag" id="ui-brand-tag">Farmer App</span>
-    </div>
+    </button>
 
     <div class="tb-controls">
       <div class="lang-group" role="group" aria-label="Language Switcher">
@@ -232,10 +283,8 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
       </div>
 
       <nav class="role-links">
-        <a href="index.html" class="r-pill on">🌾 <span id="nav-farmer">Farmer</span></a>
         <a href="agent.html" class="r-pill">📱 <span id="nav-agent">48-Hr Grading</span></a>
-        <a href="ops.html" class="r-pill">🧭 <span id="nav-ops">Ops &amp; Buyers</span></a>
-        <a href="landing.html" class="r-pill">▶ <span id="nav-film">Film</span></a>
+        <a href="ops.html" class="r-pill">🧭 <span id="nav-ops">Ops Desk</span></a>
         <button class="r-pill" id="pwa-install-btn" onclick="installDesktopApp()" style="display:none;background:var(--teal-soft);color:var(--teal);border-color:var(--teal-border)">⬇ Install App</button>
         <button class="r-pill" onclick="openDeckModal()">🔒 <span id="nav-deck">Deck</span></button>
       </nav>
@@ -244,23 +293,14 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 </header>
 
 <main class="wrap">
-  <!-- HERO: CROP & FARMER PASS SELECTOR + VOICE READ-ALOUD -->
-  <section class="hero">
-    <div class="hero-top">
-      <div>
-        <span class="eyebrow" id="ui-eyebrow">WhatsApp-Native Agri 4.0 · Zero Middleman</span>
-        <h1 id="ui-hero-title">Know the real price. <em>Cut rot. Sell direct.</em></h1>
-        <p class="hero-sub" id="ui-hero-sub">Weekly 3-number market signal, live village harvest weather, 48-hour grading, and direct NERAMAC &amp; export buyer linkage.</p>
-      </div>
-      <button class="voice-btn" id="voice-btn" onclick="toggleVoiceSummary()">
-        <span>🔊</span> <span id="ui-listen-btn">Listen in Voice</span>
-      </button>
-    </div>
-
-    <div class="selector-bar">
-      <div class="sel-box">
-        <label for="crop-sel" id="ui-crop-lbl">1. Choose Your Crop &amp; Hill Cluster</label>
-        <select id="crop-sel" class="big-select" onchange="onCropChange()">
+  <!-- ========================================================= -->
+  <!-- VIEW 0: OPENAI-STYLE SERENE HOME CANVAS                   -->
+  <!-- ========================================================= -->
+  <section id="home-canvas">
+    <div class="home-hero">
+      <div class="crop-pill-wrap">
+        <span class="crop-pill-lbl" id="ui-crop-pill-lbl">🌾 Crop:</span>
+        <select id="crop-sel" class="crop-pill-sel" onchange="onCropChange(this.value)" aria-label="Choose Your Crop">
           <option value="Karbi Anglong Ginger">Karbi Anglong Ginger · Assam (GI)</option>
           <option value="Queen Pineapple">Queen Pineapple · Tripura (GI)</option>
           <option value="Khasi Mandarin">Khasi Mandarin · Meghalaya (GI)</option>
@@ -273,25 +313,146 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
         </select>
       </div>
 
-      <div class="sel-box">
-        <label for="lookup-in" id="ui-lookup-lbl">2. Have a Farmer ID or Registered Mobile?</label>
-        <div class="lookup-row">
-          <input id="lookup-in" class="lookup-in" placeholder="e.g. OF-AS-205 or 9625597715" onkeydown="if(event.key==='Enter')lookupFarmer()">
-          <button class="btn btn-pri" onclick="lookupFarmer()" id="ui-lookup-btn">Check My Lot</button>
+      <h1 id="ui-hero-title">How can OneFarm help <em>your harvest today?</em></h1>
+      <p id="ui-hero-sub">Real weekly prices, live village weather, 48-hour grading, and direct NERAMAC &amp; export sales — zero middlemen.</p>
+
+      <!-- Centered OpenAI-Style Prompt & Voice Bar -->
+      <form class="prompt-box" onsubmit="submitHomePrompt(event)">
+        <input id="home-prompt-in" class="prompt-input" placeholder="Ask about today’s price, rain risk, moisture %, or NERAMAC payout..." autocomplete="off">
+        <div class="prompt-foot">
+          <div class="prompt-hints">
+            <button type="button" class="p-hint" onclick="askFromHome('weather')" id="hh-1">🌧️ Safe to harvest?</button>
+            <button type="button" class="p-hint" onclick="askFromHome('rot')" id="hh-2">🧺 Cut rot 30%→8%</button>
+            <button type="button" class="p-hint" onclick="askFromHome('buyer')" id="hh-3">🤝 Direct NERAMAC pay</button>
+          </div>
+          <div class="prompt-actions">
+            <button type="button" class="voice-btn" id="voice-btn" onclick="toggleVoiceSummary()">
+              <span>🔊</span> <span id="ui-listen-btn">Listen</span>
+            </button>
+            <button type="submit" class="btn btn-pri btn-round" id="home-ask-btn">Ask →</button>
+          </div>
         </div>
-        <div class="demo-chips">
-          <span style="font-size:11.5px;color:var(--muted)" id="ui-try-graded">Try graded pass:</span>
-          <button class="demo-chip" onclick="quickLoadFarmer('OF-AS-205')">OF-AS-205 (Assam Ginger)</button>
-          <button class="demo-chip" onclick="quickLoadFarmer('OF-UK-301')">OF-UK-301 (Uttarakhand)</button>
-        </div>
-      </div>
+      </form>
     </div>
+
+    <!-- 5 CLEAR CAPABILITY CARDS (WHAT ONEFARM DOES FOR FARMERS) -->
+    <div class="cap-section-lbl" id="ui-cap-heading">What OneFarm Does for You · Tap Any Tool</div>
+    <div class="cap-grid">
+      <button class="cap-card" onclick="openTool('price')">
+        <div>
+          <div class="cap-top">
+            <span class="cap-ico">💰</span>
+            <span class="cap-arrow">→</span>
+          </div>
+          <div class="cap-title" id="cap-t-price">Real Price &amp; Extra Income</div>
+          <div class="cap-desc" id="cap-d-price">Compare local mandi vs. OneFarm direct rate and see your extra season cash.</div>
+        </div>
+        <div class="cap-live" id="prev-price">₹68/kg direct vs ₹60 mandi</div>
+      </button>
+
+      <button class="cap-card" onclick="openTool('weather')">
+        <div>
+          <div class="cap-top">
+            <span class="cap-ico">🌦️</span>
+            <span class="cap-arrow">→</span>
+          </div>
+          <div class="cap-title" id="cap-t-weather">Harvest Weather &amp; Zero-Rot</div>
+          <div class="cap-desc" id="cap-d-weather">5-day satellite forecast + 3-step 48-hr curing checklist to stop rot.</div>
+        </div>
+        <div class="cap-live" id="prev-weather">22°C · Optimal harvest window</div>
+      </button>
+
+      <button class="cap-card" onclick="openTool('lot')">
+        <div>
+          <div class="cap-top">
+            <span class="cap-ico">🚛</span>
+            <span class="cap-arrow">→</span>
+          </div>
+          <div class="cap-title" id="cap-t-lot">Join 20t Direct Lot</div>
+          <div class="cap-desc" id="cap-d-lot">Pool your harvest with nearby farmers &amp; book 48-hr village grading.</div>
+        </div>
+        <div class="cap-live" id="prev-lot">7.3 / 20t pooled · 37%</div>
+      </button>
+
+      <button class="cap-card wide" onclick="openTool('receipt')">
+        <div>
+          <div class="cap-top">
+            <span class="cap-ico">🧾</span>
+            <span class="cap-arrow">→</span>
+          </div>
+          <div class="cap-title" id="cap-t-receipt">My QC Receipt &amp; Payout Status</div>
+          <div class="cap-desc" id="cap-d-receipt">Enter your Farmer ID or mobile (try OF-AS-205) to view verified weight, moisture %, and payout.</div>
+        </div>
+        <div class="cap-live" id="prev-receipt">✓ Instant digital weight &amp; moisture proof</div>
+      </button>
+
+      <button class="cap-card wide" onclick="openTool('ai')">
+        <div>
+          <div class="cap-top">
+            <span class="cap-ico">✨</span>
+            <span class="cap-arrow">→</span>
+          </div>
+          <div class="cap-title" id="cap-t-ai">Ask OneFarm AI Crop Doctor</div>
+          <div class="cap-desc" id="cap-d-ai">Instant answers on curing, breathable crates, Grade-A moisture %, and direct buyers.</div>
+        </div>
+        <div class="cap-live" id="prev-ai">Agri 4.0 AI · EN / हिंदी / অসমীয়া / বাংলা</div>
+      </button>
+    </div>
+
+    <!-- BELOW THE FOLD: HOW IT WORKS (5-STEP STRIP + 1080P EXPLAINER FILM) -->
+    <section class="hiw-section">
+      <div class="hiw-head">
+        <div>
+          <span class="eyebrow" id="ui-hiw-eyebrow">How OneFarm Works · Zero Middleman</span>
+          <h2 class="hiw-title" id="ui-hiw-title">From Monday WhatsApp signal to direct payout.</h2>
+          <p class="hiw-sub" id="ui-hiw-sub">OneFarm never buys crops onto its balance sheet. Farmers sell directly to NERAMAC or verified export buyers inside 20–50t graded lots.</p>
+        </div>
+        <button class="btn btn-pri btn-round" id="film-toggle-btn" onclick="toggleExplainerFilm()">▶ Watch 60-Sec Film (1080p)</button>
+      </div>
+
+      <div class="film-drawer" id="film-drawer">
+        <video id="hiw-video" controls playsinline preload="metadata">
+          <source src="onefarm-explainer.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <div class="hiw-steps">
+        <div class="hiw-step"><div class="hiw-n">01 · SIGNAL</div><h4 id="hs-t1">Monday 3-Number Rate</h4><p id="hs-d1">Private 1-on-1 WhatsApp showing mandi, direct, and export prices.</p></div>
+        <div class="hiw-step"><div class="hiw-n">02 · LOCK</div><h4 id="hs-t2">Join 20t Lot</h4><p id="hs-d2">Tap YES to pool harvest with 200+ cluster farmers.</p></div>
+        <div class="hiw-step"><div class="hiw-n">03 · 48 HRS</div><h4 id="hs-t3">Village Grading</h4><p id="hs-d3">Digital moisture check &amp; mesh crates cut rot 30% → 8%.</p></div>
+        <div class="hiw-step"><div class="hiw-n">04 · PROOF</div><h4 id="hs-t4">Digital QC Receipt</h4><p id="hs-d4">Tamper-evident weight &amp; Grade-A certificate on WhatsApp.</p></div>
+        <div class="hiw-step"><div class="hiw-n">05 · DIRECT</div><h4 id="hs-t5">Direct Settlement</h4><p id="hs-d5">Direct payout from NERAMAC or verified export buyer.</p></div>
+      </div>
+    </section>
   </section>
 
-  <div class="main-grid">
-    <!-- LEFT COLUMN: PRICE REALITY, EARNINGS CALCULATOR, LIVE WEATHER -->
-    <div>
-      <!-- CARD 1: MONDAY 3-NUMBER PRICE SIGNAL -->
+  <!-- ========================================================= -->
+  <!-- FOCUSED WORKSPACE SHELL (SHOWN WHEN A TOOL IS SELECTED)   -->
+  <!-- ========================================================= -->
+  <section id="workspace-shell" class="ws-shell">
+    <div class="ws-nav">
+      <button class="btn btn-round" onclick="openHome()" id="ws-back-btn">← All Tools</button>
+      <div class="ws-tabs" role="tablist">
+        <button class="ws-tab" data-tool="price" onclick="openTool('price')">💰 <span id="wt-price">Price</span></button>
+        <button class="ws-tab" data-tool="weather" onclick="openTool('weather')">🌦️ <span id="wt-weather">Weather</span></button>
+        <button class="ws-tab" data-tool="lot" onclick="openTool('lot')">🚛 <span id="wt-lot">Join Lot</span></button>
+        <button class="ws-tab" data-tool="receipt" onclick="openTool('receipt')">🧾 <span id="wt-receipt">Receipt</span></button>
+        <button class="ws-tab" data-tool="ai" onclick="openTool('ai')">✨ <span id="wt-ai">AI Doctor</span></button>
+      </div>
+    </div>
+
+    <div class="ws-crop-bar">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1">
+        <span style="font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap" id="ws-crop-lbl">Active Crop:</span>
+        <select id="ws-crop-sel" class="crop-pill-sel" style="width:100%" onchange="onCropChange(this.value)"></select>
+      </div>
+      <button class="voice-btn" id="ws-voice-btn" onclick="toggleVoiceSummary()">
+        <span>🔊</span> <span id="ws-listen-btn">Listen</span>
+      </button>
+    </div>
+
+    <!-- FOCUSED WORKSPACE 1: PRICE + EARNINGS CALCULATOR -->
+    <div class="ws-pane" id="ws-price">
       <section class="card">
         <div class="card-head">
           <div>
@@ -335,14 +496,13 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
         </div>
       </section>
 
-      <!-- CARD 2: MY SEASON EARNINGS & ROT-SAVINGS CALCULATOR -->
       <section class="card">
         <div class="card-head">
           <div>
             <div class="card-title" id="ui-calc-title">My Extra Earnings &amp; Rot-Savings Calculator</div>
             <div class="card-sub" id="ui-calc-sub">See how higher direct price + cutting rot with 48-hr grading raises your net cash.</div>
           </div>
-          <span class="badge indigo" id="rot-cut-badge">Rot: 30% → 8%</span>
+          <span class="badge indigo" id="rot-cut-badge">Loss: 30% → 8%</span>
         </div>
 
         <div class="slider-wrap">
@@ -381,31 +541,32 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
           Smallholder benchmark: even a 0.4–0.5t hill plot earns <strong>₹8,000+ extra/season</strong> · Default shown at 1.5t.
         </div>
       </section>
+    </div>
 
-      <!-- CARD 3: LIVE VILLAGE HARVEST WEATHER (OPEN-METEO) -->
+    <!-- FOCUSED WORKSPACE 2: WEATHER + ZERO-ROT CHECKLIST -->
+    <div class="ws-pane" id="ws-weather">
       <section class="card">
         <div class="card-head">
           <div>
             <div class="card-title" id="ui-weather-title">Live 5-Day Harvest &amp; Curing Weather</div>
-            <div class="card-sub" id="weather-cluster-sub">Fetching live Open-Meteo satellite forecast...</div>
+            <div class="card-sub" id="weather-cluster-sub">Loading village forecast...</div>
           </div>
-          <span class="badge" id="weather-src-badge">Open-Meteo Live</span>
+          <span class="badge" id="weather-src-badge">Cluster Satellite Baseline</span>
         </div>
 
         <div id="weather-verdict-box" class="weather-verdict">
           <div class="wv-head" id="weather-headline">Checking 72-hour rainfall window...</div>
-          <div class="wv-tip" id="weather-tip">Calculating safe harvest and 48-hour shade curing conditions for your cluster.</div>
+          <div class="wv-tip" id="weather-tip">Calculating safe harvest and 48-hour shade curing conditions.</div>
         </div>
 
         <div class="days-strip" id="weather-days"></div>
       </section>
 
-      <!-- CARD 6: 3-STEP ZERO-ROT CHECKLIST (Balanced into Left Column on Desktop) -->
       <section class="card">
         <div class="card-head">
           <div>
             <div class="card-title" id="ui-chk-title">48-Hr Zero-Rot Preparation Checklist</div>
-            <div class="card-sub" id="chk-spec-sub">Target QC Spec: 76–82% cured rhizome moisture</div>
+            <div class="card-sub" id="chk-spec-sub">IoT QC Target: 76–82% cured rhizome moisture</div>
           </div>
           <span class="badge" id="ui-chk-badge">3 Steps</span>
         </div>
@@ -413,9 +574,8 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
       </section>
     </div>
 
-    <!-- RIGHT COLUMN: 1-TAP JOIN 20T LOT, MY JOURNEY & QC RECEIPT, AI CROP DOCTOR -->
-    <div>
-      <!-- CARD 4: 1-TAP JOIN 20T LOT & HARVEST JOURNEY -->
+    <!-- FOCUSED WORKSPACE 3: JOIN 20T DIRECT LOT -->
+    <div class="ws-pane" id="ws-lot">
       <section class="card">
         <div class="card-head">
           <div>
@@ -463,7 +623,31 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
           </button>
         </form>
 
-        <!-- 5-Step Journey Tracker -->
+        <div id="lot-pass-slot"></div>
+      </section>
+    </div>
+
+    <!-- FOCUSED WORKSPACE 4: MY QC RECEIPT & PAYOUT TRACKER -->
+    <div class="ws-pane" id="ws-receipt">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title" id="ui-lookup-title">Check My Digital QC Receipt &amp; Payout</div>
+            <div class="card-sub" id="ui-lookup-lbl">Enter your Farmer ID or registered WhatsApp mobile number.</div>
+          </div>
+          <span class="badge">Tamper-Evident</span>
+        </div>
+
+        <div class="lookup-row">
+          <input id="lookup-in" class="lookup-in" placeholder="e.g. OF-AS-205 or 9625597715" onkeydown="if(event.key==='Enter')lookupFarmer()">
+          <button class="btn btn-pri" onclick="lookupFarmer()" id="ui-lookup-btn">Check My Lot</button>
+        </div>
+        <div class="demo-chips">
+          <span style="font-size:12px;color:var(--muted)" id="ui-try-graded">Try graded pass:</span>
+          <button class="demo-chip" onclick="quickLoadFarmer('OF-AS-205')">OF-AS-205 (Assam Ginger)</button>
+          <button class="demo-chip" onclick="quickLoadFarmer('OF-UK-301')">OF-UK-301 (Uttarakhand)</button>
+        </div>
+
         <div class="journey" id="journey-tracker">
           <div class="j-step curr" id="js-1"><div class="j-num">1</div><div id="jl-1">Price Signal</div></div>
           <div class="j-step" id="js-2"><div class="j-num">2</div><div id="jl-2">20t Lot Lock</div></div>
@@ -472,11 +656,12 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
           <div class="j-step" id="js-5"><div class="j-num">5</div><div id="jl-5">Direct Payout</div></div>
         </div>
 
-        <!-- Digital Farmer Pass / Graded QC Receipt Output -->
         <div id="farmer-pass-slot"></div>
       </section>
+    </div>
 
-      <!-- CARD 5: ASK ONEFARM AI CROP & ZERO-ROT DOCTOR -->
+    <!-- FOCUSED WORKSPACE 5: AI CROP & ZERO-ROT DOCTOR -->
+    <div class="ws-pane" id="ws-ai">
       <section class="card">
         <div class="card-head">
           <div>
@@ -493,15 +678,15 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
           <button class="q-chip" onclick="askPreset('buyer')" id="qc-4">🤝 How does direct NERAMAC pay work?</button>
         </div>
 
-        <form onsubmit="submitAiQuestion(event)" style="display:flex;gap:8px">
+        <form onsubmit="submitAiQuestion(event)" class="lookup-row">
           <input id="ai-in" class="lookup-in" placeholder="Ask about curing, crates, moisture, or rates...">
           <button type="submit" class="btn btn-pri" id="ai-btn">Ask →</button>
         </form>
 
-        <div class="ai-ans" id="ai-ans-box">Select a question above to get tailored guidance for your crop and village weather.</div>
+        <div class="ai-ans" id="ai-ans-box">Select a question above or type your own to get tailored guidance for your crop and village weather.</div>
       </section>
     </div>
-  </div>
+  </section>
 </main>
 
 <!-- STICKY WHATSAPP 1-ON-1 BAR -->
@@ -517,7 +702,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
   </div>
 </div>
 
-<!-- PITCH DECK PIN 4488 MODAL -->
+<!-- PITCH DECK PIN MODAL -->
 <div class="modal-bg" id="deck-modal" onclick="if(event.target===this)closeDeckModal()">
   <div class="modal">
     <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:6px">Investor Access</div>
@@ -543,13 +728,26 @@ const ADMIN_WA = '918368289737';
 
 const I18N = {
   en: {
-    brandTag: 'Farmer App', navFarmer: 'Farmer', navAgent: '48-Hr Grading', navOps: 'Ops & Buyers', navFilm: 'Film', navDeck: 'Deck',
-    eyebrow: 'WhatsApp-Native Agri 4.0 · Zero Middleman',
-    heroTitle: 'Know the real price. <em>Cut rot. Sell direct.</em>',
-    heroSub: 'Weekly 3-number market signal, live village harvest weather, 48-hour grading, and direct NERAMAC & export buyer linkage.',
-    listenBtn: 'Listen in Voice', stopBtn: 'Stop Voice',
-    cropLbl: '1. Choose Your Crop & Hill Cluster',
-    lookupLbl: '2. Have a Farmer ID or Registered Mobile?', lookupBtn: 'Check My Lot',
+    brandTag: 'Farmer App', navAgent: '48-Hr Grading', navOps: 'Ops Desk', navDeck: 'Deck',
+    cropPillLbl: '🌾 Crop:', wsCropLbl: 'Active Crop:', backBtn: '← All Tools',
+    heroTitle: 'How can OneFarm help <em>your harvest today?</em>',
+    heroSub: 'Real weekly prices, live village weather, 48-hour grading, and direct NERAMAC & export sales — zero middlemen.',
+    homePromptPh: 'Ask about today’s price, rain risk, moisture %, or NERAMAC payout...',
+    hh1: '🌧️ Safe to harvest?', hh2: '🧺 Cut rot 30%→8%', hh3: '🤝 Direct NERAMAC pay',
+    listenBtn: 'Listen', stopBtn: 'Stop',
+    capHeading: 'What OneFarm Does for You · Tap Any Tool',
+    capTPrice: 'Real Price & Extra Income', capDPrice: 'Compare local mandi vs. OneFarm direct rate and see your extra season cash.',
+    capTWeather: 'Harvest Weather & Zero-Rot', capDWeather: '5-day satellite forecast + 3-step 48-hr curing checklist to stop rot.',
+    capTLot: 'Join 20t Direct Lot', capDLot: 'Pool your harvest with nearby farmers & book 48-hr village grading.',
+    capTReceipt: 'My QC Receipt & Payout Status', capDReceipt: 'Enter your Farmer ID or mobile (try OF-AS-205) to view verified weight, moisture %, and payout.',
+    capTAi: 'Ask OneFarm AI Crop Doctor', capDAi: 'Instant answers on curing, breathable crates, Grade-A moisture %, and direct buyers.',
+    wtPrice: 'Price', wtWeather: 'Weather', wtLot: 'Join Lot', wtReceipt: 'Receipt', wtAi: 'AI Doctor',
+    hiwEyebrow: 'How OneFarm Works · Zero Middleman',
+    hiwTitle: 'From Monday WhatsApp signal to direct payout.',
+    hiwSub: 'OneFarm never buys crops onto its balance sheet. Farmers sell directly to NERAMAC or verified export buyers inside 20–50t graded lots.',
+    filmShow: '▶ Watch 60-Sec Film (1080p)', filmHide: '✕ Hide Film',
+    lookupTitle: 'Check My Digital QC Receipt & Payout',
+    lookupLbl: 'Enter your Farmer ID or registered WhatsApp mobile number.', lookupBtn: 'Check My Lot',
     priceTitle: 'Monday 3-Number Price Signal',
     priceSub: 'Never sell blind at the farm gate. Compare all 3 market numbers first.',
     p1: '1. Local Middleman / Mandi Offer',
@@ -594,13 +792,26 @@ const I18N = {
     }
   },
   hi: {
-    brandTag: 'किसान ऐप', navFarmer: 'किसान', navAgent: '48-घंटे ग्रेडिंग', navOps: 'ऑप्स व खरीदार', navFilm: 'वीडियो', navDeck: 'पिच डेक',
-    eyebrow: 'व्हाट्सएप Agri 4.0 · शून्य बिचौलिया',
-    heroTitle: 'सही भाव जानें। <em>सड़न रोकें। सीधा बेचें।</em>',
-    heroSub: 'हर सोमवार 3-नंबर बाजार भाव, गांव का लाइव कटाई मौसम, 48-घंटे ग्रेडिंग और सीधा NERAMAC व एक्सपोर्ट खरीदार जुड़ाव।',
-    listenBtn: 'आवाज़ में सुनें', stopBtn: 'आवाज़ रोकें',
-    cropLbl: '1. अपनी फसल और पहाड़ी क्लस्टर चुनें',
-    lookupLbl: '2. किसान ID या मोबाइल नंबर से अपना लॉट देखें', lookupBtn: 'मेरा लॉट देखें',
+    brandTag: 'किसान ऐप', navAgent: '48-घंटे ग्रेडिंग', navOps: 'ऑप्स डेस्क', navDeck: 'पिच डेक',
+    cropPillLbl: '🌾 फसल:', wsCropLbl: 'चुनी गई फसल:', backBtn: '← सभी टूल्स',
+    heroTitle: 'आज OneFarm आपकी <em>फसल में कैसे मदद करे?</em>',
+    heroSub: 'सही सोमवार भाव, गांव का लाइव मौसम, 48-घंटे ग्रेडिंग और सीधा NERAMAC व एक्सपोर्ट बिक्री — शून्य बिचौलिया।',
+    homePromptPh: 'आज का भाव, बारिश का खतरा, नमी % या NERAMAC भुगतान के बारे में पूछें...',
+    hh1: '🌧️ कटाई सुरक्षित है?', hh2: '🧺 सड़न 30%→8%', hh3: '🤝 सीधा NERAMAC भुगतान',
+    listenBtn: 'सुनें', stopBtn: 'रोकें',
+    capHeading: 'OneFarm आपके लिए क्या करता है · कोई टूल चुनें',
+    capTPrice: 'सही भाव और अतिरिक्त कमाई', capDPrice: 'स्थानीय मंडी बनाम सीधा खरीदार भाव देखें और अतिरिक्त आय जानें।',
+    capTWeather: 'कटाई मौसम और ज़ीरो-रॉट', capDWeather: '5-दिन सैटेलाइट मौसम और 48-घंटे सड़न रोकने के 3 कदम।',
+    capTLot: '20 टन सीधे लॉट से जुड़ें', capDLot: 'आसपास के किसानों संग फसल जोड़ें और 48-घंटे ग्राम ग्रेडिंग बुक करें।',
+    capTReceipt: 'मेरी QC रसीद और भुगतान स्थिति', capDReceipt: 'किसान ID या मोबाइल (जैसे OF-AS-205) से वज़न, नमी % और भुगतान देखें।',
+    capTAi: 'OneFarm AI फसल सलाहकार', capDAi: 'सुखाने, जाली क्रेट, ग्रेड-A नमी % और सीधे खरीदार पर तुरंत उत्तर।',
+    wtPrice: 'भाव', wtWeather: 'मौसम', wtLot: 'लॉट जुड़ें', wtReceipt: 'रसीद', wtAi: 'AI सलाह',
+    hiwEyebrow: 'OneFarm कैसे काम करता है · शून्य बिचौलिया',
+    hiwTitle: 'सोमवार व्हाट्सएप भाव से सीधे बैंक भुगतान तक।',
+    hiwSub: 'OneFarm फसल खुद नहीं खरीदता। किसान 20–50 टन ग्रेडिंग लॉट में सीधे NERAMAC या सत्यापित खरीदार को बेचते हैं।',
+    filmShow: '▶ 60-सेकंड वीडियो देखें (1080p)', filmHide: '✕ वीडियो बंद करें',
+    lookupTitle: 'मेरी डिजिटल QC रसीद और भुगतान देखें',
+    lookupLbl: 'अपना किसान ID या पंजीकृत व्हाट्सएप मोबाइल नंबर डालें।', lookupBtn: 'मेरा लॉट देखें',
     priceTitle: 'सोमवार 3-नंबर भाव सिग्नल',
     priceSub: 'बिना भाव जाने बिचौलिए को न बेचें — तीनों बाजार दरों की तुलना करें।',
     p1: '1. स्थानीय मंडी / बिचौलिया भाव',
@@ -662,13 +873,26 @@ const I18N = {
     }
   },
   as: {
-    brandTag: 'কৃষক এপ', navFarmer: 'কৃষক', navAgent: '৪৮-ঘণ্টা গ্ৰেডিং', navOps: 'অপছ আৰু ক্ৰেতা', navFilm: 'ভিডিঅ’', navDeck: 'পিচ ডেক',
-    eyebrow: 'হোৱাটছএপ Agri 4.0 · শূন্য মধ্যভোগী',
-    heroTitle: 'সঠিক বজাৰ মূল্য জানক। <em>পচন ৰোধ কৰক। পোনপটীয়াকৈ বেচক।</em>',
-    heroSub: 'সোমবাৰৰ ৩-নম্বৰ বজাৰ সংকেত, গাঁৱৰ বতৰৰ আগজাননী, ৪৮-ঘণ্টীয়া গ্ৰেডিং আৰু পোনপটীয়া NERAMAC / ৰপ্তানি ক্ৰেতা সংযোগ।',
-    listenBtn: 'মাতেৰে শুনক', stopBtn: 'বন্ধ কৰক',
-    cropLbl: '১. আপোনাৰ শস্য আৰু ক্লাষ্টাৰ বাছনি কৰক',
-    lookupLbl: '২. কৃষক ID বা মোবাইল নম্বৰেৰে আপোনাৰ লট চাওক', lookupBtn: 'মোৰ লট চাওক',
+    brandTag: 'কৃষক এপ', navAgent: '৪৮-ঘণ্টা গ্ৰেডিং', navOps: 'অপছ ডেস্ক', navDeck: 'পিচ ডেক',
+    cropPillLbl: '🌾 শস্য:', wsCropLbl: 'বাছনি কৰা শস্য:', backBtn: '← সকলো টুল',
+    heroTitle: 'আজি OneFarm-এ আপোনাৰ <em>খেতিত কেনেকৈ সহায় কৰিব?</em>',
+    heroSub: 'সঠিক সাপ্তাহিক দৰ, গাঁৱৰ বতৰ, ৪৮-ঘণ্টীয়া গ্ৰেডিং আৰু পোনপটীয়া NERAMAC ও ৰপ্তানি বিক্ৰী — শূন্য মধ্যভোগী।',
+    homePromptPh: 'আজিৰ দৰ, বৰষুণৰ সম্ভাৱনা, আৰ্দ্ৰতা % বা NERAMAC-ৰ বিষয়ে সোধক...',
+    hh1: '🌧️ শস্য চপোৱা নিৰাপদ?', hh2: '🧺 পচন ৩০%→৮%', hh3: '🤝 NERAMAC পোনপটীয়া',
+    listenBtn: 'শুনক', stopBtn: 'বন্ধ কৰক',
+    capHeading: 'OneFarm-এ আপোনাৰ বাবে কি কৰে · যিকোনো টুল বাছক',
+    capTPrice: 'সঠিক দৰ আৰু অতিৰিক্ত আয়', capDPrice: 'স্থানীয় মাণ্ডি বনাম পোনপটীয়া দৰ চাওক আৰু অতিৰিক্ত আয় হিচাপ কৰক।',
+    capTWeather: 'শস্য চপোৱাৰ বতৰ আৰু ৰোধ', capDWeather: '৫-দিনীয়া বতৰৰ পূৰ্বাভাস আৰু ৪৮-ঘণ্টীয়া পচন-ৰোধী ৩টা খাপ।',
+    capTLot: '২০ টন পোনপটীয়া লটত যোগ', capDLot: 'ওচৰৰ কৃষকৰ সৈতে লট গোটাই ৪৮-ঘণ্টীয়া গ্ৰেডিং বুক কৰক।',
+    capTReceipt: 'মোৰ QC ৰচিদ আৰু ধনৰ স্থিতি', capDReceipt: 'কৃষক ID বা মোবাইল (OF-AS-205) দি ওজন, আৰ্দ্ৰতা আৰু ধন চাওক।',
+    capTAi: 'OneFarm AI শস্য উপদেষ্টা', capDAi: 'শুকুওৱা, ক্ৰেট, গ্ৰেড-A আৰ্দ্ৰতা আৰু ক্ৰেতাৰ বিষয়ে তাৎক্ষণিক উত্তৰ।',
+    wtPrice: 'দৰ', wtWeather: 'বতৰ', wtLot: 'লট যোগ', wtReceipt: 'ৰচিদ', wtAi: 'AI উপদেষ্টা',
+    hiwEyebrow: 'OneFarm কেনেকৈ কাম কৰে · শূন্য মধ্যভোগী',
+    hiwTitle: 'সোমবাৰৰ হোৱাটছএপ সংকেতৰ পৰা পোনপটীয়া ধনলৈ।',
+    hiwSub: 'OneFarm-এ শস্য ক্ৰয় নকৰে। কৃষকে ২০–৫০ টন গ্ৰেডেড লটত পোনপটীয়াকৈ NERAMAC বা ক্ৰেতাক বিক্ৰী কৰে।',
+    filmShow: '▶ ৬০-ছেকেণ্ডৰ ভিডিঅ’ চাওক', filmHide: '✕ ভিডিঅ’ বন্ধ কৰক',
+    lookupTitle: 'মোৰ ডিজিটেল QC ৰচিদ আৰু ধন চাওক',
+    lookupLbl: 'আপোনাৰ কৃষক ID বা হোৱাটছএপ মোবাইল নম্বৰ দিয়ক।', lookupBtn: 'মোৰ লট চাওক',
     priceTitle: 'সোমবাৰৰ ৩-নম্বৰ মূল্য সংকেত',
     priceSub: 'অন্ধভাৱে মধ্যভোগীক বিক্ৰী নকৰিব — তিনিওটা বজাৰ দৰ তুলনা কৰক।',
     p1: '১. স্থানীয় মধ্যভোগী / মাণ্ডি দৰ',
@@ -730,13 +954,26 @@ const I18N = {
     }
   },
   bn: {
-    brandTag: 'কৃষক অ্যাপ', navFarmer: 'কৃষক', navAgent: '৪৮-ঘণ্টা গ্রেডিং', navOps: 'অপস ও ক্রেতা', navFilm: 'ভিডিও', navDeck: 'পিচ ডেক',
-    eyebrow: 'হোয়াটসঅ্যাপ Agri 4.0 · শূন্য মধ্যস্বত্বভোগী',
-    heroTitle: 'সঠিক দর জানুন। <em>পচন কমান। সরাসরি বিক্রি করুন।</em>',
-    heroSub: 'সোমবারের ৩-নম্বর বাজার দর, গ্রামের লাইভ আবহাওয়া, ৪৮-ঘণ্টার গ্রেডিং এবং সরাসরি NERAMAC ও রপ্তানি ক্রেতা সংযোগ।',
-    listenBtn: 'কণ্ঠে শুনুন', stopBtn: 'থামান',
-    cropLbl: '১. আপনার ফসল ও অঞ্চল বেছে নিন',
-    lookupLbl: '২. কৃষক ID বা মোবাইল নম্বর দিয়ে লট দেখুন', lookupBtn: 'আমার লট দেখুন',
+    brandTag: 'কৃষক অ্যাপ', navAgent: '৪৮-ঘণ্টা গ্রেডিং', navOps: 'অপস ডেস্ক', navDeck: 'পিচ ডেক',
+    cropPillLbl: '🌾 ফসল:', wsCropLbl: 'নির্বাচিত ফসল:', backBtn: '← সব টুল',
+    heroTitle: 'আজ OneFarm আপনার <em>ফসলে কীভাবে সাহায্য করবে?</em>',
+    heroSub: 'সঠিক সাপ্তাহিক দর, গ্রামের লাইভ আবহাওয়া, ৪৮-ঘণ্টার গ্রেডিং এবং সরাসরি NERAMAC ও রপ্তানি বিক্রয় — শূন্য মধ্যস্বত্বভোগী।',
+    homePromptPh: 'আজকের দর, বৃষ্টির ঝুঁকি, আর্দ্রতা % বা NERAMAC পেমেন্ট সম্পর্কে জিজ্ঞাসা করুন...',
+    hh1: '🌧️ ফসল তোলা নিরাপদ?', hh2: '🧺 পচন ৩০%→৮%', hh3: '🤝 সরাসরি NERAMAC',
+    listenBtn: 'শুনুন', stopBtn: 'থামান',
+    capHeading: 'OneFarm আপনার জন্য যা করে · যেকোনো টুল বেছে নিন',
+    capTPrice: 'সঠিক দর ও অতিরিক্ত আয়', capDPrice: 'মান্ডি বনাম সরাসরি ক্রেতা দর তুলনা করুন এবং অতিরিক্ত আয় দেখুন।',
+    capTWeather: 'ফসল তোলার আবহাওয়া ও পচন-রোধ', capDWeather: '৫-দিনের স্যাটেলাইট আবহাওয়া ও ৪৮-ঘণ্টার পচন-রোধী ৩টি ধাপ।',
+    capTLot: '২০ টন সরাসরি লটে যোগ দিন', capDLot: 'কাছের কৃষকদের সাথে ফসল যুক্ত করে ৪৮-ঘণ্টার গ্রেডিং বুক করুন।',
+    capTReceipt: 'আমার QC রসিদ ও পেমেন্ট', capDReceipt: 'কৃষক ID বা মোবাইল (OF-AS-205) দিয়ে ওজন, আর্দ্রতা ও পেমেন্ট দেখুন।',
+    capTAi: 'OneFarm AI ফসল পরামর্শদাতা', capDAi: 'শুকানো, ক্রেট, গ্রেড-A আর্দ্রতা ও সরাসরি ক্রেতা নিয়ে তাৎক্ষণিক উত্তর।',
+    wtPrice: 'দর', wtWeather: 'আবহাওয়া', wtLot: 'লট যোগ', wtReceipt: 'রসিদ', wtAi: 'AI পরামর্শ',
+    hiwEyebrow: 'OneFarm কীভাবে কাজ করে · শূন্য মধ্যস্বত্বভোগী',
+    hiwTitle: 'সোমবার হোয়াটসঅ্যাপ দর থেকে সরাসরি পেমেন্ট।',
+    hiwSub: 'OneFarm ফসল কিনে মজুত করে না। কৃষকরা ২০–৫০ টন গ্রেডেড লটে সরাসরি NERAMAC বা ক্রেতার কাছে বিক্রি করেন।',
+    filmShow: '▶ ৬০-সেকেন্ড ভিডিও দেখুন', filmHide: '✕ ভিডিও বন্ধ করুন',
+    lookupTitle: 'আমার ডিজিটাল QC রসিদ ও পেমেন্ট দেখুন',
+    lookupLbl: 'আপনার কৃষক ID বা হোয়াটসঅ্যাপ মোবাইল নম্বর লিখুন।', lookupBtn: 'আমার লট দেখুন',
     priceTitle: 'সোমবারের ৩-নম্বর বাজার সংকেত',
     priceSub: 'না জেনে মধ্যস্বত্বভোগীর কাছে বিক্রি করবেন না — তিনটি বাজার দর তুলনা করুন।',
     p1: '১. স্থানীয় মান্ডি / মধ্যস্বত্বভোগী দর',
@@ -917,6 +1154,7 @@ const DEMO_GRADES_LOCAL = [
 
 let curLang = 'en';
 let activeCrop = 'Karbi Anglong Ginger';
+let activeTool = null;
 let serverState = { farmers: DEMO_FARMERS_LOCAL, commitments: [], gradingLogs: DEMO_GRADES_LOCAL, lotSummary: [], prices: [] };
 let latestWeather = null;
 let isSpeaking = false;
@@ -943,79 +1181,138 @@ function getCropInfo(crop) {
   };
 }
 
+/* === PROGRESSIVE DISCLOSURE NAVIGATION === */
+function openHome() {
+  activeTool = null;
+  document.getElementById('home-canvas').style.display = 'block';
+  document.getElementById('workspace-shell').classList.remove('open');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openTool(tool) {
+  activeTool = tool;
+  document.getElementById('home-canvas').style.display = 'none';
+  document.getElementById('workspace-shell').classList.add('open');
+  document.querySelectorAll('.ws-pane').forEach((p) => p.classList.remove('on'));
+  const target = document.getElementById(`ws-${tool}`);
+  if (target) target.classList.add('on');
+  document.querySelectorAll('.ws-tab').forEach((b) => b.classList.toggle('on', b.getAttribute('data-tool') === tool));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleExplainerFilm() {
+  const drawer = document.getElementById('film-drawer');
+  const btn = document.getElementById('film-toggle-btn');
+  const vid = document.getElementById('hiw-video');
+  const t = I18N[curLang];
+  const opening = !drawer.classList.contains('open');
+  drawer.classList.toggle('open', opening);
+  btn.textContent = opening ? t.filmHide : t.filmShow;
+  if (opening) {
+    vid.play().catch(() => {});
+  } else {
+    vid.pause();
+  }
+}
+
+function submitHomePrompt(evt) {
+  evt.preventDefault();
+  const q = document.getElementById('home-prompt-in').value.trim();
+  openTool('ai');
+  if (q) {
+    document.getElementById('ai-in').value = q;
+    runAdvisoryQuery(q);
+  } else {
+    askPreset('rot', false);
+  }
+}
+
+function askFromHome(topic) {
+  openTool('ai');
+  askPreset(topic, false);
+}
+
 function setLang(lang) {
   curLang = I18N[lang] ? lang : 'en';
   document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('on', b.getAttribute('data-lang') === curLang));
   const t = I18N[curLang];
-  document.getElementById('ui-brand-tag').textContent = t.brandTag;
-  document.getElementById('nav-farmer').textContent = t.navFarmer;
-  document.getElementById('nav-agent').textContent = t.navAgent;
-  document.getElementById('nav-ops').textContent = t.navOps;
-  document.getElementById('nav-film').textContent = t.navFilm;
-  document.getElementById('nav-deck').textContent = t.navDeck;
-  document.getElementById('ui-eyebrow').textContent = t.eyebrow;
+  const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined) el.textContent = val; };
+  setTxt('ui-brand-tag', t.brandTag);
+  setTxt('nav-agent', t.navAgent);
+  setTxt('nav-ops', t.navOps);
+  setTxt('nav-deck', t.navDeck);
+  setTxt('ui-crop-pill-lbl', t.cropPillLbl);
+  setTxt('ws-crop-lbl', t.wsCropLbl);
+  setTxt('ws-back-btn', t.backBtn);
   document.getElementById('ui-hero-title').innerHTML = t.heroTitle;
-  document.getElementById('ui-hero-sub').textContent = t.heroSub;
-  document.getElementById('ui-listen-btn').textContent = isSpeaking ? t.stopBtn : t.listenBtn;
-  document.getElementById('ui-crop-lbl').textContent = t.cropLbl;
-  document.getElementById('ui-lookup-lbl').textContent = t.lookupLbl;
-  document.getElementById('ui-lookup-btn').textContent = t.lookupBtn;
-  document.getElementById('ui-price-title').textContent = t.priceTitle;
-  document.getElementById('ui-price-sub').textContent = t.priceSub;
-  document.getElementById('ui-p1-lbl').textContent = t.p1;
-  document.getElementById('ui-p2-lbl').textContent = t.p2;
-  document.getElementById('ui-p3-lbl').textContent = t.p3;
-  document.getElementById('ui-calc-title').textContent = t.calcTitle;
-  document.getElementById('ui-calc-sub').textContent = t.calcSub;
-  document.getElementById('ui-harv-qty').textContent = t.harvQty;
-  document.getElementById('ui-alone-tag').textContent = t.aloneTag;
-  document.getElementById('ui-of-tag').textContent = t.ofTag;
-  document.getElementById('ui-gain-lbl').textContent = t.gainLbl;
-  document.getElementById('ui-weather-title').textContent = t.weatherTitle;
-  document.getElementById('ui-lot-title').textContent = t.lotTitle;
-  document.getElementById('ui-lot-sub').textContent = t.lotSub;
-  document.getElementById('ui-pooled-of').textContent = t.pooledOf;
-  document.getElementById('ui-fn-lbl').textContent = t.fnLbl;
-  document.getElementById('ui-fp-lbl').textContent = t.fpLbl;
-  document.getElementById('ui-ft-lbl').textContent = t.ftLbl;
-  document.getElementById('ui-fc-lbl').textContent = t.fcLbl;
-  document.getElementById('ui-join-btn').textContent = t.joinBtn;
-  document.getElementById('ui-ai-title').textContent = t.aiTitle;
-  document.getElementById('ui-ai-sub').textContent = t.aiSub;
-  document.getElementById('ui-chk-title').textContent = t.chkTitle;
-  document.getElementById('ui-wa-btn').textContent = t.waBtn;
-  document.getElementById('ui-try-graded').textContent = t.tryGraded;
+  setTxt('ui-hero-sub', t.heroSub);
+  document.getElementById('home-prompt-in').placeholder = t.homePromptPh;
+  setTxt('hh-1', t.hh1);
+  setTxt('hh-2', t.hh2);
+  setTxt('hh-3', t.hh3);
+  setTxt('ui-listen-btn', isSpeaking ? t.stopBtn : t.listenBtn);
+  setTxt('ws-listen-btn', isSpeaking ? t.stopBtn : t.listenBtn);
+  setTxt('home-ask-btn', t.aiAskBtn);
+  setTxt('ui-cap-heading', t.capHeading);
+  setTxt('cap-t-price', t.capTPrice); setTxt('cap-d-price', t.capDPrice);
+  setTxt('cap-t-weather', t.capTWeather); setTxt('cap-d-weather', t.capDWeather);
+  setTxt('cap-t-lot', t.capTLot); setTxt('cap-d-lot', t.capDLot);
+  setTxt('cap-t-receipt', t.capTReceipt); setTxt('cap-d-receipt', t.capDReceipt);
+  setTxt('cap-t-ai', t.capTAi); setTxt('cap-d-ai', t.capDAi);
+  setTxt('wt-price', t.wtPrice); setTxt('wt-weather', t.wtWeather); setTxt('wt-lot', t.wtLot); setTxt('wt-receipt', t.wtReceipt); setTxt('wt-ai', t.wtAi);
+  setTxt('ui-hiw-eyebrow', t.hiwEyebrow); setTxt('ui-hiw-title', t.hiwTitle); setTxt('ui-hiw-sub', t.hiwSub);
+  const filmOpen = document.getElementById('film-drawer').classList.contains('open');
+  setTxt('film-toggle-btn', filmOpen ? t.filmHide : t.filmShow);
+
+  setTxt('ui-lookup-title', t.lookupTitle);
+  setTxt('ui-lookup-lbl', t.lookupLbl);
+  setTxt('ui-lookup-btn', t.lookupBtn);
+  setTxt('ui-price-title', t.priceTitle); setTxt('ui-price-sub', t.priceSub);
+  setTxt('ui-p1-lbl', t.p1); setTxt('ui-p2-lbl', t.p2); setTxt('ui-p3-lbl', t.p3);
+  setTxt('ui-calc-title', t.calcTitle); setTxt('ui-calc-sub', t.calcSub);
+  setTxt('ui-harv-qty', t.harvQty);
+  setTxt('ui-alone-tag', t.aloneTag); setTxt('ui-of-tag', t.ofTag);
+  setTxt('ui-gain-lbl', t.gainLbl);
+  setTxt('ui-weather-title', t.weatherTitle);
+  setTxt('ui-lot-title', t.lotTitle); setTxt('ui-lot-sub', t.lotSub);
+  setTxt('ui-pooled-of', t.pooledOf);
+  setTxt('ui-fn-lbl', t.fnLbl); setTxt('ui-fp-lbl', t.fpLbl); setTxt('ui-ft-lbl', t.ftLbl); setTxt('ui-fc-lbl', t.fcLbl);
+  setTxt('ui-join-btn', t.joinBtn);
+  setTxt('ui-ai-title', t.aiTitle); setTxt('ui-ai-sub', t.aiSub);
+  setTxt('ui-chk-title', t.chkTitle);
+  setTxt('ui-wa-btn', t.waBtn);
+  setTxt('ui-try-graded', t.tryGraded);
   document.getElementById('ui-trust-line').innerHTML = t.trustLine;
-  document.getElementById('opt-ch-neramac').textContent = t.chNeramac;
-  document.getElementById('opt-ch-export').textContent = t.chExport;
-  document.getElementById('jl-1').textContent = t.j1;
-  document.getElementById('jl-2').textContent = t.j2;
-  document.getElementById('jl-3').textContent = t.j3;
-  document.getElementById('jl-4').textContent = t.j4;
-  document.getElementById('jl-5').textContent = t.j5;
-  document.getElementById('qc-1').textContent = t.qc1;
-  document.getElementById('qc-2').textContent = t.qc2;
-  document.getElementById('qc-3').textContent = t.qc3;
-  document.getElementById('qc-4').textContent = t.qc4;
+  setTxt('opt-ch-neramac', t.chNeramac); setTxt('opt-ch-export', t.chExport);
+  setTxt('jl-1', t.j1); setTxt('jl-2', t.j2); setTxt('jl-3', t.j3); setTxt('jl-4', t.j4); setTxt('jl-5', t.j5);
+  setTxt('qc-1', t.qc1); setTxt('qc-2', t.qc2); setTxt('qc-3', t.qc3); setTxt('qc-4', t.qc4);
   document.getElementById('ai-in').placeholder = t.aiPlaceholder;
-  document.getElementById('ai-btn').textContent = t.aiAskBtn;
-  document.getElementById('ui-chk-badge').textContent = t.chkBadge;
-  document.getElementById('ui-wa-title').textContent = t.waTitle;
-  document.getElementById('ui-wa-foot').textContent = t.waFoot;
+  setTxt('ai-btn', t.aiAskBtn);
+  setTxt('ui-chk-badge', t.chkBadge);
+  setTxt('ui-wa-title', t.waTitle); setTxt('ui-wa-foot', t.waFoot);
 
-  const sel = document.getElementById('crop-sel');
-  Array.from(sel.options).forEach((opt) => {
-    if (t.cropLabels && t.cropLabels[opt.value]) opt.textContent = t.cropLabels[opt.value];
-  });
-
+  syncCropDropdowns(t.cropLabels);
   renderCropEverything();
   loadWeatherForCrop();
-  askPreset('rot', true);
+}
+
+function syncCropDropdowns(labels) {
+  const mainSel = document.getElementById('crop-sel');
+  const wsSel = document.getElementById('ws-crop-sel');
+  if (labels) {
+    Array.from(mainSel.options).forEach((opt) => {
+      if (labels[opt.value]) opt.textContent = labels[opt.value];
+    });
+  }
+  wsSel.innerHTML = mainSel.innerHTML;
+  mainSel.value = activeCrop;
+  wsSel.value = activeCrop;
 }
 
 async function initApp() {
+  syncCropDropdowns(I18N.en.cropLabels);
   try {
-    const res = await fetch('/api/lots');
+    const res = await fetchWithTimeout('/api/lots', 2500);
     if (res.ok) {
       const data = await res.json();
       if (data && data.ok) {
@@ -1035,24 +1332,25 @@ async function initApp() {
 
   renderCropEverything();
   loadWeatherForCrop();
-  askPreset('rot', true);
 }
 
-function onCropChange() {
-  activeCrop = document.getElementById('crop-sel').value;
+function onCropChange(val) {
+  activeCrop = val || document.getElementById('crop-sel').value;
+  document.getElementById('crop-sel').value = activeCrop;
+  document.getElementById('ws-crop-sel').value = activeCrop;
   if (isSpeaking && window.speechSynthesis) {
     window.speechSynthesis.cancel();
     isSpeaking = false;
-    document.getElementById('voice-btn').classList.remove('speaking');
-    document.getElementById('ui-listen-btn').textContent = I18N[curLang].listenBtn;
+    updateVoiceBtnUi();
   }
   renderCropEverything();
   loadWeatherForCrop();
-  askPreset('rot', true);
 }
 
 function renderCropEverything() {
   const info = getCropInfo(activeCrop);
+  const t = I18N[curLang];
+
   document.getElementById('price-cluster-badge').textContent = `${info.state}${info.gi ? ' · GI Tagged' : ''}`;
   document.getElementById('p-mandi').textContent = `₹${info.mandi} / kg`;
   document.getElementById('p-target').textContent = `₹${info.target} / kg`;
@@ -1067,7 +1365,6 @@ function renderCropEverything() {
   document.getElementById('bar-target').style.width = `${Math.max(24, Math.round((info.target / maxRef) * 92))}%`;
   document.getElementById('bar-export').style.width = `92%`;
 
-  const t = I18N[curLang];
   document.getElementById('rot-cut-badge').textContent = `${t.lossWord}: ${Math.round(info.rotMid * 100)}% → ${Math.round(info.rotOf * 100)}%`;
   document.getElementById('lot-code-badge').textContent = `LOT-${info.code}-2026-W52`;
 
@@ -1084,6 +1381,10 @@ function renderCropEverything() {
   document.getElementById('pool-pct').textContent = `${pct}%`;
   document.getElementById('pool-bar').style.width = `${pct}%`;
   document.getElementById('pool-meta').textContent = `${fCnt} ${t.farmersIn} ${info.cluster} · ${gradedT} t ${t.gradedA}`;
+
+  // Update Home Capability Card Live Previews
+  document.getElementById('prev-price').textContent = `₹${info.target}/kg direct vs ₹${info.mandi} mandi`;
+  document.getElementById('prev-lot').textContent = `${totalCommitted} / 20t pooled · ${pct}%`;
 
   // Checklist (localized for EN/HI/AS/BN)
   const cat = /Ginger/i.test(activeCrop) ? 'rhizome' : (/Pineapple|Mandarin/i.test(activeCrop) ? 'fruit' : 'dry');
@@ -1170,8 +1471,13 @@ function renderWeatherCard(weather) {
   badgeEl.textContent = weather.source === 'open_meteo_live' ? 'Open-Meteo Live' : 'Cluster Satellite Baseline';
   const box = document.getElementById('weather-verdict-box');
   box.className = 'weather-verdict' + (weather.status === 'HOLD_RAIN_RISK' ? ' risk' : (weather.status === 'CAUTION_SHADE_COVER' ? ' warn' : ''));
-  document.getElementById('weather-headline').textContent = (weather.status === 'HOLD_RAIN_RISK' ? '🔴 ' : (weather.status === 'CAUTION_SHADE_COVER' ? '🟡 ' : '🟢 ')) + weather.headline;
+  const icon = weather.status === 'HOLD_RAIN_RISK' ? '🔴 ' : (weather.status === 'CAUTION_SHADE_COVER' ? '🟡 ' : '🟢 ');
+  document.getElementById('weather-headline').textContent = icon + weather.headline;
   document.getElementById('weather-tip').textContent = weather.actionTip;
+
+  const d0 = (weather.days && weather.days[0]) || { maxTempC: 22, humidityPct: 58 };
+  const shortStatus = weather.status === 'HOLD_RAIN_RISK' ? 'Rain alert' : (weather.status === 'CAUTION_SHADE_COVER' ? 'Use shade cover' : 'Optimal harvest');
+  document.getElementById('prev-weather').textContent = `${d0.maxTempC}°C · ${d0.humidityPct}% RH · ${shortStatus}`;
 
   const locMap = { en: 'en-IN', hi: 'hi-IN', as: 'as-IN', bn: 'bn-IN' };
   const tW = I18N[curLang];
@@ -1189,10 +1495,8 @@ function renderWeatherCard(weather) {
 
 async function loadWeatherForCrop() {
   const info = getCropInfo(activeCrop);
-  const subEl = document.getElementById('weather-cluster-sub');
-  subEl.textContent = `${info.cluster}, ${info.state} (${info.lat}°N, ${info.lon}°E)`;
+  document.getElementById('weather-cluster-sub').textContent = `${info.cluster}, ${info.state} (${info.lat}°N, ${info.lon}°E)`;
 
-  // Render cached or cluster baseline immediately so slow conference Wi-Fi never blocks UI
   let cached = null;
   try {
     const map = JSON.parse(localStorage.getItem('of_weather_cache_v1') || '{}');
@@ -1201,8 +1505,6 @@ async function loadWeatherForCrop() {
   renderWeatherCard(cached || getBaselineWeather(info));
 
   let weather = null;
-
-  // 1. Try serverless /api/advisory with strict 1.5s timeout
   try {
     const res = await fetchWithTimeout(`/api/advisory?crop=${encodeURIComponent(activeCrop)}&lang=${curLang}`, 1500);
     if (res.ok) {
@@ -1211,7 +1513,6 @@ async function loadWeatherForCrop() {
     }
   } catch (e) {}
 
-  // 2. Direct Open-Meteo fallback with strict 2.5s timeout
   if (!weather) {
     try {
       const omUrl = `https://api.open-meteo.com/v1/forecast?latitude=${info.lat}&longitude=${info.lon}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,relative_humidity_2m_mean&timezone=Asia%2FKolkata&forecast_days=5`;
@@ -1265,7 +1566,7 @@ function setJourneyStage(stage) {
 async function submitFarmerCommit(evt) {
   evt.preventDefault();
   const btn = document.getElementById('commit-btn');
-  const slot = document.getElementById('farmer-pass-slot');
+  const slot = document.getElementById('lot-pass-slot');
   const info = getCropInfo(activeCrop);
   const name = document.getElementById('f-name').value.trim();
   const phone = document.getElementById('f-phone').value.trim();
@@ -1308,7 +1609,6 @@ async function submitFarmerCommit(evt) {
     }
   } catch (e) {}
 
-  // Save to localStorage so Ops & Field Agent apps see this farmer immediately too!
   const localC = getLocalJson('of_commitments_v1');
   localC.unshift(comm);
   localStorage.setItem('of_commitments_v1', JSON.stringify(localC.slice(0, 50)));
@@ -1372,13 +1672,14 @@ function lookupFarmer() {
 
   const slot = document.getElementById('farmer-pass-slot');
   if (!found) {
-    slot.innerHTML = `<div style="margin-top:14px;padding:13px;border-radius:12px;background:var(--amber-soft);border:1px solid var(--amber-border);font-size:13px;color:var(--amber)">No pass found for <strong>${escapeHtml(q)}</strong> yet. Fill your name &amp; tonnes above to get your instant Digital Farmer Pass!</div>`;
+    slot.innerHTML = `<div style="margin-top:14px;padding:13px;border-radius:12px;background:var(--amber-soft);border:1px solid var(--amber-border);font-size:13px;color:var(--amber)">No pass found for <strong>${escapeHtml(q)}</strong> yet. Open "Join Lot" to get your instant Digital Farmer Pass!</div>`;
     return;
   }
 
   if (found.crop && FALLBACK_DATA[found.crop]) {
     activeCrop = found.crop;
     document.getElementById('crop-sel').value = found.crop;
+    document.getElementById('ws-crop-sel').value = found.crop;
   }
   document.getElementById('f-name').value = found.name || '';
   document.getElementById('f-phone').value = found.phone || '';
@@ -1387,7 +1688,6 @@ function lookupFarmer() {
   renderCropEverything();
   loadWeatherForCrop();
 
-  // Check if farmer has a verified 48-Hr Grading Log!
   const allGrades = [...getLocalJson('of_grading_logs_v1'), ...serverState.gradingLogs, ...DEMO_GRADES_LOCAL];
   const gradeLog = allGrades.find((g) => String(g.farmer_code || '').toUpperCase() === String(found.farmer_code).toUpperCase());
   const info = getCropInfo(activeCrop);
@@ -1449,11 +1749,15 @@ async function runAdvisoryQuery(question) {
   box.textContent = 'Analyzing crop specs & live village weather...';
 
   try {
+    const ctrl = new AbortController();
+    const tmr = setTimeout(() => ctrl.abort(), 5000);
     const res = await fetch('/api/advisory', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ crop: activeCrop, question, lang: curLang })
+      body: JSON.stringify({ crop: activeCrop, question, lang: curLang }),
+      signal: ctrl.signal
     });
+    clearTimeout(tmr);
     if (res.ok) {
       const data = await res.json();
       if (data && data.ok && data.answer) {
@@ -1464,14 +1768,13 @@ async function runAdvisoryQuery(question) {
     }
   } catch (e) {}
 
-  // Offline / static localhost fallback
   const info = getCropInfo(activeCrop);
   const ql = question.toLowerCase();
   if (/buyer|neramac|price|sell|mandi/.test(ql)) {
     box.textContent = [
       `• Farm-Gate vs Direct: Middlemen offer ~₹${info.mandi}/kg for ${activeCrop}, while export lots reach ₹${info.exportFresh}/kg.`,
       `• Direct Pool Rate: Joining OneFarm's 20–50t graded lot connects you directly to NERAMAC & verified buyers at ~₹${info.target}/kg (zero middleman).`,
-      `• Next Step: Use the "Join 20t Lot" card above or message YES on WhatsApp (+91 8368289737).`
+      `• Next Step: Open the "Join Lot" tab or message YES on WhatsApp (+91 8368289737).`
     ].join('\n');
   } else if (/moist|grade|qc|crate/.test(ql)) {
     box.textContent = [
@@ -1494,17 +1797,27 @@ async function runAdvisoryQuery(question) {
   }
 }
 
+function updateVoiceBtnUi() {
+  const t = I18N[curLang];
+  ['voice-btn', 'ws-voice-btn'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('speaking', isSpeaking);
+  });
+  ['ui-listen-btn', 'ws-listen-btn'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = isSpeaking ? t.stopBtn : t.listenBtn;
+  });
+}
+
 function toggleVoiceSummary() {
   if (!('speechSynthesis' in window)) {
     alert('Voice read-aloud is not supported in this browser.');
     return;
   }
-  const btn = document.getElementById('voice-btn');
   if (isSpeaking) {
     window.speechSynthesis.cancel();
     isSpeaking = false;
-    btn.classList.remove('speaking');
-    document.getElementById('ui-listen-btn').textContent = I18N[curLang].listenBtn;
+    updateVoiceBtnUi();
     return;
   }
 
@@ -1531,13 +1844,11 @@ function toggleVoiceSummary() {
   utter.rate = 0.96;
   utter.onend = () => {
     isSpeaking = false;
-    btn.classList.remove('speaking');
-    document.getElementById('ui-listen-btn').textContent = I18N[curLang].listenBtn;
+    updateVoiceBtnUi();
   };
   utter.onerror = utter.onend;
   isSpeaking = true;
-  btn.classList.add('speaking');
-  document.getElementById('ui-listen-btn').textContent = I18N[curLang].stopBtn;
+  updateVoiceBtnUi();
   window.speechSynthesis.speak(utter);
 }
 
@@ -1575,38 +1886,21 @@ function verifyDeckPin() {
 }
 function launchDeck(url) { closeDeckModal(); window.open(url, '_blank'); }
 
-/* Desktop PWA Install & Reliable In-App Refresh Notification */
+/* Desktop PWA Install & Offline Service Worker */
 let deferredPwaPrompt = null;
-function showPwaUpdateBanner() {
-  if (document.getElementById('pwa-update-toast')) return;
-  const t = document.createElement('div');
-  t.id = 'pwa-update-toast';
-  t.setAttribute('role', 'status');
-  t.style.cssText = 'position:fixed;right:16px;bottom:82px;z-index:260;background:#1E1B4B;color:#FFFFFF;padding:11px 14px;border-radius:14px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:0 14px 36px rgba(30,27,75,0.26);border:1px solid rgba(255,255,255,0.12);max-width:calc(100vw - 32px)';
-  t.innerHTML = '<span>✨ A newer version of OneFarm is ready</span><button onclick="location.reload()" style="border:none;background:#14B8A6;color:#FFFFFF;font-weight:700;padding:6px 12px;border-radius:100px;cursor:pointer;font-size:12px;white-space:nowrap">Refresh Now</button><button onclick="this.parentElement.remove()" aria-label="Dismiss" style="border:none;background:transparent;color:rgba(255,255,255,0.7);font-size:16px;line-height:1;cursor:pointer;padding:2px 4px">×</button>';
-  document.body.appendChild(t);
-}
 if ('serviceWorker' in navigator) {
   let hadController = Boolean(navigator.serviceWorker.controller);
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!hadController) { hadController = true; return; }
-    showPwaUpdateBanner();
+    if (document.getElementById('pwa-update-toast')) return;
+    const t = document.createElement('div');
+    t.id = 'pwa-update-toast';
+    t.style.cssText = 'position:fixed;right:18px;bottom:84px;z-index:250;background:#1E1B4B;color:#FFFFFF;padding:10px 14px;border-radius:100px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:0 12px 32px rgba(30,27,75,0.22)';
+    t.innerHTML = '<span>New OneFarm update ready</span><button onclick="location.reload()" style="border:none;background:#14B8A6;color:#FFFFFF;font-weight:700;padding:5px 11px;border-radius:100px;cursor:pointer;font-size:12px">Reload</button>';
+    document.body.appendChild(t);
   });
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').then((reg) => {
-      if (reg.waiting && navigator.serviceWorker.controller) showPwaUpdateBanner();
-      reg.addEventListener('updatefound', () => {
-        const nw = reg.installing;
-        if (!nw) return;
-        nw.addEventListener('statechange', () => {
-          if (nw.state === 'installed' && navigator.serviceWorker.controller) showPwaUpdateBanner();
-        });
-      });
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') reg.update().catch(() => {});
-      });
-      setInterval(() => reg.update().catch(() => {}), 5 * 60 * 1000);
-    }).catch(() => {});
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
   });
 }
 window.addEventListener('beforeinstallprompt', (e) => {
