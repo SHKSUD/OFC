@@ -8,22 +8,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --canvas:#F5F5F7;
-  --surface:#FFFFFF;
-  --sub:#FBFBFD;
-  --tint:#F2F7F3;
-  --warm:#FAF7F2;
+  --canvas:#F4F2EA;
+  --surface:#FFFDF8;
+  --sub:#ECE9DE;
+  --tint:#EAF3E2;
+  --warm:#F6F1E4;
 
-  --ink:#1D1D1F;
-  --ink2:#515154;
-  --ink3:#86868B;
+  --ink:#2C1A07;
+  --ink2:#4E4436;
+  --ink3:#7A6F5E;
 
-  --line:rgba(29,29,31,0.08);
-  --line2:rgba(29,29,31,0.14);
+  --line:rgba(74,43,10,0.10);
+  --line2:rgba(74,43,10,0.18);
 
-  --green:#247A37;
-  --green-hi:#2E9144;
-  --green-soft:rgba(36,122,55,0.09);
+  --green:#2D6224;
+  --green-hi:#3B7B2E;
+  --leaf:#7BC142;
+  --green-soft:rgba(45,98,36,0.10);
+  --earth:#4A2B0A;
   --amber:#9A5B13;
   --red:#C9362B;
   --wa:#1FA855;
@@ -69,37 +71,38 @@ nav{position:sticky;top:0;z-index:900;height:64px;display:flex;align-items:cente
 .card-tint{background:var(--tint);border:1px solid rgba(36,122,55,0.18);border-radius:var(--r);padding:24px}
 
 /* ── OPENAI-INSPIRED LANDING HERO & EDITORIAL BENTO ── */
-.oa-hero{background:#FFFFFF;padding:86px 24px 54px;text-align:center}
+.oa-hero{background:linear-gradient(180deg,#EAEFE0 0%,#F4F2EA 62%,#F4F2EA 100%);padding:56px 24px 52px;text-align:center}
 .oa-hero-inner{max-width:740px;margin:0 auto}
-.oa-q{font-size:clamp(28px,3.6vw,38px);font-weight:600;letter-spacing:-0.03em;color:#0F172A;margin-bottom:26px;line-height:1.15}
-.oa-prompt{display:flex;align-items:center;gap:12px;background:#FFFFFF;border:1px solid rgba(15,23,42,0.12);border-radius:24px;padding:12px 14px 12px 22px;box-shadow:0 8px 30px rgba(15,23,42,0.055);transition:border-color .16s,box-shadow .16s;max-width:700px;margin:0 auto}
-.oa-prompt:focus-within{border-color:#0F766E;box-shadow:0 12px 36px rgba(15,118,110,0.10)}
-.oa-prompt input{flex:1;min-width:0;border:none;outline:none;font-size:15.5px;color:#0F172A;background:transparent;padding:8px 0;font-family:var(--font)}
-.oa-prompt input::placeholder{color:#64748B}
-.oa-send{width:40px;height:40px;border-radius:50%;border:none;background:#0F172A;color:#FFFFFF;font-size:18px;font-weight:700;cursor:pointer;display:grid;place-items:center;flex-shrink:0;transition:transform .14s,background .14s}
-.oa-send:hover{background:#0F766E;transform:translateY(-1px)}
+.oa-brand-logo{height:108px;width:auto;display:block;margin:0 auto 18px;filter:drop-shadow(0 6px 18px rgba(45,98,36,0.10))}
+.oa-q{font-size:clamp(28px,3.6vw,38px);font-weight:700;letter-spacing:-0.03em;color:var(--earth);margin-bottom:24px;line-height:1.15}
+.oa-prompt{display:flex;align-items:center;gap:12px;background:#FFFDF8;border:1.5px solid rgba(45,98,36,0.18);border-radius:24px;padding:12px 14px 12px 22px;box-shadow:0 10px 30px rgba(74,43,10,0.07);transition:border-color .16s,box-shadow .16s;max-width:700px;margin:0 auto}
+.oa-prompt:focus-within{border-color:var(--green);box-shadow:0 12px 36px rgba(45,98,36,0.14)}
+.oa-prompt input{flex:1;min-width:0;border:none;outline:none;font-size:15.5px;color:var(--ink);background:transparent;padding:8px 0;font-family:var(--font)}
+.oa-prompt input::placeholder{color:#7A6F5E}
+.oa-send{width:40px;height:40px;border-radius:50%;border:none;background:var(--green);color:#FFFFFF;font-size:18px;font-weight:700;cursor:pointer;display:grid;place-items:center;flex-shrink:0;transition:transform .14s,background .14s}
+.oa-send:hover{background:var(--earth);transform:translateY(-1px)}
 .oa-chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
-.oa-chip{font-size:13px;font-weight:500;color:#334155;background:#FFFFFF;border:1px solid rgba(15,23,42,0.12);padding:8px 15px;border-radius:100px;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:5px}
-.oa-chip:hover{background:#F1F5F9;color:#0F172A;border-color:rgba(15,23,42,0.24)}
-.oa-sub{font-size:13.5px;color:#64748B;margin-top:20px;max-width:580px;margin-left:auto;margin-right:auto;line-height:1.55}
+.oa-chip{font-size:13px;font-weight:600;color:var(--ink2);background:#FFFDF8;border:1px solid rgba(74,43,10,0.14);padding:8px 15px;border-radius:100px;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:5px}
+.oa-chip:hover{background:var(--tint);color:var(--green);border-color:rgba(45,98,36,0.30)}
+.oa-sub{font-size:13.5px;color:var(--ink2);margin-top:20px;max-width:580px;margin-left:auto;margin-right:auto;line-height:1.55}
 
-.oa-bento-wrap{background:#FFFFFF;padding:10px 32px 68px;border-bottom:1px solid var(--line)}
+.oa-bento-wrap{background:var(--canvas);padding:10px 32px 68px;border-bottom:1px solid var(--line)}
 .oa-bento{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.45fr 1fr;gap:28px;align-items:start}
 .oa-bento > .oa-card{position:sticky;top:84px}
-.oa-card{display:block;cursor:pointer;text-decoration:none;color:inherit;group:true}
-.oa-media{width:100%;border-radius:16px;overflow:hidden;background:#F1F5F9;margin-bottom:14px;position:relative}
+.oa-card{display:block;cursor:pointer;text-decoration:none;color:inherit}
+.oa-media{width:100%;border-radius:16px;overflow:hidden;background:#E8E3D5;margin-bottom:14px;position:relative;box-shadow:0 6px 24px rgba(74,43,10,0.06)}
 .oa-media.tall{aspect-ratio:16/11}
 .oa-media.sq{aspect-ratio:16/9}
 .oa-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s cubic-bezier(0.22,1,0.36,1)}
 .oa-card:hover .oa-media img{transform:scale(1.03)}
-.oa-card-title{font-size:24px;font-weight:600;letter-spacing:-0.025em;line-height:1.2;color:#0F172A;margin-bottom:6px}
+.oa-card-title{font-size:24px;font-weight:700;letter-spacing:-0.025em;line-height:1.2;color:var(--earth);margin-bottom:6px}
 .oa-card-title.sm{font-size:17.5px;line-height:1.28}
-.oa-card-meta{font-size:13px;color:#64748B;font-weight:500}
-.oa-card-meta strong{color:#0F766E;font-weight:600}
+.oa-card-meta{font-size:13px;color:var(--ink2);font-weight:500}
+.oa-card-meta strong{color:var(--green);font-weight:700}
 .oa-stack{display:flex;flex-direction:column;gap:26px}
-.oa-graphic{width:100%;height:100%;background:linear-gradient(135deg,#1E1B4B 0%,#0F766E 100%);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:26px 28px;color:#FFFFFF}
-.oa-graphic .og-num{font-size:44px;font-weight:700;letter-spacing:-0.04em;line-height:1}
-.oa-graphic .og-lbl{font-size:13.5px;opacity:0.86;margin-top:8px}
+.oa-graphic{width:100%;height:100%;background:linear-gradient(135deg,#2D6224 0%,#4A2B0A 100%);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:26px 28px;color:#FFFFFF}
+.oa-graphic .og-num{font-size:44px;font-weight:700;letter-spacing:-0.04em;line-height:1;color:#E8F8D5}
+.oa-graphic .og-lbl{font-size:13.5px;opacity:0.92;margin-top:8px}
 @media(max-width:940px){
   .oa-bento{grid-template-columns:1fr}
   .oa-bento > .oa-card{position:static}
@@ -255,10 +258,10 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:40px 3
 <body>
 
 <!-- NAV -->
-<nav style="background:#FFFFFF;border-bottom:none">
-  <a href="landing.html" class="logo">
-    <span class="logo-mark" style="background:#0F766E">O</span>
-    <span>OneFarm</span>
+<nav style="background:rgba(244,242,234,0.92);border-bottom:1px solid rgba(74,43,10,0.08)">
+  <a href="landing.html" class="logo" style="color:var(--earth)">
+    <img src="assets/onefarm-mark.png" alt="One Farm" style="width:32px;height:32px;object-fit:contain;display:block">
+    <span>One Farm</span>
   </a>
   <div class="nav-mid">
     <a href="#how-it-works">How It Works</a>
@@ -268,14 +271,15 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:40px 3
     <a href="#calendar">Crop Calendar</a>
   </div>
   <div class="nav-r">
-    <button class="btn" style="background:#F4F4F5;border-color:transparent" onclick="openPinModal()">🔒 Deck</button>
-    <a href="index.html" class="btn btn-pri">Open Farmer App ↗</a>
+    <button class="btn" style="background:rgba(74,43,10,0.06);border-color:transparent;color:var(--earth)" onclick="openPinModal()">🔒 Deck</button>
+    <a href="index.html" class="btn btn-green">Open Farmer App ↗</a>
   </div>
 </nav>
 
 <!-- 0. OPENAI-INSPIRED USER-FIRST LANDING SECTION -->
 <section class="oa-hero" id="top">
   <div class="oa-hero-inner">
+    <img src="assets/onefarm-logo.png" alt="One Farm — Organic North East" class="oa-brand-logo">
     <h1 class="oa-q">What can OneFarm help with?</h1>
     <form class="oa-prompt" onsubmit="launchOneFarmPrompt(event)">
       <input id="oa-prompt-in" type="text" placeholder="Check today’s Karbi Anglong ginger rate vs. NERAMAC direct..." autocomplete="off">
