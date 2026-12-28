@@ -1333,6 +1333,13 @@ async function initApp() {
 
   renderCropEverything();
   loadWeatherForCrop();
+
+  const qParam = new URLSearchParams(window.location.search).get('q');
+  if (qParam && qParam.trim()) {
+    openTool('ai');
+    document.getElementById('ai-in').value = qParam.trim();
+    runAdvisoryQuery(qParam.trim());
+  }
 }
 
 function onCropChange(val) {

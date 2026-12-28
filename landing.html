@@ -68,6 +68,43 @@ nav{position:sticky;top:0;z-index:900;height:64px;display:flex;align-items:cente
 .card-sub{background:var(--sub);border:1px solid var(--line);border-radius:14px;padding:18px}
 .card-tint{background:var(--tint);border:1px solid rgba(36,122,55,0.18);border-radius:var(--r);padding:24px}
 
+/* ── OPENAI-INSPIRED LANDING HERO & EDITORIAL BENTO ── */
+.oa-hero{background:#FFFFFF;padding:86px 24px 54px;text-align:center}
+.oa-hero-inner{max-width:740px;margin:0 auto}
+.oa-q{font-size:clamp(28px,3.6vw,38px);font-weight:600;letter-spacing:-0.03em;color:#0F172A;margin-bottom:26px;line-height:1.15}
+.oa-prompt{display:flex;align-items:center;gap:12px;background:#FFFFFF;border:1px solid rgba(15,23,42,0.12);border-radius:24px;padding:12px 14px 12px 22px;box-shadow:0 8px 30px rgba(15,23,42,0.055);transition:border-color .16s,box-shadow .16s;max-width:700px;margin:0 auto}
+.oa-prompt:focus-within{border-color:#0F766E;box-shadow:0 12px 36px rgba(15,118,110,0.10)}
+.oa-prompt input{flex:1;min-width:0;border:none;outline:none;font-size:15.5px;color:#0F172A;background:transparent;padding:8px 0;font-family:var(--font)}
+.oa-prompt input::placeholder{color:#64748B}
+.oa-send{width:40px;height:40px;border-radius:50%;border:none;background:#0F172A;color:#FFFFFF;font-size:18px;font-weight:700;cursor:pointer;display:grid;place-items:center;flex-shrink:0;transition:transform .14s,background .14s}
+.oa-send:hover{background:#0F766E;transform:translateY(-1px)}
+.oa-chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+.oa-chip{font-size:13px;font-weight:500;color:#334155;background:#FFFFFF;border:1px solid rgba(15,23,42,0.12);padding:8px 15px;border-radius:100px;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:5px}
+.oa-chip:hover{background:#F1F5F9;color:#0F172A;border-color:rgba(15,23,42,0.24)}
+.oa-sub{font-size:13.5px;color:#64748B;margin-top:20px;max-width:580px;margin-left:auto;margin-right:auto;line-height:1.55}
+
+.oa-bento-wrap{background:#FFFFFF;padding:10px 32px 68px;border-bottom:1px solid var(--line)}
+.oa-bento{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.45fr 1fr;gap:28px;align-items:start}
+.oa-card{display:block;cursor:pointer;text-decoration:none;color:inherit;group:true}
+.oa-media{width:100%;border-radius:16px;overflow:hidden;background:#F1F5F9;margin-bottom:14px;position:relative}
+.oa-media.tall{aspect-ratio:16/11}
+.oa-media.sq{aspect-ratio:16/9}
+.oa-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s cubic-bezier(0.22,1,0.36,1)}
+.oa-card:hover .oa-media img{transform:scale(1.03)}
+.oa-card-title{font-size:24px;font-weight:600;letter-spacing:-0.025em;line-height:1.2;color:#0F172A;margin-bottom:6px}
+.oa-card-title.sm{font-size:17.5px;line-height:1.28}
+.oa-card-meta{font-size:13px;color:#64748B;font-weight:500}
+.oa-card-meta strong{color:#0F766E;font-weight:600}
+.oa-stack{display:flex;flex-direction:column;gap:26px}
+.oa-graphic{width:100%;height:100%;background:linear-gradient(135deg,#1E1B4B 0%,#0F766E 100%);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:26px 28px;color:#FFFFFF}
+.oa-graphic .og-num{font-size:44px;font-weight:700;letter-spacing:-0.04em;line-height:1}
+.oa-graphic .og-lbl{font-size:13.5px;opacity:0.86;margin-top:8px}
+@media(max-width:940px){
+  .oa-bento{grid-template-columns:1fr}
+  .oa-hero{padding:52px 16px 36px}
+  .oa-bento-wrap{padding:10px 16px 48px}
+}
+
 /* ── HERO ── */
 .hero{padding:64px 32px 68px;background:var(--surface);border-bottom:1px solid var(--line)}
 .hero-grid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.05fr 0.95fr;gap:48px;align-items:center}
@@ -216,25 +253,88 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:40px 3
 <body>
 
 <!-- NAV -->
-<nav>
-  <a href="#" class="logo">
-    <span class="logo-mark">O</span>
+<nav style="background:#FFFFFF;border-bottom:none">
+  <a href="landing.html" class="logo">
+    <span class="logo-mark" style="background:#0F766E">O</span>
     <span>OneFarm</span>
   </a>
   <div class="nav-mid">
     <a href="#how-it-works">How It Works</a>
-    <a href="#onboard">Farmer Onboarding</a>
-    <a href="#signal">WhatsApp Signal &amp; AI</a>
+    <a href="#onboard">Onboarding</a>
+    <a href="#signal">WhatsApp &amp; AI</a>
     <a href="#market">Direct Market</a>
     <a href="#calendar">Crop Calendar</a>
   </div>
   <div class="nav-r">
-    <button class="btn" onclick="openPinModal()">🔒 Deck</button>
-    <button class="btn btn-green" onclick="document.getElementById('onboard').scrollIntoView({behavior:'smooth'})">Onboard Farmer</button>
+    <button class="btn" style="background:#F4F4F5;border-color:transparent" onclick="openPinModal()">🔒 Deck</button>
+    <a href="index.html" class="btn btn-pri">Open Farmer App ↗</a>
   </div>
 </nav>
 
-<!-- 1. HERO -->
+<!-- 0. OPENAI-INSPIRED USER-FIRST LANDING SECTION -->
+<section class="oa-hero" id="top">
+  <div class="oa-hero-inner">
+    <h1 class="oa-q">What can OneFarm help with?</h1>
+    <form class="oa-prompt" onsubmit="launchOneFarmPrompt(event)">
+      <input id="oa-prompt-in" type="text" placeholder="Check today’s Karbi Anglong ginger rate vs. NERAMAC direct..." autocomplete="off">
+      <button type="submit" class="oa-send" aria-label="Ask OneFarm">↑</button>
+    </form>
+    <div class="oa-chips">
+      <a href="index.html" class="oa-chip">Open Farmer App ↗</a>
+      <button type="button" class="oa-chip" onclick="document.getElementById('signal').scrollIntoView({behavior:'smooth'})">Monday Price Signal</button>
+      <a href="agent.html" class="oa-chip">48-Hr Grading</a>
+      <button type="button" class="oa-chip" onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'});playFilm()">Watch 1080p Film</button>
+      <button type="button" class="oa-chip" onclick="document.getElementById('market').scrollIntoView({behavior:'smooth'})">Direct Buyers</button>
+    </div>
+    <p class="oa-sub">The Agri 4.0 specialist for Himalayan &amp; Northeast GI hill clusters — weekly WhatsApp rates, 48-hr village grading, and direct NERAMAC &amp; export sales.</p>
+  </div>
+</section>
+
+<!-- PEAKING ASYMMETRIC EDITORIAL BENTO GRID -->
+<section class="oa-bento-wrap">
+  <div class="oa-bento">
+    <!-- Left Flagship Story -->
+    <a href="index.html" class="oa-card">
+      <div class="oa-media tall">
+        <img src="assets/traction/karbi-farmers.jpg" alt="Karbi Anglong hill farmers partnering with OneFarm">
+      </div>
+      <div class="oa-card-title">Himalayan &amp; Northeast GI Hill-Cluster Specialist</div>
+      <div class="oa-card-meta"><strong>Live Pilot</strong> · Assam, Uttarakhand &amp; Chhattisgarh · Zero Middlemen</div>
+    </a>
+
+    <!-- Right Stacked Visual Stories -->
+    <div class="oa-stack">
+      <a href="#signal" class="oa-card">
+        <div class="oa-media sq">
+          <img src="assets/traction/kyf-stall-wide.jpg" alt="OneFarm organic hill produce showcase">
+        </div>
+        <div class="oa-card-title sm">From ₹60/kg mandi to ₹68–₹680 direct export value</div>
+        <div class="oa-card-meta"><strong>Monday 3-Number Signal</strong> · 1-on-1 WhatsApp</div>
+      </a>
+
+      <a href="agent.html" class="oa-card">
+        <div class="oa-media sq">
+          <div class="oa-graphic">
+            <div class="og-num">30% → 8%</div>
+            <div class="og-lbl">Post-harvest rot cut via 48-hr village moisture grading &amp; breathable crates</div>
+          </div>
+        </div>
+        <div class="oa-card-title sm">48-hour village grading with digital QC receipts</div>
+        <div class="oa-card-meta"><strong>Agri 4.0 Field App</strong> · Zero Inventory Balance Sheet</div>
+      </a>
+
+      <a href="#market" class="oa-card">
+        <div class="oa-media sq">
+          <img src="assets/traction/customer-demand.jpg" alt="Direct buyer pull for GI hill produce">
+        </div>
+        <div class="oa-card-title sm">Direct NERAMAC &amp; verified export buyer linkage</div>
+        <div class="oa-card-meta"><strong>20–50t Pooled Lots</strong> · 200+ Smallholder Farmers</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 1. LIVE METRICS & PRICE BOARD -->
 <section class="hero">
   <div class="hero-grid">
     <div>
@@ -977,6 +1077,27 @@ function showCal(k, btn){
   document.getElementById('cal-tip').textContent = d.tip;
   document.getElementById('cal-hd').innerHTML = '<tr><th>Crop</th>' + MO.map(m=>`<th>${m}</th>`).join('') + '</tr>';
   document.getElementById('cal-bd').innerHTML = d.crops.map(c => `<tr><td>${c.n}</td>` + c.m.map(a=>`<td><div class="cpill ${a}">${LBL[a]}</div></td>`).join('') + '</tr>').join('');
+}
+
+/* ── OPENAI-STYLE ROTATING PROMPT PLACEHOLDER & HANDOFF ── */
+const OA_HINTS = [
+  'Check today’s Karbi Anglong ginger rate vs. NERAMAC direct...',
+  'Is it safe to harvest Pahadi ginger in Almora this week?',
+  'How do I cut post-harvest rot from 30% to 8% in 48 hours?',
+  'Pool 1.5 tonnes into this week’s 20t export lot...'
+];
+let oaIdx = 0;
+setInterval(() => {
+  const inp = document.getElementById('oa-prompt-in');
+  if (inp && document.activeElement !== inp && !inp.value) {
+    oaIdx = (oaIdx + 1) % OA_HINTS.length;
+    inp.placeholder = OA_HINTS[oaIdx];
+  }
+}, 3200);
+function launchOneFarmPrompt(evt) {
+  evt.preventDefault();
+  const q = (document.getElementById('oa-prompt-in').value || '').trim();
+  window.location.href = q ? ('index.html?q=' + encodeURIComponent(q)) : 'index.html';
 }
 
 /* ── INIT ── */
