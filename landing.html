@@ -138,7 +138,7 @@ nav{position:sticky;top:0;z-index:900;height:64px;display:flex;align-items:cente
 .pr-exp strong{font-size:13.5px;color:var(--green);display:block}
 .pr-exp span{font-size:10.5px;color:var(--ink3)}
 
-.wx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.wx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .wx-cell{background:var(--canvas);border-radius:11px;padding:9px 6px;text-align:center}
 .wx-st{font-size:10px;font-weight:600;text-transform:uppercase;color:var(--ink3)}
 .wx-t{font-size:18px;font-weight:600;color:var(--ink);margin:2px 0;font-variant-numeric:tabular-nums}
@@ -352,7 +352,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:40px 3
         <button class="btn btn-lg" onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'});playFilm()">▶ Watch 1080p Film</button>
       </div>
       <div class="hero-stats">
-        <div><div class="hs-val">8 + 1</div><div class="hs-lbl">NE States + Chhattisgarh</div></div>
+        <div><div class="hs-val">10</div><div class="hs-lbl">Himalayan, NE &amp; CG States</div></div>
         <div><div class="hs-val">13</div><div class="hs-lbl">GI-Tagged Agri Produces</div></div>
         <div><div class="hs-val">48 hrs</div><div class="hs-lbl">Village Grading SLA</div></div>
         <div><div class="hs-val">30→8%</div><div class="hs-lbl">Post-Harvest Rot Cut</div></div>
@@ -388,14 +388,15 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:40px 3
           <span class="badge-soft">Open-Meteo Live</span>
         </div>
         <div class="wx-grid">
-          <div class="wx-cell"><div class="wx-st">Assam</div><div class="wx-t" id="wx-0">—°</div><div class="wx-c">Syncing</div></div>
-          <div class="wx-cell"><div class="wx-st">Meghalaya</div><div class="wx-t" id="wx-1">—°</div><div class="wx-c">Syncing</div></div>
-          <div class="wx-cell"><div class="wx-st">Manipur</div><div class="wx-t" id="wx-2">—°</div><div class="wx-c">Syncing</div></div>
-          <div class="wx-cell"><div class="wx-st">Nagaland</div><div class="wx-t" id="wx-3">—°</div><div class="wx-c">Syncing</div></div>
-          <div class="wx-cell"><div class="wx-st">Sikkim</div><div class="wx-t" id="wx-4">—°</div><div class="wx-c">Syncing</div></div>
-          <div class="wx-cell"><div class="wx-st">Mizoram</div><div class="wx-t" id="wx-5">—°</div><div class="wx-c">Syncing</div></div>
-          <div class="wx-cell"><div class="wx-st">Tripura</div><div class="wx-t" id="wx-6">—°</div><div class="wx-c">Syncing</div></div>
-          <div class="wx-cell"><div class="wx-st">Arunachal</div><div class="wx-t" id="wx-7">—°</div><div class="wx-c">Syncing</div></div>
+          <div class="wx-cell"><div class="wx-st">Uttarakhand</div><div class="wx-t" id="wx-8">19°C</div><div class="wx-c">Clear</div></div>
+          <div class="wx-cell"><div class="wx-st">Assam</div><div class="wx-t" id="wx-0">25°C</div><div class="wx-c">Fair</div></div>
+          <div class="wx-cell"><div class="wx-st">Meghalaya</div><div class="wx-t" id="wx-1">18°C</div><div class="wx-c">Mist</div></div>
+          <div class="wx-cell"><div class="wx-st">Manipur</div><div class="wx-t" id="wx-2">23°C</div><div class="wx-c">Clear</div></div>
+          <div class="wx-cell"><div class="wx-st">Nagaland</div><div class="wx-t" id="wx-3">21°C</div><div class="wx-c">Fair</div></div>
+          <div class="wx-cell"><div class="wx-st">Sikkim</div><div class="wx-t" id="wx-4">16°C</div><div class="wx-c">Clear</div></div>
+          <div class="wx-cell"><div class="wx-st">Mizoram</div><div class="wx-t" id="wx-5">22°C</div><div class="wx-c">Fair</div></div>
+          <div class="wx-cell"><div class="wx-st">Tripura</div><div class="wx-t" id="wx-6">26°C</div><div class="wx-c">Clear</div></div>
+          <div class="wx-cell"><div class="wx-st">Arunachal</div><div class="wx-t" id="wx-7">17°C</div><div class="wx-c">Fair</div></div>
         </div>
       </div>
     </div>
@@ -464,7 +465,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:40px 3
             <div class="ff"><label>Farmer Full Name</label><input id="ob-name" value="Rongbong Terang" oninput="syncPass()"></div>
             <div class="ff"><label>State</label>
               <select id="ob-state" onchange="onStateChg()">
-                <option>Assam</option><option>Tripura</option><option>Meghalaya</option><option>Manipur</option>
+                <option>Assam</option><option>Uttarakhand</option><option>Tripura</option><option>Meghalaya</option><option>Manipur</option>
                 <option>Nagaland</option><option>Sikkim</option><option>Mizoram</option><option>Arunachal Pradesh</option><option>Chhattisgarh</option>
               </select>
             </div>
@@ -485,6 +486,9 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:40px 3
             <div class="ff"><label>Primary Produce</label>
               <select id="ob-crop" onchange="syncPass()">
                 <option value="ginger">Karbi Anglong Ginger (Ref: ₹63–70/kg)</option>
+                <option value="pahadiginger">Pahadi Ginger · Uttarakhand (Ref: ₹62–68/kg)</option>
+                <option value="tejpatta">Uttarakhand GI Tejpatta (Ref: ₹110–120/kg)</option>
+                <option value="rajma">Munsiyari Rajma · GI (Ref: ₹185–205/kg)</option>
                 <option value="pineapple">Queen Pineapple (Ref: ₹12–18/kg)</option>
                 <option value="mandarin">Khasi Mandarin (Ref: ₹42/kg)</option>
                 <option value="blackrice">Chak-Hao Black Rice (Ref: ₹110/kg)</option>
@@ -594,7 +598,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:40px 3
 
       <div class="chat-card">
         <div class="chat-hd">
-          <div><strong style="font-size:14px">OneFarm AI Advisor</strong><div style="font-size:11.5px;color:var(--green)" id="ai-lbl">NER &amp; CG Agronomy Expert · Active</div></div>
+          <div><strong style="font-size:14px">OneFarm AI Advisor</strong><div style="font-size:11.5px;color:var(--green)" id="ai-lbl">Himalayan, NER &amp; CG Agronomy Expert · Active</div></div>
           <button class="btn" style="padding:5px 11px;font-size:11.5px" onclick="openKeyModal()">Live Gemini Key</button>
         </div>
         <div class="chat-msgs" id="c-msgs">
@@ -658,6 +662,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:40px 3
 
     <div class="chip-row" id="cal-tabs">
       <button class="chip on" onclick="showCal('assam',this)">Assam</button>
+      <button class="chip" onclick="showCal('uttarakhand',this)">Uttarakhand</button>
       <button class="chip" onclick="showCal('meghalaya',this)">Meghalaya</button>
       <button class="chip" onclick="showCal('tripura',this)">Tripura</button>
       <button class="chip" onclick="showCal('manipur',this)">Manipur</button>
@@ -681,7 +686,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:40px 3
 
 <footer>
   <div class="f-inner">
-    <span>© 2026 OneFarm · Northeast India &amp; Chhattisgarh · Asset-Light Farmer Intelligence &amp; Direct Market Linkage</span>
+    <span>© 2026 OneFarm · Himalayan &amp; Northeast GI Hill-Cluster Specialist</span>
     <div style="display:flex;gap:16px;flex-wrap:wrap">
       <a href="#onboard">WhatsApp: +91 8368289737</a>
       <a href="agent.html">Field Grading App</a>
@@ -698,8 +703,10 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:40px 3
     <h2 style="font-size:24px;font-weight:600;margin-bottom:6px">Investor &amp; Jury Deck</h2>
     <p style="font-size:13px;color:var(--ink2)">Enter the 4-digit access code to open the presentation in a clean new tab.</p>
     <input class="pin-in" id="pin-in" type="password" maxlength="4" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter')verifyPin()">
+    <div style="font-size:11.5px;color:var(--ink3);margin:-2px 0 10px">STPI Jury Demo PIN: <strong style="color:var(--ink)">4488</strong></div>
     <div id="pin-err" style="font-size:12px;color:var(--red);margin-bottom:10px;display:none">Incorrect code.</div>
     <button class="btn btn-pri" style="width:100%;justify-content:center;padding:11px" onclick="verifyPin()">Open Deck →</button>
+    <a class="btn" style="width:100%;justify-content:center;margin-top:8px" href="OneFarm-STPI-IGNITE-Dehradun.pptx" download>⬇ Download 16-Slide PPTX</a>
     <button class="btn" style="width:100%;justify-content:center;margin-top:8px" onclick="closePinModal()">Cancel</button>
   </div>
 </div>
@@ -794,6 +801,7 @@ const CROPS = {
 };
 const CLUSTERS = {
   'Assam':{ dist:'Karbi Anglong (Diphu)', agent:'B. Rongpi', code:'AS', crop:'ginger', lang:'Assamese + English' },
+  'Uttarakhand':{ dist:'Almora / Nainital (Kumaon) · Dehradun / Uttarkashi (Garhwal)', agent:'S. Negi', code:'UK', crop:'pahadiginger', lang:'Hindi + English' },
   'Tripura':{ dist:'Kumarghat Cluster', agent:'S. Debbarma', code:'TR', crop:'pineapple', lang:'English' },
   'Meghalaya':{ dist:'East Khasi & Jaintia Hills', agent:'K. Lyngdoh', code:'ML', crop:'turmeric', lang:'Khasi + English' },
   'Manipur':{ dist:'Imphal Valley', agent:'T. Meitei', code:'MN', crop:'blackrice', lang:'Manipuri + English' },
@@ -1049,6 +1057,11 @@ const CAL = {
     {n:'Karbi Anglong Ginger (GI)', m:['harvest','prep','sow','sow','tend','tend','tend','tend','tend','tend','harvest','harvest']},
     {n:'Bhut Jolokia (GI)', m:['prep','sow','sow','tend','tend','tend','tend','tend','harvest','harvest','harvest','rest']},
     {n:'Assam Orthodox Tea', m:['rest','prep','flush','flush','tend','flush','tend','tend','tend','flush','tend','rest']}
+  ]},
+  uttarakhand:{ tip:'Uttarakhand (Kumaon & Garhwal): Dry-brush Pahadi Ginger & shade-dry GI Tejpatta to 10–12% moisture before lot dispatch.', crops:[
+    {n:'Pahadi Ginger', m:['harvest','prep','sow','sow','tend','tend','tend','tend','tend','tend','harvest','harvest']},
+    {n:'Uttarakhand GI Tejpatta', m:['tend','tend','prep','tend','tend','tend','tend','tend','tend','harvest','harvest','harvest']},
+    {n:'Munsiyari Rajma (GI)', m:['rest','rest','prep','sow','sow','tend','tend','tend','harvest','harvest','rest','rest']}
   ]},
   meghalaya:{ tip:'Meghalaya: Acidic soil (pH 4.5–5.5) boosts Lakadong curcumin >7%. Clip Khasi Mandarin stems flush.', crops:[
     {n:'Lakadong Turmeric (GI)', m:['harvest','rest','prep','sow','tend','tend','tend','tend','tend','tend','rest','harvest']},
